@@ -3,7 +3,7 @@
 - **Record:** ADR-0003
 - **Status:** Accepted
 - **Date:** 2026-11-13
-- **Implementation status:** Milestones 1.1 and 1.2 implemented and validated; review/merge pending. Milestone 1.3 and later remain planned.
+- **Implementation status:** 1.1 merged. The 1.2 refinement and asset audit are merged. The expanded portal is implemented for review, with publication and editorial confirmations pending. 1.3 and later remain planned.
 
 ## Context
 
@@ -40,7 +40,7 @@ All milestones require a reviewed PR, relevant checks actually executed, documen
 #### 1.2 — UX and Visual Refinement
 
 - **Objective:** Improve visual hierarchy and storytelling on the 1.1 foundation.
-- **Scope:** Responsive refinement, transitions, vehicle/subsystem presentation; GSAP/ScrollTrigger only where justified.
+- **Scope:** Responsive refinement, institutional routes, supplied branding, vehicle gallery, organization, sponsors, recruitment, news, support and an optional procedural 3D preview; GSAP/ScrollTrigger only where justified.
 - **Out of scope:** CAD viewer, backend and CMS; no replacement of the feature architecture.
 - **Dependencies:** 1.1, approved visual references/content.
 - **Deliverables:** Refined layouts and purposeful interactions with reduced-motion alternatives.
@@ -194,3 +194,13 @@ The team supplied 21 source files under `Assets/`, `docs/Design/` and `docs/Orga
 The [asset inventory](../Design/asset-inventory.md), [organizational structure](../Organogram/organizational-structure.md) and [integration plan](../architecture/official-materials-integration.md) guide the next implementation. The original CAD stays in private engineering storage. Phase 1.3 requires an approved public derivative, not the original STEP. This audit is documentation only and does not advance the implementation status of any milestone.
 
 The project owner subsequently authorized a local commit of the 21 inventoried originals. The commit records the vehicle references, brand variants, organization sources and original STEP at their supplied paths. Git preserves STEP bytes without line-ending normalization. The authorization covers local tracking. The originals remain outside the remote audit PR and frontend distribution.
+
+## 1.2 institutional portal expansion
+
+The previous stack (#4, #5 and #7) is merged in staging at df79fa9, including the original source assets. The expanded portal implements Home, About, Vehicle, Sponsors, Recruitment, News (including article routes) and Support. Shared navigation uses standard links, with legacy home fragments preserved. See [ADR-0004](ADR-0004-institutional-routes-and-concept-viewer.md) for the routing and 3D decisions.
+
+The supplied simplified and white-outline SVGs and five selected renders are integrated as frontend copies. The UI palette uses logo blue, red, wine, black and white with contrast-adjusted shades. The organization view includes confirmed group membership and marks leadership relationships as pending. Sponsorship tiers, results, history, recruitment materials, articles, official contact and support channels depend on verified data. Recruitment defaults to closed. No official specifications, donations, sponsors, named leaders or competition results were inferred.
+
+Desktop, tablet and mobile browser smoke checks in Chromium covered eight routes at 1440, 820, 390 and 320 px, image decoding, keyboard and mobile navigation, gallery switching, empty and missing news routes, camera presets, zoom, mouse orbit, reduced motion and simulated WebGL failure. Docker startup and lint/TypeScript/production build passed. No existing frontend test suite was configured. Real device and cross-browser testing remain pending. The optional viewer bundle is approximately 139 kB gzip and is requested only when opened. Production build warns about the uncompressed viewer chunk.
+
+Before closing this milestone for publication, confirm the final logo choice, image rights, organizational relationships, contact, editorial records, partners and support channels. Phase 1.3 retains approved CAD selection, offline conversion, GLB/glTF optimization and R2 delivery. The existing STEP was not converted or bundled.
