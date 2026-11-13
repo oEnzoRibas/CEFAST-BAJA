@@ -3,7 +3,7 @@
 - **Record:** ADR-0003
 - **Status:** Accepted
 - **Date:** 2026-11-13
-- **Implementation status:** Milestone 1.1 implemented and validated; review/merge pending. All later milestones planned.
+- **Implementation status:** Milestones 1.1 and 1.2 implemented and validated; review/merge pending. Milestone 1.3 and later remain planned.
 
 ## Context
 
@@ -151,4 +151,33 @@ Validation on 2026-11-13:
 - Mobile menu opens, selects a section and closes; focus moves to the destination. Enter opens the menu and Escape closes it. All in-page link destinations exist. Browser console inspection returned no warnings/errors.
 - No frontend test runner or test suite exists in the repository; no automated test-suite result is claimed. Full cross-browser/mobile-device and production performance validation remain in 1.4.
 
-Milestone 1.1 is implemented and technically validated, awaiting PR review/merge. Official brand assets, photos, historical facts, sponsor names, results and contact details remain unavailable and explicitly provisional. No public release is claimed. All later milestones remain planned.
+Milestone 1.1 is implemented and technically validated, awaiting PR review/merge. Official brand assets, photos, historical facts, sponsor names, results and contact details remain unavailable and explicitly provisional. No public release is claimed. See the subsequent 1.2 record for refinement status.
+
+## 1.2 refinement plan and decisions
+
+Status: implemented; review/merge pending. Branch `feat/phase-1.2-ux-refinement` was created from `origin/staging` at `88f1af0`; the existing 1.1 commit `ead1fe5` was then incorporated by fast-forward as an explicit prerequisite. PR #4 is still open; no PR was merged and staging was not changed. Until 1.1 merges, the 1.2 PR includes its prerequisite changes.
+
+Preserve the existing eight sections, anchor routes, provisional identity, static content, plain CSS and Docker setup. No new official material was found. Refine typography/spacing tokens, section transitions and institutional empty states without inventing facts or brands. Extract the existing header to add active-section indication and stronger mobile keyboard/outside-click behavior. Add a lightweight subsystem explorer using the existing conceptual SVG and isolated descriptive data; this is a 2D educational diagram, not a vehicle specification or CAD viewer.
+
+Use CSS for brief hover/focus and selection transitions. Native scroll observation is sufficient for active navigation; GSAP/ScrollTrigger are not required for this bounded refinement and will remain unimported. All content stays visible without animation, and `prefers-reduced-motion` disables movement and smooth scrolling. No new packages or services are planned.
+
+Validation plan: host/container lint and TypeScript/build, Docker rebuild/startup, anchor and menu checks, subsystem selection, desktop/laptop/tablet/mobile layouts, reduced-motion and no-animation operation, console and bundle inspection. Update this record with observed results before committing. Milestone 1.3 remains pending: approved CAD preparation, GLB/glTF, R2, Three.js/React Three Fiber and interactive 3D are excluded here.
+
+### 1.2 implementation and validation record — 2026-11-13
+
+Implemented `SiteHeader` with active-section indication, preserved anchor destinations, focus transfer and mobile menu dismissal by Escape, focus exit and outside click. Added `SubsystemExplorer` with six native toggle buttons, a live description region and conceptual 2D position markers. `VehicleSketch` now uses unique IDs for repeated SVG instances. Existing institutional sections retain their content and receive consistent spacing, balanced headings, clearer empty states and vehicle cross-links.
+
+Added short CSS hover/selection transitions and optional native smooth scrolling. A footer checkbox can disable movement for the current page session; a system reduced-motion preference always takes precedence. Media-query CSS disables motion even before React effects run. There are no delayed reveals or hidden sections and no animation-library dependency to fail. No new dependencies, remote fonts, photos or external services were introduced. The SVG is resolution-independent and requires no image download; no large raster asset was added requiring lazy loading.
+
+Observed checks:
+
+- Host lint and production build (including TypeScript) passed after the final code changes.
+- Docker rebuild/startup reached healthy state; container lint and production build passed; HTTP returned 200.
+- Browser checks covered 1440, 1024, 768, 390 and 320 px viewport configurations. A 320 px principles-strip overflow was corrected; measured content width and scroll width both equal 305 px (excluding scrollbar). Desktop/notebook/tablet measurements also showed no horizontal overflow.
+- All eight navigation anchors worked and matched the active-section indicator. No missing anchor targets or duplicate IDs were found. Mobile menu selection, keyboard Enter/Escape, outside click and destination focus worked. Subsystem selection worked with pointer and keyboard.
+- With the page's reduced-motion checkbox selected, computed marker transition duration was `0s` and scroll behavior `auto`; navigation and subsystem selection remained usable. System media-query handling was reviewed in code, but OS-level reduced-motion emulation was not available through the browser tool and is not claimed as tested.
+- Browser console inspection returned no warnings/errors. No section was hidden by animation styling. Full screen-reader, cross-browser and physical-device testing remain pending.
+- JavaScript bundle: 236.15 kB / 73.92 kB gzip; CSS: 14.22 kB / 3.61 kB gzip. Phase 1.1 baseline JS was 232.40 kB / 72.71 kB gzip. GSAP, ScrollTrigger and 3D libraries remain unimported. These build sizes are not a full performance audit.
+- No automated frontend test suite exists; no test-suite pass is claimed. Git whitespace/diff review confirms this increment touches frontend presentation and this ADR only; backend, Docker configuration, dependencies and unrelated ADRs remain unchanged relative to 1.1.
+
+Official identity, photos, history, sponsor/results records and contact channels still require team approval. Milestone 1.3 still requires approved assets, offline CAD optimization, GLB/glTF, R2 delivery and the actual 3D experience. None is implemented by 1.2. The local Docker preview remains available at `http://localhost:5173/` as requested; no public deployment or PR merge was performed.

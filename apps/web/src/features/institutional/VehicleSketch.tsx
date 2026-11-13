@@ -1,4 +1,11 @@
-export function VehicleSketch() {
+import { useId } from "react";
+
+export function VehicleSketch({
+  highlight,
+}: {
+  highlight?: readonly [number, number];
+}) {
+  const id = useId();
   return (
     <figure className="vehicle-sketch">
       <div className="drawing-top">
@@ -8,18 +15,18 @@ export function VehicleSketch() {
       <svg
         viewBox="0 0 700 360"
         role="img"
-        aria-labelledby="sketch-title sketch-description"
+        aria-labelledby={`${id}-title ${id}-description`}
       >
-        <title id="sketch-title">
+        <title id={`${id}-title`}>
           Ilustração conceitual de um veículo off-road
         </title>
-        <desc id="sketch-description">
+        <desc id={`${id}-description`}>
           Desenho esquemático decorativo. Não representa o veículo ou as
           especificações da CEFAST.
         </desc>
         <defs>
           <pattern
-            id="grid"
+            id={`${id}-grid`}
             width="28"
             height="28"
             patternUnits="userSpaceOnUse"
@@ -33,7 +40,7 @@ export function VehicleSketch() {
             />
           </pattern>
         </defs>
-        <rect width="700" height="360" fill="url(#grid)" />
+        <rect width="700" height="360" fill={`url(#${id}-grid)`} />
         <g
           fill="none"
           stroke="currentColor"
@@ -64,6 +71,27 @@ export function VehicleSketch() {
             d="M196 330H500m-304-5v10m304-10v10M418 106l43-44h123"
           />
         </g>
+        {highlight && (
+          <g
+            className="sketch-marker"
+            transform={`translate(${highlight[0]} ${highlight[1]})`}
+            aria-hidden="true"
+          >
+            <circle
+              r="26"
+              fill="#ff956f"
+              fillOpacity=".18"
+              stroke="#ff956f"
+              strokeWidth="2"
+            />
+            <circle r="6" fill="#ff956f" />
+            <path
+              d="M-36 0h12M24 0h12M0-36v12M0 24v12"
+              stroke="#ff956f"
+              strokeWidth="2"
+            />
+          </g>
+        )}
         <text
           x="470"
           y="53"

@@ -1,11 +1,11 @@
 .section-shell {
   max-width: 1360px;
   margin: auto;
-  padding: 96px 64px;
+  padding: var(--section-space) var(--page-gutter);
 }
 .site-header {
-  min-height: 100px;
-  padding: 22px 44px;
+  min-height: 88px;
+  padding: 16px 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,7 +28,7 @@
 }
 .wordmark small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 3px;
   margin-top: 6px;
 }
@@ -41,14 +41,41 @@
 }
 .navigation {
   display: flex;
-  gap: 22px;
+  gap: 18px;
   align-items: center;
 }
 .navigation a {
+  position: relative;
   font-size: 12px;
   text-decoration: none;
   font-weight: 600;
   padding-block: 10px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navigation a::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+.navigation a[aria-current="location"]::after,
+.navigation a:hover::after {
+  transform: scaleX(1);
+}
+.navigation a[aria-current="location"] {
+  color: var(--orange);
+}
+.nav-number {
+  display: none;
 }
 .navigation a:hover,
 .text-link:hover {
@@ -123,6 +150,9 @@ h1 {
   margin-top: 32px;
 }
 .button {
+  transition:
+    background-color var(--motion-duration),
+    box-shadow var(--motion-duration);
   background: var(--orange);
   color: #fff;
   padding: 15px 22px;
@@ -137,6 +167,7 @@ h1 {
   background: #b93911;
 }
 .text-link {
+  min-height: 44px;
   font-size: 13px;
   font-weight: 700;
   display: inline-flex;
@@ -144,6 +175,7 @@ h1 {
   align-items: center;
 }
 .hero-visual {
+  border-top: 4px solid var(--orange);
   position: relative;
   align-self: center;
   background: var(--ink);
@@ -155,7 +187,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .vehicle-sketch svg {
@@ -174,14 +206,14 @@ h1 {
   padding-top: 15px;
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 11px;
 }
 .vertical-note {
   position: absolute;
   top: -26px;
   right: 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
 }
 .content-notice {
   grid-column: 1/-1;
@@ -232,6 +264,8 @@ h1 {
   padding-top: 0;
 }
 .history-placeholder {
+  background: linear-gradient(110deg, #eaece3, transparent 65%);
+  padding-inline: 28px;
   margin-top: 40px;
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -290,55 +324,13 @@ h1 {
   font-size: 36px;
   margin: 24px 0 20px;
 }
-.technical-bars {
-  display: flex;
-  gap: 8px;
-  margin-top: 32px;
-}
-.technical-bars i {
-  height: 8px;
-  flex: 1;
-  background: #596154;
-}
-.technical-bars i:first-child {
-  background: #ff733e;
-}
 .section-intro {
   max-width: 620px;
   color: var(--muted);
   margin-top: 26px;
 }
-.subsystem-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 42px;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.subsystem {
-  padding: 30px;
-  border-bottom: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-}
-.system-number {
-  color: var(--orange);
-  display: block;
-  margin-bottom: 36px;
-}
-.subsystem .small-label {
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-.subsystem h3 {
-  font-size: 24px;
-  margin: 12px 0 20px;
-}
-.subsystem > p:last-child {
-  color: var(--muted);
-  font-size: 14px;
-}
 .partners-section {
+  border-left: 4px solid var(--orange);
   border-block: 1px solid var(--line);
   background: #eaece3;
 }
@@ -370,6 +362,7 @@ h1 {
   white-space: nowrap;
 }
 .contact-section {
+  border-top: 1px solid var(--line);
   background: #e8eddf;
 }
 .contact-section .section-shell {
@@ -420,6 +413,26 @@ h1 {
   font-size: 10px;
   color: #c4cdbd;
 }
+.motion-preference {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.motion-preference input {
+  width: 18px;
+  height: 18px;
+  accent-color: #ff956f;
+}
+.motion-preference input:focus-visible {
+  outline: 2px solid #ffb391;
+  outline-offset: 4px;
+}
+.motion-preference small {
+  display: block;
+}
 @media (min-width: 1450px) {
   .hero {
     min-height: 660px;
@@ -443,7 +456,7 @@ h1 {
     font-size: 11px;
   }
   .section-shell {
-    padding: 72px 36px;
+    padding: var(--section-space) var(--page-gutter);
   }
   .hero {
     gap: 28px;
@@ -453,9 +466,6 @@ h1 {
   }
   .hero-actions {
     gap: 20px;
-  }
-  .subsystem {
-    padding: 24px;
   }
   .site-footer {
     padding-inline: 36px;
@@ -521,9 +531,6 @@ h1 {
   .content-notice {
     margin: 0;
   }
-  .subsystem-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .split-section {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -565,7 +572,7 @@ h1 {
 }
 @media (max-width: 480px) {
   .section-shell {
-    padding: 56px 22px;
+    padding: var(--section-space) var(--page-gutter);
   }
   .history-section {
     padding-top: 0;
@@ -594,7 +601,7 @@ h1 {
     padding: 24px 16px 18px;
   }
   .drawing-top {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 0.3px;
   }
   .vehicle-sketch svg {
@@ -602,12 +609,9 @@ h1 {
   }
   .principles-strip {
     padding-inline: 14px;
-    letter-spacing: 1px;
-    font-size: 9px;
-    gap: 8px;
-  }
-  .subsystem-grid {
-    grid-template-columns: 1fr;
+    letter-spacing: 0.5px;
+    font-size: 10px;
+    gap: 6px;
   }
   .system-number {
     margin-bottom: 20px;
@@ -641,6 +645,244 @@ h1 {
     font-size: 10px;
   }
   .vertical-note {
-    font-size: 8px;
+    font-size: 10px;
+  }
+}
+
+/* Feature-specific refinements retain the original page and section structure. */
+.button span,
+.text-link span {
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+.button:hover span,
+.text-link:hover span {
+  transform: translate(2px, -2px);
+}
+.vehicle-index {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+}
+.vehicle-index li {
+  border-top: 1px solid #596154;
+}
+.vehicle-index a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 52px;
+  text-decoration: none;
+  font:
+    12px ui-monospace,
+    Consolas,
+    monospace;
+}
+.vehicle-index a span {
+  flex: 1;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+.vehicle-section a:hover {
+  color: #ffb391;
+}
+.vehicle-section a:focus-visible {
+  outline-color: #ffb391;
+}
+.subsystem-explorer {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.5fr);
+  border: 1px solid var(--line);
+}
+.explorer-navigation {
+  display: flex;
+  flex-direction: column;
+  background: #eaece3;
+}
+.explorer-navigation button {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  min-height: 72px;
+  padding: 20px 24px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  transition:
+    background-color var(--motion-duration),
+    border-color var(--motion-duration);
+}
+.explorer-navigation button:last-child {
+  border-bottom: 0;
+}
+.explorer-navigation button span:nth-child(2) {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 700;
+}
+.explorer-navigation button > span:last-child {
+  color: var(--muted);
+}
+.explorer-navigation button:hover {
+  background: #dfe4d5;
+}
+.explorer-navigation button[aria-pressed="true"] {
+  background: var(--paper);
+  border-left-color: var(--orange);
+}
+.explorer-navigation button[aria-pressed="true"] > span:last-child {
+  color: var(--orange);
+}
+.explorer-navigation button:focus-visible {
+  outline-offset: -5px;
+  position: relative;
+  z-index: 1;
+}
+.system-number {
+  font:
+    11px ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--orange);
+}
+.explorer-display {
+  min-width: 0;
+}
+.explorer-display .vehicle-sketch {
+  background: var(--ink);
+  color: #c4cdbd;
+  padding: 24px 32px;
+}
+.explorer-display .vehicle-sketch svg {
+  max-height: 300px;
+  margin: 14px 0 8px;
+}
+.explorer-display .vehicle-sketch figcaption {
+  max-width: none;
+}
+.sketch-marker {
+  transition: transform 220ms var(--motion-ease);
+}
+.subsystem-detail {
+  display: grid;
+  grid-template-columns: 0.65fr 1fr;
+  gap: 24px;
+  padding: 30px;
+  min-height: 245px;
+  border-top: 3px solid var(--orange);
+}
+.subsystem-detail h3 {
+  font-size: clamp(24px, 2.5vw, 32px);
+  margin-top: 12px;
+}
+.subsystem-detail .small-label {
+  color: var(--muted);
+  font-size: 10px;
+}
+.subsystem-detail p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.system-relationship span {
+  display: block;
+  font:
+    10px ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--ink);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.partners-section .section-copy {
+  border-top: 1px solid #bbc2b1;
+  padding-top: 24px;
+}
+.results-placeholder {
+  background: #eaece3;
+  padding-inline: 28px;
+}
+@media (max-width: 1100px) {
+  .subsystem-explorer {
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.5fr);
+  }
+  .subsystem-detail {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    min-height: 300px;
+  }
+}
+@media (max-width: 850px) {
+  .nav-number {
+    display: inline;
+    font:
+      10px ui-monospace,
+      Consolas,
+      monospace;
+    color: var(--muted);
+  }
+  .navigation a {
+    border-bottom: 1px solid var(--line);
+  }
+  .navigation a::after {
+    bottom: 0;
+  }
+  .menu-toggle {
+    min-height: 44px;
+  }
+  .subsystem-explorer {
+    grid-template-columns: 1fr;
+  }
+  .explorer-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .explorer-navigation button {
+    min-height: 66px;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .explorer-navigation button:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .subsystem-detail {
+    grid-template-columns: 0.7fr 1fr;
+    min-height: 260px;
+  }
+}
+@media (max-width: 480px) {
+  .hero-description {
+    font-size: 16px;
+  }
+  .history-placeholder,
+  .results-placeholder {
+    padding: 24px 20px;
+  }
+  .explorer-navigation button {
+    gap: 10px;
+    padding: 12px 10px;
+  }
+  .explorer-navigation button span:nth-child(2) {
+    font-size: 12px;
+  }
+  .explorer-navigation button > span:last-child {
+    display: none;
+  }
+  .explorer-display .vehicle-sketch {
+    padding: 20px 16px;
+  }
+  .subsystem-detail {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    min-height: 330px;
+  }
+  .drawing-top {
+    flex-wrap: wrap;
+  }
+  .partners-section {
+    border-left-width: 3px;
   }
 }

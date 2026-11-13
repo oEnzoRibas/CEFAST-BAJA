@@ -13,6 +13,10 @@
   --orange: #c9451b;
   --line: #d7d9d0;
   --muted: #59615a;
+  --section-space: clamp(56px, 7vw, 96px);
+  --page-gutter: clamp(22px, 4.6vw, 64px);
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 * {
   box-sizing: border-box;
@@ -43,6 +47,7 @@ h3 {
 h1,
 h2 {
   letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 h3 {
   letter-spacing: -0.025em;
@@ -61,6 +66,32 @@ section {
 section:focus,
 main:focus {
   outline: none;
+}
+section:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduce"],
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 ::selection {
   background: #ffb391;

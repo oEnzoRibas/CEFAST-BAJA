@@ -1,69 +1,17 @@
-import { useRef, useState } from "react";
+import { SiteHeader } from "./SiteHeader";
+import { MotionPreference } from "../../components/MotionPreference";
+import { SubsystemExplorer } from "./SubsystemExplorer";
 import { SectionHeading } from "../../components/SectionHeading";
-import { institutionalContent as content, navigation } from "./content";
+import { institutionalContent as content } from "./content";
 import { VehicleSketch } from "./VehicleSketch";
 
 export function InstitutionalPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-
   return (
     <>
       <a className="skip-link" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <header
-        className="site-header"
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && menuOpen) {
-            setMenuOpen(false);
-            menuButton.current?.focus();
-          }
-        }}
-      >
-        <a
-          className="wordmark"
-          href="#inicio"
-          aria-label="CEFAST Baja — início"
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="brand-symbol" aria-hidden="true">
-            C/
-          </span>
-          <span>
-            CEFAST<small>BAJA TEAM</small>
-          </span>
-        </a>
-        <button
-          className="menu-toggle"
-          ref={menuButton}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? "Fechar" : "Menu"}{" "}
-          <span aria-hidden="true">{menuOpen ? "×" : "+"}</span>
-        </button>
-        <nav
-          id="main-navigation"
-          aria-label="Navegação principal"
-          className={menuOpen ? "navigation is-open" : "navigation"}
-        >
-          {navigation.map(([id, label]) => (
-            <a
-              href={`#${id}`}
-              key={id}
-              onClick={() => {
-                setMenuOpen(false);
-                document.getElementById(id)?.focus();
-              }}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeader />
       <main id="conteudo" tabIndex={-1}>
         <section
           id="inicio"
@@ -199,13 +147,18 @@ export function InstitutionalPage() {
                 após aprovação da equipe. A ilustração desta página é conceitual
                 e não corresponde a uma ficha técnica.
               </p>
-              <div className="technical-bars" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
+              <ul className="vehicle-index" aria-label="Explore o projeto">
+                <li>
+                  <a href="#subsistemas">
+                    01 <span>Explore a engenharia</span> ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="#historia">
+                    02 <span>Conheça a trajetória</span> ↗
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -217,20 +170,10 @@ export function InstitutionalPage() {
           />
           <p className="section-intro">
             Uma introdução aos sistemas de um Baja. As soluções específicas da
-            CEFAST serão detalhadas com informações aprovadas.
+            CEFAST serão detalhadas com informações aprovadas. Selecione um
+            sistema para conhecer sua função; as marcações são ilustrativas.
           </p>
-          <div className="subsystem-grid">
-            {content.subsystems.map((system, index) => (
-              <article className="subsystem" key={system.name}>
-                <span className="system-number">
-                  /{String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="small-label">{system.label}</p>
-                <h3>{system.name}</h3>
-                <p>{system.description}</p>
-              </article>
-            ))}
-          </div>
+          <SubsystemExplorer />
         </section>
         <section
           id="patrocinadores"
@@ -335,6 +278,7 @@ export function InstitutionalPage() {
           CEFAST <span>BAJA</span>
         </span>
         <p>Engenharia em movimento.</p>
+        <MotionPreference />
         <small>
           Versão institucional inicial · identidade visual provisória
         </small>
