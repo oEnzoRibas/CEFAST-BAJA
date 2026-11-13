@@ -181,3 +181,8 @@ Observed checks:
 - No automated frontend test suite exists; no test-suite pass is claimed. Git whitespace/diff review confirms this increment touches frontend presentation and this ADR only; backend, Docker configuration, dependencies and unrelated ADRs remain unchanged relative to 1.1.
 
 Official identity, photos, history, sponsor/results records and contact channels still require team approval. Milestone 1.3 still requires approved assets, offline CAD optimization, GLB/glTF, R2 delivery and the actual 3D experience. None is implemented by 1.2. The local Docker preview remains available at `http://localhost:5173/` as requested; no public deployment or PR merge was performed.
+## Native GitHub stack workflow — 2026-11-13
+
+Per project-owner instruction, pull requests must use GitHub's native stack metadata. New task branches still originate from `staging`; dependent prerequisite commits are incorporated explicitly without overwriting work. The bottom PR targets `staging`, and each dependent PR targets the preceding PR branch. This supersedes earlier instructions requiring every dependent PR to target `staging` directly. Register the chain using `gh stack link --base staging` and verify native stack membership; textual dependency notes alone are insufficient. Preserve commits and branches, never force-push, and do not merge without authorization.
+
+Applied to the current work: native stack [#6](https://github.com/oEnzoRibas/CEFAST-BAJA/stack/6) contains PR #4 (Phase 1.1, base `staging`) followed by PR #5 (Phase 1.2, base `feat/phase-1.1-institutional-frontend`). No PR was merged. The earlier record describing a cumulative Phase 1.2 PR against staging is historical and is superseded by this stack registration.
