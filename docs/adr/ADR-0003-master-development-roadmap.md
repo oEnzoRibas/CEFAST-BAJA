@@ -207,3 +207,7 @@ Before closing this milestone for publication, confirm the final logo choice, im
 ## 1.3 first vertical slice
 
 The [immersive Home decision](ADR-0005-immersive-scroll-and-cad-scene.md) records the three-chapter Home, the Lenis and ScrollTrigger lifecycle, the approved model contract and the CAD publication path. This slice implements scroll-directed framing and a conditional Three.js camera. The real vehicle scene remains unavailable pending approval of a derivative. The institutional pages and original source files are preserved. Remaining 1.3 work includes the approved derivative, component exploration, later story chapters and the interactive organization tree.
+
+## CAD release and organization exploration
+
+The [CAD derivative and team explorer decision](ADR-0006-cad-derivative-and-team-explorer.md) records the approved visual derivative, scroll framing and organization explorer. The Home now points to a 4.42 MB Meshopt GLB of the actual assembly. The source STEP stays outside frontend distribution. The new organization explorer supports profiles, with portraits pending identified and approved source material. Part-level exploration and R2 delivery remain pending.

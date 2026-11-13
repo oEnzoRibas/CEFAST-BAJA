@@ -18,10 +18,34 @@ export type ModelManifest =
       source: { revision: string; sha256: string };
       approval: { reference: string };
       components: readonly ModelComponent[];
+      displayRotationX?: number;
       camera: readonly [CameraPose, CameraPose, CameraPose];
     };
 
-export const prototype: ModelManifest = { status: "unavailable" };
+export const prototype: ModelManifest = {
+  status: "approved",
+  url: new URL(
+    "../../assets/institutional/cefast-assembly-v3.glb",
+    import.meta.url,
+  ).href,
+  format: "glb",
+  units: "m",
+  axes: "Y-up",
+  source: {
+    revision: "ASSEMBLY_3 v3",
+    sha256: "d71abe6d36ac13509045603228f32ac5117037cee782d1f7585675ba2c5c4edf",
+  },
+  approval: {
+    reference: "CEFAST owner authorization in project conversation, 2026-11-13",
+  },
+  components: [],
+  displayRotationX: -Math.PI / 2,
+  camera: [
+    { position: [3.2, 2.1, 2.5], target: [0, 0.5, -0.73] },
+    { position: [2.65, 1.85, 1.8], target: [0, 0.54, -0.73] },
+    { position: [3.7, 1.6, -1.65], target: [0, 0.5, -0.73] },
+  ],
+};
 
 export function approvedModel(manifest: ModelManifest, origin: string) {
   if (manifest.status !== "approved") return null;
@@ -40,6 +64,7 @@ export function approvedModel(manifest: ModelManifest, origin: string) {
       !manifest.source.revision.trim() ||
       !/^[a-f0-9]{64}$/i.test(manifest.source.sha256) ||
       !manifest.approval.reference.trim() ||
+      !Number.isFinite(manifest.displayRotationX ?? 0) ||
       manifest.camera.length !== 3 ||
       !manifest.camera.every(
         ({ position, target }) =>

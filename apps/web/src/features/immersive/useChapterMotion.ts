@@ -38,6 +38,27 @@ export function useChapterMotion(
       gsap.ticker.add(tick);
 
       const context = gsap.context(() => {
+        gsap.utils
+          .toArray<HTMLElement>(".story-chapter")
+          .slice(1)
+          .forEach((chapter) => {
+            const copy = chapter.querySelector(".story-copy");
+            if (!copy) return;
+            gsap.fromTo(
+              copy,
+              { y: 18 },
+              {
+                y: 0,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: chapter,
+                  start: "top 95%",
+                  end: "top 50%",
+                  scrub: true,
+                },
+              },
+            );
+          });
         const camera = { value: 0 };
         gsap
           .timeline({

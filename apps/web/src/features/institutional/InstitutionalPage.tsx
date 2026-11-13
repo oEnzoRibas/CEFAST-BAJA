@@ -1,12 +1,8 @@
+import { OrganizationExplorer } from "./OrganizationExplorer";
 import { EngineeringStory } from "../immersive/EngineeringStory";
 import { institutionalContent } from "./content";
 import { PageIntro } from "./PortalLayout";
-import {
-  organization,
-  selection,
-  sponsors,
-  vehicleImages,
-} from "./portalContent";
+import { selection, sponsors, vehicleImages } from "./portalContent";
 
 export function InstitutionalPage() {
   const vehicle = vehicleImages[0];
@@ -123,21 +119,7 @@ export function AboutPage() {
           A estrutura de áreas e funções segue as referências da equipe. Os
           vínculos de liderança ainda estão em validação.
         </p>
-        <ul className="org-list">
-          {organization.map((group) => (
-            <li key={group.name}>
-              <h3>{group.name}</h3>
-              <p>{group.description}</p>
-              {"units" in group && (
-                <ul>
-                  {group.units.map((unit) => (
-                    <li key={unit}>{unit}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
+        <OrganizationExplorer />
       </section>
       <section
         className="portal-width portal-section ruled-section"

@@ -76,8 +76,8 @@ export default function CadStage({
     const scene = new Scene();
     scene.background = new Color("#071c32");
     const camera = new PerspectiveCamera(37, 1, 0.01, 300);
-    scene.add(new HemisphereLight(0xf0f7ff, 0x55657a, 2));
-    const key = new DirectionalLight(0xffeee0, 3);
+    scene.add(new HemisphereLight(0xf0f7ff, 0x8ca1bd, 2.8));
+    const key = new DirectionalLight(0xffeee0, 3.4);
     key.position.set(4, 6, 3);
     const rim = new DirectionalLight(0x9fc6ff, 2);
     rim.position.set(-3, 2, -4);
@@ -121,6 +121,19 @@ export default function CadStage({
       );
       renderer.setSize(clientWidth, clientHeight, false);
       camera.aspect = clientWidth / clientHeight;
+      camera.fov = camera.aspect < 1.5 ? 48 : 37;
+      if (clientWidth > 760) {
+        camera.setViewOffset(
+          clientWidth,
+          clientHeight,
+          -clientWidth * 0.2,
+          0,
+          clientWidth,
+          clientHeight,
+        );
+      } else {
+        camera.clearViewOffset();
+      }
       camera.updateProjectionMatrix();
       draw();
     });
@@ -161,6 +174,7 @@ export default function CadStage({
           disposeModel(group);
           return;
         }
+        group.rotation.x += model.displayRotationX ?? 0;
         assembly = group;
         scene.add(group);
         draw();

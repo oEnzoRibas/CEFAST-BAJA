@@ -37,7 +37,8 @@ after(async () => {
 });
 
 test("manifest requires format, provenance, approval and camera poses", () => {
-  assert.equal(approvedModel(prototype, base), null);
+  assert.equal(approvedModel({ status: "unavailable" }, base), null);
+  assert.equal(prototype.status, "approved");
   assert.equal(approvedModel(model, base), model);
   assert.equal(approvedModel({ ...model, url: "/secret.step" }, base), null);
   assert.equal(
@@ -66,11 +67,25 @@ async function wheelThroughStory(page) {
   );
 }
 
+async function substituteManifest(page, manifest) {
+  await page.route("**/modelManifest.ts*", async (route) => {
+    const response = await route.fetch();
+    const source = await response.text();
+    const body = source.replace(
+      /const prototype = [\s\S]*?;(?=\s*export function approvedModel|\s*export \{)/,
+      "const prototype = " + JSON.stringify(manifest) + ";",
+    );
+    assert.notEqual(body, source);
+    await route.fulfill({ response, body });
+  });
+}
+
 test("three chapters, actual wheel scroll, navigation and reduced motion", async () => {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
   });
   try {
+    await substituteManifest(page, { status: "unavailable" });
     await page.goto(base);
     await page.getByRole("heading", { name: "A máquina." }).waitFor();
     assert.equal(await page.locator(".story-chapter").count(), 3);
@@ -139,21 +154,54 @@ const fixture = {
   ],
 };
 
+test("the released GLB renders and the organization can be explored by keyboard", async () => {
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+  });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  try {
+    const glb = page.waitForResponse((response) =>
+      response.url().endsWith("cefast-assembly-v3.glb"),
+    );
+    await page.goto(base);
+    assert.equal((await glb).status(), 200);
+    const canvas = page.locator(".cad-overlay[data-ready=true] canvas");
+    await canvas.waitFor({ timeout: 30000 });
+    const first = await canvas.screenshot();
+    await wheelThroughStory(page);
+    assert.notDeepEqual(await canvas.screenshot(), first);
+    await page.goto(base + "sobre");
+    const search = page.getByRole("searchbox", {
+      name: "Buscar no organograma",
+    });
+    await search.fill("eletronica");
+    const node = page.getByRole("button", { name: "Eletrônica", exact: true });
+    await node.press("Enter");
+    await page.getByRole("heading", { name: "Eletrônica" }).waitFor();
+    await page.getByRole("button", { name: "Restaurar visão" }).click();
+    await page.getByRole("button", { name: "Expandir Capitania" }).click();
+    await page
+      .getByRole("button", { name: "Vice-Capitão", exact: true })
+      .waitFor();
+    await page.setViewportSize({ width: 320, height: 740 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
 test("glTF camera follows scroll and WebGL or download errors keep the fallback", async () => {
   const page = await browser.newPage({
     viewport: { width: 1280, height: 900 },
   });
   try {
-    await page.route("**/modelManifest.ts*", async (route) => {
-      const response = await route.fetch();
-      const source = await response.text();
-      const body = source.replace(
-        /const prototype = \{\s*status: "unavailable"\s*\}/,
-        "const prototype = " + JSON.stringify(model),
-      );
-      assert.notEqual(body, source);
-      await route.fulfill({ response, body });
-    });
+    await substituteManifest(page, model);
     await page.route("**/fixture.gltf", (route) =>
       route.fulfill({ json: fixture }),
     );

@@ -49,7 +49,7 @@ export function EngineeringStory() {
         <div className="story-progress" aria-hidden="true" />
         <p className="story-source">
           {model
-            ? "Visualização do modelo aprovado"
+            ? "Montagem CEFAST Baja · derivado do CAD"
             : "Render da equipe · modelo 3D aguardando aprovação"}
         </p>
       </div>

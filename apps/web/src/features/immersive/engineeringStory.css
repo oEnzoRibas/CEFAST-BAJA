@@ -95,6 +95,14 @@ html[data-story-scroll="active"] {
 .story-copy {
   max-width: min(35rem, 49%);
 }
+.story-chapter + .story-chapter .story-copy {
+  padding: clamp(1rem, 2.5vw, 1.85rem);
+  border: 1px solid rgb(169 205 232 / 30%);
+  border-left: 3px solid var(--red);
+  border-radius: 0 1rem 1rem 0;
+  background: rgb(7 28 50 / 88%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 20%);
+}
 .story-kicker {
   font-size: 0.78rem;
   font-weight: 800;
@@ -108,7 +116,7 @@ html[data-story-scroll="active"] {
   line-height: 0.94;
 }
 .story-copy h1 {
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: clamp(3rem, 7.1vw, 7rem);
 }
 .story-copy h2 {
   font-size: clamp(2.3rem, 5vw, 5.6rem);
