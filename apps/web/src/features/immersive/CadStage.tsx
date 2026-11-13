@@ -84,7 +84,7 @@ export default function CadStage({
     try {
       renderer = new WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: false,
         powerPreference: "low-power",
       });
     } catch {
@@ -135,6 +135,9 @@ export default function CadStage({
     let disposed = false;
     let contextLost = false;
     let frame = 0;
+    let timer = 0;
+    let lastRender = -Infinity;
+    let renderCost = 0;
     let manualSelection = false;
     let automaticHighlight = false;
     let focus: { position: Vector3; target: Vector3 } | null = null;
@@ -171,16 +174,24 @@ export default function CadStage({
         target.copy(focus.target);
       }
       camera.lookAt(target);
+      const started = performance.now();
       renderer.render(scene, camera);
+      renderCost = performance.now() - started;
+      lastRender = performance.now();
       element.dataset.frames = String(Number(element.dataset.frames ?? 0) + 1);
       element.dataset.drawCalls = String(renderer.info.render.calls);
+      element.dataset.renderCpuMs = renderCost.toFixed(2);
+      element.dataset.pixels = String(renderer.domElement.width * renderer.domElement.height);
       element.dataset.triangles = String(renderer.info.render.triangles);
     };
     const draw = () => {
-      if (!frame && visible && !document.hidden && !disposed) frame = requestAnimationFrame(render);
+      if (frame || timer || !visible || document.hidden || disposed) return;
+      // Bound rendering work during scroll; the callback consumes the latest pose.
+      const delay = Math.max(0, Math.max(32, Math.min(100, renderCost)) - (performance.now() - lastRender));
+      timer = window.setTimeout(() => { timer = 0; frame = requestAnimationFrame(render); }, delay);
     };
     const visibility = () => {
-      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+      if (document.hidden) { clearTimeout(timer); timer = 0; cancelAnimationFrame(frame); frame = 0; }
       else draw();
     };
     document.addEventListener("visibilitychange", visibility);
@@ -238,8 +249,8 @@ export default function CadStage({
       renderer.setPixelRatio(
         Math.min(
           devicePixelRatio,
-          1.5,
-          1600 / Math.max(clientWidth, clientHeight),
+          1,
+          1100 / Math.max(clientWidth, clientHeight),
         ),
       );
       renderer.setSize(clientWidth, clientHeight, false);
@@ -251,6 +262,7 @@ export default function CadStage({
     });
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (!visible) { clearTimeout(timer); timer = 0; cancelAnimationFrame(frame); frame = 0; }
       draw();
     });
     resize.observe(element);
@@ -294,6 +306,7 @@ export default function CadStage({
         const bounds = new Box3().setFromObject(group);
         floor.position.y = bounds.min.y - 0.006;
         group.traverse((node) => {
+          node.matrixAutoUpdate = false;
           if (!(node instanceof Mesh)) return;
           node.castShadow = true;
           node.receiveShadow = true;
@@ -340,6 +353,7 @@ export default function CadStage({
     return () => {
       disposed = true;
       controller.abort();
+      clearTimeout(timer);
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", visibility);
       selectionRef.current = null;

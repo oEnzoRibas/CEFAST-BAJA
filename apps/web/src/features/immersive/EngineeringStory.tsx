@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState, useMemo } from "react";
 import { vehicleImages } from "../institutional/portalContent";
 import { approvedModel, prototype } from "./modelManifest";
 import { useChapterMotion } from "./useChapterMotion";
@@ -7,11 +7,17 @@ import "./engineeringStory.css";
 const CadStage = lazy(() => import("./CadStage"));
 
 export function EngineeringStory() {
+  const [detail, setDetail] = useState(false);
+  const [enabled, setEnabled] = useState(false);
   const [cadReady, setCadReady] = useState(false);
   const root = useRef<HTMLElement>(null);
   const renderFrameRef = useRef<(() => void) | null>(null);
   const progress = useChapterMotion(root, renderFrameRef);
-  const model = approvedModel(prototype, window.location.origin);
+  const model = useMemo(() => approvedModel(
+    prototype.status === "approved" && detail && prototype.detailUrl
+      ? { ...prototype, url: prototype.detailUrl } : prototype,
+    window.location.origin,
+  ), [detail]);
   const panorama = vehicleImages[4];
 
   return (
@@ -32,7 +38,13 @@ export function EngineeringStory() {
             fetchPriority="high"
           />
         </div>}
-        {model && (
+        {model && <button className="cad-activation" type="button" onClick={() => { setEnabled(!enabled); setCadReady(false); }}>
+          {enabled ? "Voltar à versão leve" : "Ativar experiência 3D"}
+        </button>}
+        {model && enabled && <button className="cad-quality" type="button" aria-pressed={detail} onClick={() => { setCadReady(false); setDetail(!detail); }}>
+          {detail ? "Usar 3D otimizado" : "Carregar detalhe completo"}
+        </button>}
+        {model && enabled && (
           <Suspense
             fallback={
               <p className="story-loading" role="status">
@@ -40,7 +52,7 @@ export function EngineeringStory() {
               </p>
             }
           >
-            <CadStage
+            <CadStage key={model.url}
               model={model}
               onReady={setCadReady}
               progress={progress}
@@ -52,9 +64,9 @@ export function EngineeringStory() {
         <div className="studio-wordmark" aria-hidden="true">CEFAST</div>
         <div className="story-progress" aria-hidden="true" />
         <p className="story-source">
-          {model
+          {cadReady
             ? "Montagem CEFAST Baja · derivado do CAD"
-            : "Render da equipe · modelo 3D aguardando aprovação"}
+            : "Render oficial da equipe"}
         </p>
       </div>
       <div className="story-chapters portal-width">

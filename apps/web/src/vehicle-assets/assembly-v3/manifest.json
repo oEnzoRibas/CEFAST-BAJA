@@ -1,7 +1,7 @@
 {
   "id": "assembly-v3",
   "status": "approved",
-  "model": "assembly-v3/vehicle.glb",
+  "model": "assembly-v3/preview.glb",
   "format": "glb",
   "units": "m",
   "axes": "Y-up",
@@ -125,5 +125,7 @@
     }
   ],
   "mappingNote": "Mapeamento parcial: somente cubos e mangas com nomes explícitos. Os nós Part não foram classificados.",
-  "derivativeSha256": "49e3bd39da2840f154da7cabaffe3d5a742ce36580c12e661086b8c51dd6b8e0"
+  "derivativeSha256": "3dcaecf24372c8ed07d0795ce475256df4df506a0b4ef1de37ced26060af84e1",
+  "detailModel": "assembly-v3/vehicle.glb",
+  "detailSha256": "49e3bd39da2840f154da7cabaffe3d5a742ce36580c12e661086b8c51dd6b8e0"
 }

@@ -219,3 +219,7 @@ A fase imersiva prioriza estúdio CAD estável, catálogo versionado e destaque 
 ### Home cinematográfica — ADR-0008
 
 O novo briefing autoriza PRs revisáveis na stack para a entrega inicial de hero/Home. Estúdio, narrativa, terreno e participação compõem esta etapa. Organograma gráfico e as demais páginas seguem em etapas futuras, sem alegar que o redesign integral está concluído. Ver [ADR-0008](ADR-0008-cinematic-home.md).
+
+### Desempenho antes da expansão visual — ADR-0009
+
+Após relato de travamentos, priorizar entrada leve, nível de detalhe e orçamento de renderização. Organograma gráfico e demais páginas permanecem no plano e devem respeitar os limites medidos. Ver [ADR-0009](ADR-0009-render-budget.md).

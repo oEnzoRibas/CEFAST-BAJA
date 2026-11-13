@@ -1,0 +1,32 @@
+{
+  "initial": {
+    "longTasks": [
+      50,
+      65
+    ],
+    "canvas": 0,
+    "resources": [
+      {
+        "url": "preview.glb?import&url",
+        "bytes": 755
+      },
+      {
+        "url": "vehicle.glb?import&url",
+        "bytes": 755
+      }
+    ]
+  },
+  "scroll": {
+    "p50": 16.399999999441206,
+    "p95": 54.40000000037253,
+    "max": 57.69999999925494
+  },
+  "scene": {
+    "frames": "9",
+    "drawCalls": "110",
+    "renderCpuMs": "1.40",
+    "pixels": "771100",
+    "triangles": "175115"
+  },
+  "longTasks": []
+}

@@ -14,6 +14,7 @@ export type ModelManifest =
   | {
       status: "approved";
       url: string;
+      detailUrl?: string;
       format: "glb" | "gltf";
       units: "m";
       axes: "Y-up";

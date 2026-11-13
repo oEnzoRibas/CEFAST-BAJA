@@ -33,10 +33,9 @@ export function useChapterMotion(
             if (!copy) return;
             gsap.fromTo(
               copy,
-              { x: -35, clipPath: "inset(0 100% 0 0)" },
+              { x: -24 },
               {
                 x: 0,
-                clipPath: "inset(0 0% 0 0)",
                 ease: "none",
                 scrollTrigger: {
                   trigger: chapter,
@@ -76,10 +75,9 @@ export function useChapterMotion(
           );
         gsap.from(".story-title", {
           y: 35,
-          letterSpacing: ".02em",
           duration: 1.1,
           ease: "power2.out",
-          clearProps: "transform,letterSpacing",
+          clearProps: "transform",
         });
       }, section);
 

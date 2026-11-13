@@ -111,3 +111,9 @@ html[data-motion="reduce"] .story-progress { display: none; }
 .cinematic-header .navigation.is-open { background: #101112; }
 
 @media(max-width:600px) { .story-chapter:first-child .action { bottom: 6.5rem; font-size: .65rem; } }
+
+.cad-activation { position: absolute; z-index: 5; right: 2.5rem; top: 1rem; min-height: 44px; padding: .65rem 1rem; border: 1px solid #96999d; background: #101112ed; color: #fff; cursor: pointer; font: inherit; font-size: .75rem; }
+@media(max-width:600px) { .cad-activation { top: auto; bottom: 2.5rem; right: 1rem; font-size: .7rem; } .cad-overlay .cad-explorer { bottom: 5.7rem; } }
+
+.cad-quality { position: absolute; z-index: 5; left: 2rem; top: 1rem; min-height: 44px; background: #101112ed; color: #fff; border: 1px solid #777; padding: .6rem; cursor: pointer; font-size: .7rem; }
+@media(max-width:600px) { .cad-quality { top: auto; left: 1rem; bottom: 2.5rem; font-size: .6rem; max-width: 45%; } }

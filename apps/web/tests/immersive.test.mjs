@@ -161,12 +161,14 @@ test("the released GLB renders and the organization can be explored by keyboard"
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     const glb = page.waitForResponse((response) =>
-      response.url().endsWith("vehicle.glb"),
+      response.url().endsWith("preview.glb"),
     );
     await page.goto(base);
-    assert.equal((await glb).status(), 200);
+    // Download starts only when the visitor asks for 3D.
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     const canvas = page.locator(".cad-overlay[data-ready=true] canvas");
     await canvas.waitFor({ timeout: 30000 });
+    assert.equal((await glb).status(), 200);
     const first = await canvas.screenshot();
     await wheelThroughStory(page);
     assert.notDeepEqual(await canvas.screenshot(), first);
@@ -205,6 +207,7 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
       route.fulfill({ json: fixture }),
     );
     await page.goto(base);
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     const canvas = page.locator(".cad-overlay[data-ready=true] canvas");
     await canvas.waitFor({ timeout: 20000 });
     const initial = await canvas.screenshot();
@@ -222,6 +225,7 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
       route.fulfill({ status: 404 }),
     );
     await page.reload();
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await fallback.waitFor();
     assert.ok(
       await page
@@ -240,6 +244,7 @@ test("studio selection, stationary rendering, offscreen suspension and mobile la
   page.on("pageerror", error => errors.push(error.message));
   try {
     await page.goto(base);
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
     await page.waitForFunction(() => Number(document.querySelector(".cad-canvas").dataset.frames) > 0);
     assert.equal(await page.locator(".story-render").count(), 0, "fallback is unmounted, not hidden");
@@ -307,6 +312,7 @@ test("cinematic modes, contextual console and responsive Home chapters", async (
   const page = await browser.newPage({viewport:{width:1440,height:1000}});
   try {
     await page.goto(base);
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
     const canvas = page.locator(".cad-canvas canvas");
     const studio = await canvas.screenshot();
@@ -334,4 +340,23 @@ test("cinematic modes, contextual console and responsive Home chapters", async (
       assert.ok(await page.locator(`.cinematic-home a[href="${route}"]`).count());
     }
   } finally {await page.close();}
+});
+
+
+test("light entry does not load WebGL and closing 3D releases the canvas", async () => {
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const downloads=[];page.on("request",request=>{if(/\.glb$/.test(request.url())) downloads.push(request.url());});
+ try {
+  await page.goto(base);await page.getByRole("heading",{name:"Feito para superar."}).waitFor();
+  assert.equal(await page.locator("canvas").count(),0);assert.deepEqual(downloads,[]);
+  await page.getByRole("button",{name:"Ativar experiência 3D"}).click();
+  await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+  assert.equal(new Set(downloads).size,1);assert.ok(downloads[0].endsWith("preview.glb"));
+  const size=await page.locator("canvas").evaluate(el=>({w:el.width,h:el.height}));assert.ok(Math.max(size.w,size.h)<=1100);
+  await page.getByRole("button",{name:"Carregar detalhe completo"}).click();
+  await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+  assert.ok(downloads.some(url=>url.endsWith("vehicle.glb")));
+  await page.getByRole("button",{name:"Voltar à versão leve"}).click();
+  assert.equal(await page.locator("canvas").count(),0);await page.locator(".story-render img").waitFor();
+ }finally{await page.close();}
 });
