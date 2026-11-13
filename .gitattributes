@@ -3,3 +3,14 @@
 
 # Preserve the bytes of engineering exchange files.
 *.step binary
+
+# Formatter and portable Git hooks use LF on all platforms.
+apps/web/**/*.ts text eol=lf
+apps/web/**/*.tsx text eol=lf
+apps/web/**/*.js text eol=lf
+apps/web/**/*.mjs text eol=lf
+apps/web/**/*.json text eol=lf
+apps/web/**/*.css text eol=lf
+apps/web/**/*.html text eol=lf
+apps/web/**/*.md text eol=lf
+.husky/* text eol=lf

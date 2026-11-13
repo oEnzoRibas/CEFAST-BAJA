@@ -1,10 +1,6 @@
 import { useId } from "react";
 
-export function VehicleSketch({
-  highlight,
-}: {
-  highlight?: readonly [number, number];
-}) {
+export function VehicleSketch({ highlight }: { highlight?: readonly [number, number] }) {
   const id = useId();
   return (
     <figure className="vehicle-sketch">
@@ -17,20 +13,13 @@ export function VehicleSketch({
         role="img"
         aria-labelledby={`${id}-title ${id}-description`}
       >
-        <title id={`${id}-title`}>
-          Ilustração conceitual de um veículo off-road
-        </title>
+        <title id={`${id}-title`}>Ilustração conceitual de um veículo off-road</title>
         <desc id={`${id}-description`}>
-          Desenho esquemático decorativo. Não representa o veículo ou as
-          especificações da CEFAST.
+          Desenho esquemático decorativo. Não representa o veículo ou as especificações da
+          CEFAST.
         </desc>
         <defs>
-          <pattern
-            id={`${id}-grid`}
-            width="28"
-            height="28"
-            patternUnits="userSpaceOnUse"
-          >
+          <pattern id={`${id}-grid`} width="28" height="28" patternUnits="userSpaceOnUse">
             <path
               d="M 28 0 L 0 0 0 28"
               fill="none"
@@ -41,12 +30,7 @@ export function VehicleSketch({
           </pattern>
         </defs>
         <rect width="700" height="360" fill={`url(#${id}-grid)`} />
-        <g
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        >
+        <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
           <path
             opacity=".3"
             strokeDasharray="5 6"
@@ -66,10 +50,7 @@ export function VehicleSketch({
             <circle cx="145" cy="263" r="14" />
             <circle cx="552" cy="263" r="14" />
           </g>
-          <path
-            opacity=".5"
-            d="M196 330H500m-304-5v10m304-10v10M418 106l43-44h123"
-          />
+          <path opacity=".5" d="M196 330H500m-304-5v10m304-10v10M418 106l43-44h123" />
         </g>
         {highlight && (
           <g
@@ -92,19 +73,13 @@ export function VehicleSketch({
             />
           </g>
         )}
-        <text
-          x="470"
-          y="53"
-          fill="currentColor"
-          fontSize="11"
-          fontFamily="monospace"
-        >
+        <text x="470" y="53" fill="currentColor" fontSize="11" fontFamily="monospace">
           CONCEITO ILUSTRATIVO
         </text>
       </svg>
       <figcaption>
-        Ilustração conceitual. O veículo oficial será apresentado após validação
-        da equipe.
+        Ilustração conceitual. O veículo oficial será apresentado após validação da
+        equipe.
       </figcaption>
     </figure>
   );

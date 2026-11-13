@@ -10,8 +10,7 @@ export const institutionalContent = {
       relationship:
         "Recebe os esforços dos demais sistemas e conecta os pontos de fixação.",
       label: "A base do conjunto",
-      description:
-        "O chassi conecta os sistemas e define a estrutura do veículo.",
+      description: "O chassi conecta os sistemas e define a estrutura do veículo.",
     },
     {
       name: "Suspensão e Direção",
@@ -55,8 +54,7 @@ export const institutionalContent = {
       relationship:
         "Conecta postura, alcance dos comandos e espaço disponível na estrutura.",
       label: "A relação com o piloto",
-      description:
-        "Posicionamento, comandos e interação entre pessoa e máquina.",
+      description: "Posicionamento, comandos e interação entre pessoa e máquina.",
     },
   ],
 };

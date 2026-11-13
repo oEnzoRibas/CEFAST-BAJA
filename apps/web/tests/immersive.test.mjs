@@ -40,14 +40,8 @@ test("manifest requires format, provenance, approval and camera poses", () => {
   assert.equal(approvedModel({ status: "unavailable" }, base), null);
   assert.equal(approvedModel(model, base), model);
   assert.equal(approvedModel({ ...model, url: "/secret.step" }, base), null);
-  assert.equal(
-    approvedModel({ ...model, approval: { reference: "" } }, base),
-    null,
-  );
-  assert.equal(
-    approvedModel({ ...model, camera: [model.camera[0]] }, base),
-    null,
-  );
+  assert.equal(approvedModel({ ...model, approval: { reference: "" } }, base), null);
+  assert.equal(approvedModel({ ...model, camera: [model.camera[0]] }, base), null);
 });
 
 async function wheelThroughStory(page) {
@@ -101,21 +95,15 @@ test("three chapters, actual wheel scroll, navigation and reduced motion", async
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto(base + "#engenharia");
     assert.ok(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     );
     await page.keyboard.press("Tab");
     assert.ok(
-      await page.evaluate(() =>
-        document.activeElement.matches("a, button, input"),
-      ),
+      await page.evaluate(() => document.activeElement.matches("a, button, input")),
     );
     await page.getByRole("link", { name: "Ver a galeria do veículo" }).click();
     await page.waitForURL("**/carros");
-    await page
-      .getByRole("heading", { name: "O veículo", exact: true })
-      .waitFor();
+    await page.getByRole("heading", { name: "O veículo", exact: true }).waitFor();
   } finally {
     await page.close();
   }
@@ -147,8 +135,7 @@ const fixture = {
   buffers: [
     {
       byteLength: 36,
-      uri:
-        "data:application/octet-stream;base64," + positions.toString("base64"),
+      uri: "data:application/octet-stream;base64," + positions.toString("base64"),
     },
   ],
 };
@@ -182,14 +169,10 @@ test("the released GLB renders and the organization can be explored by keyboard"
     await page.getByRole("heading", { name: "Eletrônica" }).waitFor();
     await page.getByRole("button", { name: "Restaurar visão" }).click();
     await page.getByRole("button", { name: "Expandir Capitania" }).click();
-    await page
-      .getByRole("button", { name: "Vice-Capitão", exact: true })
-      .waitFor();
+    await page.getByRole("button", { name: "Vice-Capitão", exact: true }).waitFor();
     await page.setViewportSize({ width: 320, height: 740 });
     assert.ok(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     );
     assert.deepEqual(errors, []);
   } finally {
@@ -203,9 +186,7 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
   });
   try {
     await substituteManifest(page, model);
-    await page.route("**/fixture.gltf", (route) =>
-      route.fulfill({ json: fixture }),
-    );
+    await page.route("**/fixture.gltf", (route) => route.fulfill({ json: fixture }));
     await page.goto(base);
     await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     const canvas = page.locator(".cad-overlay[data-ready=true] canvas");
@@ -213,23 +194,20 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
     const initial = await canvas.screenshot();
     await wheelThroughStory(page);
     assert.notDeepEqual(await canvas.screenshot(), initial);
-    await page
-      .locator("canvas")
-      .dispatchEvent("webglcontextlost", { cancelable: true });
+    await page.locator("canvas").dispatchEvent("webglcontextlost", { cancelable: true });
     const fallback = page.getByText("O modelo 3D não pôde ser exibido.", {
       exact: false,
     });
     await fallback.waitFor();
     await page.unroute("**/fixture.gltf");
-    await page.route("**/fixture.gltf", (route) =>
-      route.fulfill({ status: 404 }),
-    );
+    await page.route("**/fixture.gltf", (route) => route.fulfill({ status: 404 }));
     await page.reload();
     await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await fallback.waitFor();
     assert.ok(
       await page
-        .locator(".story-render").getByAltText("Render do Baja azul e laranja em terreno aberto")
+        .locator(".story-render")
+        .getByAltText("Render do Baja azul e laranja em terreno aberto")
         .isVisible(),
     );
   } finally {
@@ -237,66 +215,107 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
   }
 });
 
-
 test("studio selection, stationary rendering, offscreen suspension and mobile layout", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
+  page.on("pageerror", (error) => errors.push(error.message));
   try {
     await page.goto(base);
     await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
-    await page.waitForFunction(() => Number(document.querySelector(".cad-canvas").dataset.frames) > 0);
-    assert.equal(await page.locator(".story-render").count(), 0, "fallback is unmounted, not hidden");
-    const read = () => page.locator(".cad-canvas").evaluate(el => ({ ...el.dataset }));
+    await page.waitForFunction(
+      () => Number(document.querySelector(".cad-canvas").dataset.frames) > 0,
+    );
+    assert.equal(
+      await page.locator(".story-render").count(),
+      0,
+      "fallback is unmounted, not hidden",
+    );
+    const read = () => page.locator(".cad-canvas").evaluate((el) => ({ ...el.dataset }));
     await page.waitForTimeout(400);
     const start = await read();
     await page.waitForTimeout(700);
     assert.equal((await read()).frames, start.frames, "idle scene must not render");
     const evidence = process.env.CEFAST_QA_OUTPUT;
-    if (evidence) { await mkdir(evidence, { recursive: true }); await page.screenshot({path: join(evidence, "studio-desktop.png")}); }
+    if (evidence) {
+      await mkdir(evidence, { recursive: true });
+      await page.screenshot({ path: join(evidence, "studio-desktop.png") });
+    }
     await page.locator(".cad-explorer summary").click();
     await page.getByRole("button", { name: /Suspensão e Direção/ }).press("Enter");
-    await page.getByText("Destaque parcial: cubos e mangas de eixo identificados no CAD.").waitFor();
+    await page
+      .getByText("Destaque parcial: cubos e mangas de eixo identificados no CAD.")
+      .waitFor();
     await page.waitForTimeout(100);
     assert.ok(Number((await read()).frames) > Number(start.frames));
-    if (evidence) await page.screenshot({path: join(evidence, "studio-subsystem.png")});
+    if (evidence) await page.screenshot({ path: join(evidence, "studio-subsystem.png") });
     await page.getByRole("button", { name: /Chassi/ }).click();
-    await page.getByText("Identificação das peças em revisão. Exibindo o carro completo.").waitFor();
+    await page
+      .getByText("Identificação das peças em revisão. Exibindo o carro completo.")
+      .waitFor();
     await page.getByRole("button", { name: /Carro completo/ }).click();
     assert.equal(await page.locator(".cad-detail").count(), 0);
     await page.locator(".cad-explorer summary").click();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(400);
     const offscreen = await read();
-    await page.setViewportSize({width: 1400, height: 1000});
+    await page.setViewportSize({ width: 1400, height: 1000 });
     await page.waitForTimeout(400);
-    assert.equal((await read()).frames, offscreen.frames, "offscreen resize must not draw");
+    assert.equal(
+      (await read()).frames,
+      offscreen.frames,
+      "offscreen resize must not draw",
+    );
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.setViewportSize({width: 390, height: 844});
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(300);
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    if (evidence) { await page.screenshot({path: join(evidence, "studio-mobile.png")}); await writeFile(join(evidence, "studio-metrics.json"), JSON.stringify({idle:start,offscreen, errors},null,2)); }
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    );
+    if (evidence) {
+      await page.screenshot({ path: join(evidence, "studio-mobile.png") });
+      await writeFile(
+        join(evidence, "studio-metrics.json"),
+        JSON.stringify({ idle: start, offscreen, errors }, null, 2),
+      );
+    }
     await page.goto(base + "sobre");
     assert.equal(await page.locator("canvas").count(), 0);
-    await page.getByRole("searchbox", { name: "Buscar no organograma" }).fill("vice-capitao");
-    await page.getByRole("button", {name: "Vice-Capitão", exact: true}).press("Enter");
-    await page.getByRole("heading", {name: "Vice-Capitão", exact: true}).waitFor();
+    await page
+      .getByRole("searchbox", { name: "Buscar no organograma" })
+      .fill("vice-capitao");
+    await page.getByRole("button", { name: "Vice-Capitão", exact: true }).press("Enter");
+    await page.getByRole("heading", { name: "Vice-Capitão", exact: true }).waitFor();
     if (evidence) {
-      await page.setViewportSize({width: 1440, height: 1000});
-      await page.locator(".team-explorer").evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
-      await page.screenshot({path: join(evidence, "studio-organogram.png")});
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page
+        .locator(".team-explorer")
+        .evaluate((el) =>
+          window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110),
+        );
+      await page.screenshot({ path: join(evidence, "studio-organogram.png") });
     }
     assert.deepEqual(errors, []);
-  } finally { await page.close(); }
+  } finally {
+    await page.close();
+  }
 });
 
-
 test("vehicle manifest references the exact optimized CAD nodes and bytes", async () => {
-  const manifest = JSON.parse(await readFile(new URL("../src/vehicle-assets/assembly-v3/manifest.json", import.meta.url), "utf8"));
-  const buffer = await readFile(new URL("../src/vehicle-assets/" + manifest.model, import.meta.url));
-  assert.equal(createHash("sha256").update(buffer).digest("hex"), manifest.derivativeSha256);
+  const manifest = JSON.parse(
+    await readFile(
+      new URL("../src/vehicle-assets/assembly-v3/manifest.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const buffer = await readFile(
+    new URL("../src/vehicle-assets/" + manifest.model, import.meta.url),
+  );
+  assert.equal(
+    createHash("sha256").update(buffer).digest("hex"),
+    manifest.derivativeSha256,
+  );
   const gltf = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)).toString());
   assert.ok(manifest.components.length > 0);
   for (const component of manifest.components) {
@@ -304,59 +323,92 @@ test("vehicle manifest references the exact optimized CAD nodes and bytes", asyn
     assert.ok(component.evidence);
   }
   assert.equal(manifest.explodedView, false);
-  assert.equal(approvedModel({...model, components:[{id:"bad",node:"Part",nodeIndex:-1,subsystem:"chassis"}]},base), null);
+  assert.equal(
+    approvedModel(
+      {
+        ...model,
+        components: [{ id: "bad", node: "Part", nodeIndex: -1, subsystem: "chassis" }],
+      },
+      base,
+    ),
+    null,
+  );
 });
 
-
 test("cinematic modes, contextual console and responsive Home chapters", async () => {
-  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await page.goto(base);
     await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
     await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
     const canvas = page.locator(".cad-canvas canvas");
     const studio = await canvas.screenshot();
-    await page.getByRole("button",{name:"02 Técnica"}).click();
+    await page.getByRole("button", { name: "02 Técnica" }).click();
     await page.waitForTimeout(100);
-    assert.notDeepEqual(await canvas.screenshot(),studio);
-    assert.equal(await page.getByRole("button",{name:"02 Técnica"}).getAttribute("aria-pressed"),"true");
-    await page.getByRole("button",{name:"01 Estúdio"}).click();
-    assert.equal(await page.locator(".cad-explorer").getAttribute("open"),null);
+    assert.notDeepEqual(await canvas.screenshot(), studio);
+    assert.equal(
+      await page.getByRole("button", { name: "02 Técnica" }).getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.getByRole("button", { name: "01 Estúdio" }).click();
+    assert.equal(await page.locator(".cad-explorer").getAttribute("open"), null);
     const evidence = process.env.CEFAST_QA_OUTPUT;
-    for (const width of [1440,768,390,320]) {
-      await page.setViewportSize({width,height:width > 600 ? 1000 : 844});
-      await page.evaluate(()=>window.scrollTo(0,0));
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: width > 600 ? 1000 : 844 });
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(150);
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-      if(evidence) await page.screenshot({path:join(evidence,`home-${width}.png`)});
+      assert.ok(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      );
+      if (evidence) await page.screenshot({ path: join(evidence, `home-${width}.png`) });
     }
-    await page.setViewportSize({width:1440,height:1000});
-    await page.getByRole("link",{name:"03 Terreno"}).click();
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.getByRole("link", { name: "03 Terreno" }).click();
     await page.locator("#terreno").scrollIntoViewIfNeeded();
-    if(evidence) await page.screenshot({path:join(evidence,"home-terrain.png")});
+    if (evidence) await page.screenshot({ path: join(evidence, "home-terrain.png") });
     await page.locator("#equipe").scrollIntoViewIfNeeded();
-    if(evidence) await page.screenshot({path:join(evidence,"home-team.png")});
-    for (const route of ["/carros","/sobre","/patrocinadores","/processo-seletivo","/apoie","/blog"]) {
+    if (evidence) await page.screenshot({ path: join(evidence, "home-team.png") });
+    for (const route of [
+      "/carros",
+      "/sobre",
+      "/patrocinadores",
+      "/processo-seletivo",
+      "/apoie",
+      "/blog",
+    ]) {
       assert.ok(await page.locator(`.cinematic-home a[href="${route}"]`).count());
     }
-  } finally {await page.close();}
+  } finally {
+    await page.close();
+  }
 });
 
-
 test("light entry does not load WebGL and closing 3D releases the canvas", async () => {
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
- const downloads=[];page.on("request",request=>{if(/\.glb$/.test(request.url())) downloads.push(request.url());});
- try {
-  await page.goto(base);await page.getByRole("heading",{name:"Feito para superar."}).waitFor();
-  assert.equal(await page.locator("canvas").count(),0);assert.deepEqual(downloads,[]);
-  await page.getByRole("button",{name:"Ativar experiência 3D"}).click();
-  await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
-  assert.equal(new Set(downloads).size,1);assert.ok(downloads[0].endsWith("preview.glb"));
-  const size=await page.locator("canvas").evaluate(el=>({w:el.width,h:el.height}));assert.ok(Math.max(size.w,size.h)<=1100);
-  await page.getByRole("button",{name:"Carregar detalhe completo"}).click();
-  await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
-  assert.ok(downloads.some(url=>url.endsWith("vehicle.glb")));
-  await page.getByRole("button",{name:"Voltar à versão leve"}).click();
-  assert.equal(await page.locator("canvas").count(),0);await page.locator(".story-render img").waitFor();
- }finally{await page.close();}
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const downloads = [];
+  page.on("request", (request) => {
+    if (/\.glb$/.test(request.url())) downloads.push(request.url());
+  });
+  try {
+    await page.goto(base);
+    await page.getByRole("heading", { name: "Feito para superar." }).waitFor();
+    assert.equal(await page.locator("canvas").count(), 0);
+    assert.deepEqual(downloads, []);
+    await page.getByRole("button", { name: "Ativar experiência 3D" }).click();
+    await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+    assert.equal(new Set(downloads).size, 1);
+    assert.ok(downloads[0].endsWith("preview.glb"));
+    const size = await page
+      .locator("canvas")
+      .evaluate((el) => ({ w: el.width, h: el.height }));
+    assert.ok(Math.max(size.w, size.h) <= 1100);
+    await page.getByRole("button", { name: "Carregar detalhe completo" }).click();
+    await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+    assert.ok(downloads.some((url) => url.endsWith("vehicle.glb")));
+    await page.getByRole("button", { name: "Voltar à versão leve" }).click();
+    assert.equal(await page.locator("canvas").count(), 0);
+    await page.locator(".story-render img").waitFor();
+  } finally {
+    await page.close();
+  }
 });

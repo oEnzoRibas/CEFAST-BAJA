@@ -5,19 +5,14 @@ import { PageIntro } from "./PortalLayout";
 export function NewsPage() {
   const current = new URLSearchParams(window.location.search).get("categoria");
   const category = newsCategories.find((item) => item === current);
-  const entries = articles.filter(
-    (item) => !category || item.category === category,
-  );
+  const entries = articles.filter((item) => !category || item.category === category);
   return (
     <>
       <PageIntro label="Notícias" title="Blog">
         <p>Acompanhe as novidades da equipe, da oficina às competições.</p>
       </PageIntro>
       <section className="portal-width portal-section">
-        <nav
-          className="news-filter"
-          aria-label="Filtrar notícias por categoria"
-        >
+        <nav className="news-filter" aria-label="Filtrar notícias por categoria">
           <a href="/blog" aria-current={!category ? "page" : undefined}>
             Todas
           </a>

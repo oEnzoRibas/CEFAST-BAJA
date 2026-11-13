@@ -119,10 +119,25 @@ export default function CadStage({
     renderer.shadowMap.autoUpdate = false;
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
-    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.1, far: 15 });
+    Object.assign(key.shadow.camera, {
+      left: -3,
+      right: 3,
+      top: 3,
+      bottom: -3,
+      near: 0.1,
+      far: 15,
+    });
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = 0.015;
-    const floor = new Mesh(new PlaneGeometry(200, 200), new MeshStandardMaterial({ color: 0x030303, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.08 }));
+    const floor = new Mesh(
+      new PlaneGeometry(200, 200),
+      new MeshStandardMaterial({
+        color: 0x030303,
+        roughness: 0.9,
+        metalness: 0.05,
+        envMapIntensity: 0.08,
+      }),
+    );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
@@ -154,10 +169,13 @@ export default function CadStage({
       if (!manualSelection && highlight !== automaticHighlight) {
         automaticHighlight = highlight;
         for (const mesh of mapped.get("suspension-steering") ?? []) {
-          for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+          for (const material of Array.isArray(mesh.material)
+            ? mesh.material
+            : [mesh.material]) {
             if (!(material instanceof MeshStandardMaterial)) continue;
             const original = originals.get(material);
-            if (original) material.emissive.copy(highlight ? new Color(0x205676) : original.emissive);
+            if (original)
+              material.emissive.copy(highlight ? new Color(0x205676) : original.emissive);
           }
         }
       }
@@ -181,18 +199,30 @@ export default function CadStage({
       element.dataset.frames = String(Number(element.dataset.frames ?? 0) + 1);
       element.dataset.drawCalls = String(renderer.info.render.calls);
       element.dataset.renderCpuMs = renderCost.toFixed(2);
-      element.dataset.pixels = String(renderer.domElement.width * renderer.domElement.height);
+      element.dataset.pixels = String(
+        renderer.domElement.width * renderer.domElement.height,
+      );
       element.dataset.triangles = String(renderer.info.render.triangles);
     };
     const draw = () => {
       if (frame || timer || !visible || document.hidden || disposed) return;
       // Bound rendering work during scroll; the callback consumes the latest pose.
-      const delay = Math.max(0, Math.max(32, Math.min(100, renderCost)) - (performance.now() - lastRender));
-      timer = window.setTimeout(() => { timer = 0; frame = requestAnimationFrame(render); }, delay);
+      const delay = Math.max(
+        0,
+        Math.max(32, Math.min(100, renderCost)) - (performance.now() - lastRender),
+      );
+      timer = window.setTimeout(() => {
+        timer = 0;
+        frame = requestAnimationFrame(render);
+      }, delay);
     };
     const visibility = () => {
-      if (document.hidden) { clearTimeout(timer); timer = 0; cancelAnimationFrame(frame); frame = 0; }
-      else draw();
+      if (document.hidden) {
+        clearTimeout(timer);
+        timer = 0;
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else draw();
     };
     document.addEventListener("visibilitychange", visibility);
     selectionRef.current = (id) => {
@@ -205,14 +235,26 @@ export default function CadStage({
         const bounds = new Box3();
         for (const mesh of meshes) bounds.expandByObject(mesh);
         const center = bounds.getCenter(new Vector3());
-        const distance = Math.max(2.5, bounds.getSize(new Vector3()).length() / (2 * Math.tan(camera.fov * Math.PI / 360)) * 1.35);
-        focus = { target: center, position: center.clone().add(new Vector3(1, 0.7, 1).normalize().multiplyScalar(distance)) };
+        const distance = Math.max(
+          2.5,
+          (bounds.getSize(new Vector3()).length() /
+            (2 * Math.tan((camera.fov * Math.PI) / 360))) *
+            1.35,
+        );
+        focus = {
+          target: center,
+          position: center
+            .clone()
+            .add(new Vector3(1, 0.7, 1).normalize().multiplyScalar(distance)),
+        };
       }
       assembly?.traverse((node) => {
         if (!(node instanceof Mesh)) return;
-        for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
+        for (const material of Array.isArray(node.material)
+          ? node.material
+          : [node.material]) {
           if (!(material instanceof MeshStandardMaterial)) continue;
-            const original = originals.get(material);
+          const original = originals.get(material);
           if (!original) continue;
           material.color.copy(original.color);
           material.emissive.copy(original.emissive);
@@ -223,8 +265,7 @@ export default function CadStage({
               material.emissive.setHex(0x398dc1);
               material.depthTest = false;
               node.renderOrder = 2;
-            }
-            else material.color.multiplyScalar(0.22);
+            } else material.color.multiplyScalar(0.22);
           }
         }
       });
@@ -236,7 +277,9 @@ export default function CadStage({
       scene.environmentIntensity = technical ? 0.95 : 0.65;
       assembly?.traverse((node) => {
         if (!(node instanceof Mesh)) return;
-        for (const material of Array.isArray(node.material) ? node.material : [node.material])
+        for (const material of Array.isArray(node.material)
+          ? node.material
+          : [node.material])
           if (material instanceof MeshStandardMaterial) material.wireframe = technical;
       });
       draw();
@@ -247,22 +290,30 @@ export default function CadStage({
       const { clientWidth, clientHeight } = element;
       if (!clientWidth || !clientHeight) return;
       renderer.setPixelRatio(
-        Math.min(
-          devicePixelRatio,
-          1,
-          1100 / Math.max(clientWidth, clientHeight),
-        ),
+        Math.min(devicePixelRatio, 1, 1100 / Math.max(clientWidth, clientHeight)),
       );
       renderer.setSize(clientWidth, clientHeight, false);
       camera.aspect = clientWidth / clientHeight;
       camera.fov = clientWidth < 600 ? 56 : camera.aspect < 1.5 ? 48 : 42;
-      camera.setViewOffset(clientWidth, clientHeight, 0, -clientHeight * (clientWidth < 600 ? 0.11 : 0.06), clientWidth, clientHeight);
+      camera.setViewOffset(
+        clientWidth,
+        clientHeight,
+        0,
+        -clientHeight * (clientWidth < 600 ? 0.11 : 0.06),
+        clientWidth,
+        clientHeight,
+      );
       camera.updateProjectionMatrix();
       draw();
     });
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (!visible) { clearTimeout(timer); timer = 0; cancelAnimationFrame(frame); frame = 0; }
+      if (!visible) {
+        clearTimeout(timer);
+        timer = 0;
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
       draw();
     });
     resize.observe(element);
@@ -317,7 +368,10 @@ export default function CadStage({
               // CAD colors are retained. These are presentation values, not physical claims.
               copy.metalness = 0.25;
               copy.roughness = 0.48;
-              originals.set(copy, { color: copy.color.clone(), emissive: copy.emissive.clone() });
+              originals.set(copy, {
+                color: copy.color.clone(),
+                emissive: copy.emissive.clone(),
+              });
             }
             return copy;
           });
@@ -330,7 +384,12 @@ export default function CadStage({
             owner = owner.parent;
           }
           for (const component of model.components) {
-            if (component.subsystem && component.nodeIndex === index && index !== undefined && parser.json.nodes[index]?.name === component.node) {
+            if (
+              component.subsystem &&
+              component.nodeIndex === index &&
+              index !== undefined &&
+              parser.json.nodes[index]?.name === component.node
+            ) {
               const list = mapped.get(component.subsystem) ?? [];
               list.push(node);
               mapped.set(component.subsystem, list);
@@ -339,7 +398,11 @@ export default function CadStage({
         });
         // Source materials are no longer attached after per-mesh cloning.
         // glTF dependency retrieval retains the originals even after meshes are replaced.
-        void parser.getDependencies("material").then((materials: Material[]) => materials.forEach((material) => material.dispose()));
+        void parser
+          .getDependencies("material")
+          .then((materials: Material[]) =>
+            materials.forEach((material) => material.dispose()),
+          );
         renderer.shadowMap.needsUpdate = true;
         setAvailable([...mapped.keys()]);
         onReady(true);
@@ -347,7 +410,10 @@ export default function CadStage({
         setState("ready");
       })
       .catch(() => {
-        if (!disposed) { setState("error"); onReady(false); }
+        if (!disposed) {
+          setState("error");
+          onReady(false);
+        }
       });
 
     return () => {
@@ -380,32 +446,81 @@ export default function CadStage({
       <div className="cad-canvas" ref={host} />
       {state === "ready" && (
         <>
-          <div className="studio-modes" role="group" aria-label="Ambiente de visualização">
+          <div
+            className="studio-modes"
+            role="group"
+            aria-label="Ambiente de visualização"
+          >
             <span>VISUALIZAÇÃO</span>
-            <button type="button" aria-pressed={mode === "studio"} onClick={() => { setMode("studio"); modeRef.current?.(false); }}>01 Estúdio</button>
-            <button type="button" aria-pressed={mode === "technical"} onClick={() => { setMode("technical"); modeRef.current?.(true); }}>02 Técnica</button>
+            <button
+              type="button"
+              aria-pressed={mode === "studio"}
+              onClick={() => {
+                setMode("studio");
+                modeRef.current?.(false);
+              }}
+            >
+              01 Estúdio
+            </button>
+            <button
+              type="button"
+              aria-pressed={mode === "technical"}
+              onClick={() => {
+                setMode("technical");
+                modeRef.current?.(true);
+              }}
+            >
+              02 Técnica
+            </button>
             <a href="#terreno">03 Terreno ↗</a>
           </div>
           <details className="cad-explorer">
-            <summary>Explorar engenharia <span aria-hidden="true">＋</span></summary>
+            <summary>
+              Explorar engenharia <span aria-hidden="true">＋</span>
+            </summary>
             <div className="engineering-console">
               <p className="console-label">INSPEÇÃO / ASSEMBLY_3 v3</p>
               <div className="cad-options" role="group" aria-label="Selecionar conjunto">
-                <button type="button" aria-pressed={selected === null} onClick={() => { setSelected(null); selectionRef.current?.(null); }}>Carro completo <span>↗</span></button>
+                <button
+                  type="button"
+                  aria-pressed={selected === null}
+                  onClick={() => {
+                    setSelected(null);
+                    selectionRef.current?.(null);
+                  }}
+                >
+                  Carro completo <span>↗</span>
+                </button>
                 {subsystems.map((system, index) => (
-                  <button type="button" key={system.id} aria-pressed={selected === system.id}
-                    onClick={() => { setSelected(system.id); selectionRef.current?.(system.id); }}>
-                    <span>0{index + 1}</span> {system.name}<span>↗</span>
+                  <button
+                    type="button"
+                    key={system.id}
+                    aria-pressed={selected === system.id}
+                    onClick={() => {
+                      setSelected(system.id);
+                      selectionRef.current?.(system.id);
+                    }}
+                  >
+                    <span>0{index + 1}</span> {system.name}
+                    <span>↗</span>
                   </button>
                 ))}
               </div>
-              {selected && <div className="cad-detail" role="status">
-                <strong>{subsystems.find((system) => system.id === selected)?.name}</strong>
-                <span>{subsystems.find((system) => system.id === selected)?.description}</span>
-                <small>{available.includes(selected)
-                  ? "Destaque parcial: cubos e mangas de eixo identificados no CAD."
-                  : "Identificação das peças em revisão. Exibindo o carro completo."}</small>
-              </div>}
+              {selected && (
+                <div className="cad-detail" role="status">
+                  <strong>
+                    {subsystems.find((system) => system.id === selected)?.name}
+                  </strong>
+                  <span>
+                    {subsystems.find((system) => system.id === selected)?.description}
+                  </span>
+                  <small>
+                    {available.includes(selected)
+                      ? "Destaque parcial: cubos e mangas de eixo identificados no CAD."
+                      : "Identificação das peças em revisão. Exibindo o carro completo."}
+                  </small>
+                </div>
+              )}
             </div>
           </details>
         </>

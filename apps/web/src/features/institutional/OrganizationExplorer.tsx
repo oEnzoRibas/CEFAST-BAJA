@@ -36,9 +36,7 @@ export function OrganizationExplorer() {
         ...group.units,
         ...members
           .filter(
-            (m) =>
-              group.name === m.unit ||
-              group.units.some((unit) => unit === m.unit),
+            (m) => group.name === m.unit || group.units.some((unit) => unit === m.unit),
           )
           .map((m) => `${m.name} ${m.role}`),
       ].join(" "),
@@ -74,7 +72,10 @@ export function OrganizationExplorer() {
           Restaurar visão
         </button>
       </div>
-      <p className="team-context">Explore as áreas da equipe e suas funções. As conexões abaixo representam os agrupamentos documentados.</p>
+      <p className="team-context">
+        Explore as áreas da equipe e suas funções. As conexões abaixo representam os
+        agrupamentos documentados.
+      </p>
       <div className="team-grid">
         <nav aria-label="Áreas e subsistemas" className="team-tree">
           {visibleGroups.length ? (
@@ -86,9 +87,7 @@ export function OrganizationExplorer() {
                     <div className="team-branch-header">
                       <button
                         type="button"
-                        aria-current={
-                          selected.unit === entry.name ? "true" : undefined
-                        }
+                        aria-current={selected.unit === entry.name ? "true" : undefined}
                         aria-controls={detailId}
                         onClick={() =>
                           setSelected({ group: entry.name, unit: entry.name })
@@ -102,17 +101,14 @@ export function OrganizationExplorer() {
                           className="team-expand"
                           aria-expanded={open || !!filter}
                           aria-label={
-                            (open || filter ? "Recolher " : "Expandir ") +
-                            entry.name
+                            (open || filter ? "Recolher " : "Expandir ") + entry.name
                           }
                           disabled={!!filter}
                           onClick={() =>
                             setExpanded({ ...expanded, [entry.name]: !open })
                           }
                         >
-                          <span aria-hidden="true">
-                            {open || filter ? "−" : "+"}
-                          </span>
+                          <span aria-hidden="true">{open || filter ? "−" : "+"}</span>
                         </button>
                       )}
                     </div>
@@ -122,13 +118,9 @@ export function OrganizationExplorer() {
                           <li key={unit}>
                             <button
                               type="button"
-                              aria-current={
-                                selected.unit === unit ? "true" : undefined
-                              }
+                              aria-current={selected.unit === unit ? "true" : undefined}
                               aria-controls={detailId}
-                              onClick={() =>
-                                setSelected({ group: entry.name, unit })
-                              }
+                              onClick={() => setSelected({ group: entry.name, unit })}
                             >
                               {unit}
                             </button>
@@ -144,17 +136,10 @@ export function OrganizationExplorer() {
             <p role="status">Nenhuma área corresponde à sua busca.</p>
           )}
         </nav>
-        <div
-          id={detailId}
-          className="team-detail"
-          aria-live="polite"
-          aria-atomic="true"
-        >
+        <div id={detailId} className="team-detail" aria-live="polite" aria-atomic="true">
           <div key={selected.unit} className="team-detail-content">
             <p className="kicker">
-              {selected.group === selected.unit
-                ? "Estrutura da equipe"
-                : selected.group}
+              {selected.group === selected.unit ? "Estrutura da equipe" : selected.group}
             </p>
             <h3>{selected.unit}</h3>
             {subsystem ? (
@@ -165,9 +150,7 @@ export function OrganizationExplorer() {
             ) : selected.group === selected.unit ? (
               <p>{group?.description}</p>
             ) : (
-              <p>
-                Função vinculada a {selected.group} nas referências da equipe.
-              </p>
+              <p>Função vinculada a {selected.group} nas referências da equipe.</p>
             )}
             <div className="team-profiles">
               <h4>Integrantes</h4>
@@ -176,13 +159,7 @@ export function OrganizationExplorer() {
                   {profiles.map(({ name, role, photo }) => (
                     <li key={name}>
                       {photo && (
-                        <img
-                          src={photo}
-                          width="80"
-                          height="80"
-                          loading="lazy"
-                          alt=""
-                        />
+                        <img src={photo} width="80" height="80" loading="lazy" alt="" />
                       )}
                       <strong>{name}</strong>
                       <span>{role}</span>
@@ -191,8 +168,8 @@ export function OrganizationExplorer() {
                 </ul>
               ) : (
                 <p>
-                  Os perfis e retratos desta área ainda não foram
-                  disponibilizados para o site.
+                  Os perfis e retratos desta área ainda não foram disponibilizados para o
+                  site.
                 </p>
               )}
             </div>

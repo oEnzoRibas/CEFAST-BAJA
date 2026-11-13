@@ -16,19 +16,48 @@ export function useHomeMotion(root: RefObject<HTMLDivElement | null>) {
       context = undefined;
       if (media.matches || document.documentElement.dataset.motion === "reduce") return;
       context = gsap.context(() => {
-        gsap.fromTo(".terrain-chapter img", { scale: 1.12, yPercent: -5 }, {
-          scale: 1, yPercent: 5, ease: "none",
-          scrollTrigger: { trigger: ".terrain-chapter", start: "top bottom", end: "bottom top", scrub: true },
-        });
-        gsap.fromTo(".team-chapter h2", { x: -45 }, {
-          x: 0, ease: "none", scrollTrigger: { trigger: ".team-chapter", start: "top bottom", end: "top 30%", scrub: true },
-        });
+        gsap.fromTo(
+          ".terrain-chapter img",
+          { scale: 1.12, yPercent: -5 },
+          {
+            scale: 1,
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".terrain-chapter",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+        gsap.fromTo(
+          ".team-chapter h2",
+          { x: -45 },
+          {
+            x: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".team-chapter",
+              start: "top bottom",
+              end: "top 30%",
+              scrub: true,
+            },
+          },
+        );
       }, element);
     };
     const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-motion"],
+    });
     media.addEventListener("change", sync);
     sync();
-    return () => { context?.revert(); observer.disconnect(); media.removeEventListener("change", sync); };
+    return () => {
+      context?.revert();
+      observer.disconnect();
+      media.removeEventListener("change", sync);
+    };
   }, [root]);
 }

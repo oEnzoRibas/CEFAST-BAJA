@@ -1,0 +1,2 @@
+cd apps/web || exit 1
+npm exec --no -- lint-staged

@@ -25,8 +25,8 @@ export function SponsorsPage() {
     <>
       <PageIntro label="Parcerias" title="Patrocinadores">
         <p>
-          Parcerias ajudam a transformar o projeto universitário em um veículo
-          que pode ser construído, testado e levado à competição.
+          Parcerias ajudam a transformar o projeto universitário em um veículo que pode
+          ser construído, testado e levado à competição.
         </p>
       </PageIntro>
       <section className="portal-width portal-section">
@@ -57,8 +57,8 @@ export function SponsorsPage() {
       <section className="portal-width portal-section ruled-section">
         <h2>Seja um parceiro</h2>
         <p>
-          Materiais, serviços e apoio institucional podem ajudar nas etapas de
-          fabricação, testes e participação em competições.
+          Materiais, serviços e apoio institucional podem ajudar nas etapas de fabricação,
+          testes e participação em competições.
         </p>
         <CommercialContact />
       </section>
@@ -71,8 +71,8 @@ export function SelectionPage() {
     <>
       <PageIntro label="Faça parte da equipe" title="Processo seletivo">
         <p>
-          O processo seletivo é a porta de entrada para atuar em Engenharia,
-          Gestão ou Marketing.
+          O processo seletivo é a porta de entrada para atuar em Engenharia, Gestão ou
+          Marketing.
         </p>
       </PageIntro>
       <section className="portal-width portal-section reading-column">
@@ -80,8 +80,7 @@ export function SelectionPage() {
           <>
             <h2>Inscrições fechadas</h2>
             <p>
-              Novas oportunidades serão divulgadas após a confirmação do próximo
-              edital.
+              Novas oportunidades serão divulgadas após a confirmação do próximo edital.
             </p>
             {selection.guidance && (
               <a className="action" href={selection.guidance.url}>
@@ -94,9 +93,7 @@ export function SelectionPage() {
             <h2>Inscrições abertas</h2>
             <p>
               Prazo:{" "}
-              <time dateTime={selection.deadline}>
-                {formatDate(selection.deadline)}
-              </time>
+              <time dateTime={selection.deadline}>{formatDate(selection.deadline)}</time>
             </p>
             <div className="portal-actions">
               <a className="action" href={selection.noticeUrl}>
@@ -112,8 +109,7 @@ export function SelectionPage() {
             <ol>
               {selection.schedule.map((item) => (
                 <li key={item.date + item.label}>
-                  <time dateTime={item.date}>{formatDate(item.date)}</time> ·{" "}
-                  {item.label}
+                  <time dateTime={item.date}>{formatDate(item.date)}</time> · {item.label}
                 </li>
               ))}
             </ol>
@@ -131,9 +127,7 @@ export function SupportPage() {
   return (
     <>
       <PageIntro label="Apoio institucional" title="Apoie a CEFAST">
-        <p>
-          Conheça as formas de contribuir com o desenvolvimento do projeto Baja.
-        </p>
+        <p>Conheça as formas de contribuir com o desenvolvimento do projeto Baja.</p>
       </PageIntro>
       <section className="portal-width portal-section">
         <h2>Como contribuir</h2>

@@ -12,10 +12,7 @@ export function SiteHeader({ path }: { path: string }) {
   useEffect(() => {
     if (!menuOpen) return;
     function dismiss(event: PointerEvent) {
-      if (
-        event.target instanceof Node &&
-        !header.current?.contains(event.target)
-      )
+      if (event.target instanceof Node && !header.current?.contains(event.target))
         setMenuOpen(false);
     }
     document.addEventListener("pointerdown", dismiss);
@@ -27,8 +24,7 @@ export function SiteHeader({ path }: { path: string }) {
       ref={header}
       className={path === "/" ? "site-header cinematic-header" : "site-header"}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setMenuOpen(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {

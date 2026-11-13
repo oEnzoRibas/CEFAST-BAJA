@@ -1,8 +1,5 @@
 import { useEffect } from "react";
-import {
-  AboutPage,
-  InstitutionalPage,
-} from "./features/institutional/InstitutionalPage";
+import { AboutPage, InstitutionalPage } from "./features/institutional/InstitutionalPage";
 import { PortalLayout } from "./features/institutional/PortalLayout";
 import { VehiclePage } from "./features/institutional/VehiclePage";
 import {
@@ -10,11 +7,7 @@ import {
   SponsorsPage,
   SupportPage,
 } from "./features/institutional/CommunityPages";
-import {
-  ArticlePage,
-  NewsPage,
-  NotFoundPage,
-} from "./features/institutional/NewsPages";
+import { ArticlePage, NewsPage, NotFoundPage } from "./features/institutional/NewsPages";
 import { articles } from "./features/institutional/portalContent";
 import "./App.css";
 
@@ -33,9 +26,7 @@ const pages = {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  const page = Object.hasOwn(pages, path)
-    ? pages[path as keyof typeof pages]
-    : undefined;
+  const page = Object.hasOwn(pages, path) ? pages[path as keyof typeof pages] : undefined;
   const articleSlug = /^\/blog\/([a-z0-9-]+)$/.exec(path)?.[1];
   const article = articles.find((item) => item.slug === articleSlug);
   const title = page?.title ?? article?.title ?? "Página não encontrada";

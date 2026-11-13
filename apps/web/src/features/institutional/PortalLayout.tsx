@@ -4,13 +4,7 @@ import { MotionPreference } from "../../components/MotionPreference";
 import { officialContact, portalNavigation } from "./portalContent";
 import { SiteHeader } from "./SiteHeader";
 
-export function PortalLayout({
-  path,
-  children,
-}: {
-  path: string;
-  children: ReactNode;
-}) {
+export function PortalLayout({ path, children }: { path: string; children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#conteudo">

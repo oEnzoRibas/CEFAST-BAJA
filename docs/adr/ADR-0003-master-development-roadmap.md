@@ -223,3 +223,7 @@ O novo briefing autoriza PRs revisáveis na stack para a entrega inicial de hero
 ### Desempenho antes da expansão visual — ADR-0009
 
 Após relato de travamentos, priorizar entrada leve, nível de detalhe e orçamento de renderização. Organograma gráfico e demais páginas permanecem no plano e devem respeitar os limites medidos. Ver [ADR-0009](ADR-0009-render-budget.md).
+
+### Qualidade automática — ADR-0010
+
+Prettier, ESLint no pre-commit e verificações no CI acompanham o frontend. Formatação e configuração seguem em camada própria da stack, após a otimização de renderização. Ver [ADR-0010](ADR-0010-automatic-code-quality.md).

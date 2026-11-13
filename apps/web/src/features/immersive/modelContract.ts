@@ -35,11 +35,16 @@ export function approvedModel(manifest: ModelManifest, origin: string) {
     if (
       !validTransport ||
       !Array.isArray(manifest.components) ||
-      new Set(manifest.components.map((component) => component.id)).size !== manifest.components.length ||
-      !manifest.components.every((component) =>
-        component.id && component.node &&
-        (component.nodeIndex === undefined || (Number.isInteger(component.nodeIndex) && component.nodeIndex >= 0)) &&
-        (!component.subsystem || (component.evidence?.trim() && component.nodeIndex !== undefined))
+      new Set(manifest.components.map((component) => component.id)).size !==
+        manifest.components.length ||
+      !manifest.components.every(
+        (component) =>
+          component.id &&
+          component.node &&
+          (component.nodeIndex === undefined ||
+            (Number.isInteger(component.nodeIndex) && component.nodeIndex >= 0)) &&
+          (!component.subsystem ||
+            (component.evidence?.trim() && component.nodeIndex !== undefined)),
       ) ||
       url.username ||
       url.password ||

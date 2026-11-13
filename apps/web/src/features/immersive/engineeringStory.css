@@ -1,119 +1,616 @@
-html[data-story-scroll="active"] { scroll-behavior: auto; }
-.cinematic-home { background: #101112; color: #eeeae4; --paper: #eeeae4; }
-.engineering-story { --story-progress: 0; background: #101112; color: #eeeae4; display: grid; grid-template-columns: minmax(0,1fr); }
-.story-stage, .story-chapters { grid-area: 1/1; }
-.story-stage { position: sticky; top: 82px; height: calc(100svh - 82px); min-height: 600px; align-self: start; overflow: hidden; isolation: isolate; }
-.story-render,.cad-overlay,.cad-canvas,.story-shade { position: absolute; inset: 0; }
-.story-render img,.cad-canvas canvas { width: 100%; height: 100%; object-fit: cover; }
-.story-shade { background: linear-gradient(#10111299,transparent 50%,#101112cc); }
-.cad-canvas { visibility: hidden; }
-.cad-overlay[data-ready="true"] .cad-canvas { visibility: visible; }
-.studio-wordmark { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); font-size: clamp(8rem,23vw,24rem); font-weight: 900; letter-spacing: -.065em; line-height: 1; color: #ffffff05; pointer-events: none; }
-.story-progress { position: absolute; bottom: 0; height: 2px; width: 100%; background: var(--red); transform: scaleX(var(--story-progress)); transform-origin: left; }
-.story-source,.story-loading,.cad-overlay > p { position: absolute; right: 2.5rem; bottom: 1.1rem; font-size: .65rem; color: #a7a9ad; letter-spacing: .07em; }
-.story-loading,.cad-overlay > p { bottom: 4rem; background: #101112; padding: .5rem; }
-.story-chapters { pointer-events: none; z-index: 1; width: 100%; max-width: none; }
-.story-chapter { min-height: max(600px,calc(100svh - 82px)); padding: 3rem 0; position: relative; display: flex; align-items: center; }
-.story-chapter:first-child { align-items: start; text-align: center; }
-.story-copy { width: min(38%,32rem); margin-left: 3vw; }
-.story-chapter:first-child .story-copy { width: 100%; max-width: none; margin: 0; }
-.story-kicker,.chapter-caption,.console-label { font-size: .66rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 700; color: #babdc2; }
-.story-copy h1 { font-size: clamp(3rem,6.2vw,7rem); line-height: 1; letter-spacing: -.055em; margin: 1rem 0; }
-.story-copy em,.terrain-copy em,.team-chapter em { font-family: Georgia,serif; font-weight: 400; }
-.story-copy h2 { font-size: clamp(2.5rem,4.5vw,5rem); line-height: 1.05; letter-spacing: -.04em; }
-.story-copy > p:not(.story-kicker) { max-width: 34ch; font-size: 1rem; line-height: 1.7; color: #c1c2c6; margin: 1rem 0; }
-.story-chapter:first-child .story-copy > p:not(.story-kicker) { margin: 0 auto; max-width: none; font-size: .85rem; }
-.story-copy a { pointer-events: auto; }
-.story-chapter:first-child .action { position: absolute; bottom: 3.6rem; left: 3vw; background: transparent; border-bottom: 1px solid #777; padding: .8rem 0; font-size: .8rem; }
-.story-copy .quiet-link { color: white; }
-.story-chapter:not(:first-child) .story-copy { background: #101112da; padding: 2rem; border-left: 2px solid var(--red); }
-.studio-modes { position: absolute; bottom: 3.2rem; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 1.2rem; z-index: 3; white-space: nowrap; }
-.studio-modes > span { font-size: .55rem; color: #9a9da2; letter-spacing: .12em; }
-.studio-modes button,.studio-modes a { font: inherit; font-size: .7rem; color: #a7a9ad; background: none; border: 0; padding: .7rem 0; min-height: 44px; cursor: pointer; text-decoration: none; }
-.studio-modes [aria-pressed="true"] { color: white; border-bottom: 2px solid var(--red); }
-.cad-explorer { position: absolute; right: 2.5rem; bottom: 3.2rem; z-index: 4; width: 17rem; color: #eeeae4; }
-.cad-explorer summary { cursor: pointer; list-style: none; min-height: 44px; padding: .8rem 0; border-bottom: 1px solid #666; font-size: .8rem; display: flex; justify-content: space-between; }
-.engineering-console { position: absolute; bottom: 3.5rem; right: 0; width: 22rem; max-width: calc(100vw - 2rem); background: #17191bf5; border: 1px solid #444; padding: 1.2rem; box-shadow: 0 20px 60px #0008; max-height: 65svh; overflow: auto; }
-.cad-options { display: grid; margin-top: .7rem; }
-.cad-options button { min-height: 44px; display: flex; align-items: center; gap: .8rem; background: none; border: 0; border-top: 1px solid #ffffff20; font: inherit; font-size: .78rem; color: #c7c9ce; text-align: left; cursor: pointer; }
-.cad-options button span:last-child { margin-left: auto; }
-.cad-options button[aria-pressed="true"] { color: #fff; box-shadow: inset 2px 0 var(--red); padding-left: .5rem; }
-.cad-detail { display: grid; gap: .6rem; font-size: .85rem; padding-top: 1rem; }
-.cad-detail small { color: #b6bac0; }
-.cinematic-home :is(button,a,summary):focus-visible { outline: 2px solid #ff6155; outline-offset: 4px; }
-.terrain-chapter { position: relative; min-height: 90svh; overflow: hidden; display: grid; align-items: end; }
-.terrain-chapter figure { position: absolute; inset: 0; margin: 0; }
-.terrain-chapter img { width: 100%; height: 100%; object-fit: cover; }
-.terrain-chapter figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#101112 0%,#10111299 30%,transparent 80%); }
-.terrain-chapter figcaption { position: absolute; right: 3vw; top: 2rem; z-index: 1; background: #101112c9; padding: .5rem; font-size: .6rem; letter-spacing: .12em; }
-.terrain-copy { position: relative; z-index: 1; padding: 6rem 6vw; }
-.terrain-copy h2,.team-chapter h2 { font-size: clamp(3rem,7vw,8rem); line-height: 1.03; letter-spacing: -.05em; margin: 1.5rem 0; }
-.terrain-copy > p:not(.story-kicker) { max-width: 38ch; color: #c9c9cb; }
-.cinema-link { color: #eeeae4; display: inline-flex; gap: 3rem; align-items: center; min-height: 44px; border-bottom: 1px solid #666; text-decoration: none; padding: .6rem 0; margin-top: 1rem; }
-.cinema-link span { color: #f14b43; }
-.team-chapter { padding-block: 7rem; }
-.chapter-caption { display: flex; justify-content: space-between; border-top: 1px solid #444; padding-top: 1rem; }
-.team-editorial { display: flex; gap: 4rem; align-items: start; justify-content: end; }
-.team-editorial p { max-width: 35ch; color: #bfc1c5; }
-.discipline-strip { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; }
-.discipline-strip a { display: flex; gap: 1rem; align-items: center; border-top: 1px solid #444; padding: 1.4rem 1rem 1.4rem 0; text-decoration: none; color: #eeeae4; }
-.discipline-strip small { color: #b4b6bb; }
-.discipline-strip a span:last-child { margin-left: auto; color: #ec433b; }
-.next-chapter { padding-block: 2rem 7rem; }
-.next-chapter > a:not(.cinema-link) { display: grid; grid-template-columns: 1fr 3fr auto; align-items: center; gap: 2rem; border-bottom: 1px solid #444; padding: 2rem 0; text-decoration: none; color: #eeeae4; }
-.next-chapter > a > span:first-child { font-size: .75rem; color: #bfc1c5; }
-.next-chapter strong { font-size: clamp(1.5rem,3vw,3rem); letter-spacing: -.04em; }
-.next-chapter > a:hover strong { transform: translateX(10px); }
-.next-chapter strong { transition: transform .25s; }
-.selection-status { margin-top: 1.5rem; color: #bfc1c5; font-size: .85rem; }
-@media(max-width:900px) {
- .studio-modes > span { display: none; }
- .cad-explorer { right: 1.2rem; width: 12rem; }
- .studio-modes { left: 1.2rem; transform: none; }
- .story-chapter:first-child .action { bottom: 7rem; }
- .story-copy { width: 48%; }
- .discipline-strip { grid-template-columns: repeat(2,1fr); }
+html[data-story-scroll="active"] {
+  scroll-behavior: auto;
 }
-@media(max-width:600px) {
- .story-stage { height: 66svh; min-height: 480px; top: 82px; }
- .story-chapter { min-height: 85svh; padding: 1rem 0; align-items: end; }
- .story-chapter:first-child { min-height: max(480px,66svh); }
- .story-copy h1 { font-size: 3rem; }
- .story-chapter:first-child .story-copy { padding: .6rem 1rem; }
- .story-chapter:first-child .story-copy > p:not(.story-kicker) { font-size: .72rem; max-width: 30ch; }
- .story-kicker { font-size: .55rem; }
- .story-chapter:first-child .action { bottom: 6.5rem; left: 1.2rem; }
- .story-copy,.story-chapter:not(:first-child) .story-copy { width: calc(100% - 2rem); margin: 0 1rem; padding: 1.2rem; }
- .story-copy h2 { font-size: 2.8rem; }
- .story-source { font-size: .5rem; right: 1rem; }
- .studio-modes { gap: .65rem; bottom: 2.6rem; }
- .studio-modes button,.studio-modes a { font-size: .6rem; }
- .cad-explorer { bottom: 2.6rem; width: 9rem; right: .8rem; }
- .cad-explorer summary { font-size: .65rem; }
- .engineering-console { max-height: 45svh; }
- .terrain-copy { padding: 4rem 1.2rem; }
- .terrain-chapter { min-height: 75svh; }
- .team-chapter { padding-block: 4rem; }
- .team-editorial { flex-direction: column; gap: .5rem; }
- .chapter-caption span:last-child { display: none; }
- .discipline-strip { grid-template-columns: 1fr; margin-top: 2rem; }
- .next-chapter > a:not(.cinema-link) { grid-template-columns: 1fr auto; gap: .5rem; }
- .next-chapter > a > span:first-child { grid-column: 1/-1; }
+.cinematic-home {
+  background: #101112;
+  color: #eeeae4;
+  --paper: #eeeae4;
 }
-@media(prefers-reduced-motion:reduce) { .story-stage { position: relative; top: auto; } .story-progress { display:none; } .next-chapter strong { transition: none; } }
-html[data-motion="reduce"] .story-stage { position: relative; top: auto; }
-html[data-motion="reduce"] .story-progress { display: none; }
+.engineering-story {
+  --story-progress: 0;
+  background: #101112;
+  color: #eeeae4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.story-stage,
+.story-chapters {
+  grid-area: 1/1;
+}
+.story-stage {
+  position: sticky;
+  top: 82px;
+  height: calc(100svh - 82px);
+  min-height: 600px;
+  align-self: start;
+  overflow: hidden;
+  isolation: isolate;
+}
+.story-render,
+.cad-overlay,
+.cad-canvas,
+.story-shade {
+  position: absolute;
+  inset: 0;
+}
+.story-render img,
+.cad-canvas canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-shade {
+  background: linear-gradient(#10111299, transparent 50%, #101112cc);
+}
+.cad-canvas {
+  visibility: hidden;
+}
+.cad-overlay[data-ready="true"] .cad-canvas {
+  visibility: visible;
+}
+.studio-wordmark {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(8rem, 23vw, 24rem);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  color: #ffffff05;
+  pointer-events: none;
+}
+.story-progress {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--red);
+  transform: scaleX(var(--story-progress));
+  transform-origin: left;
+}
+.story-source,
+.story-loading,
+.cad-overlay > p {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 1.1rem;
+  font-size: 0.65rem;
+  color: #a7a9ad;
+  letter-spacing: 0.07em;
+}
+.story-loading,
+.cad-overlay > p {
+  bottom: 4rem;
+  background: #101112;
+  padding: 0.5rem;
+}
+.story-chapters {
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+}
+.story-chapter {
+  min-height: max(600px, calc(100svh - 82px));
+  padding: 3rem 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.story-chapter:first-child {
+  align-items: start;
+  text-align: center;
+}
+.story-copy {
+  width: min(38%, 32rem);
+  margin-left: 3vw;
+}
+.story-chapter:first-child .story-copy {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.story-kicker,
+.chapter-caption,
+.console-label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: #babdc2;
+}
+.story-copy h1 {
+  font-size: clamp(3rem, 6.2vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  margin: 1rem 0;
+}
+.story-copy em,
+.terrain-copy em,
+.team-chapter em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.story-copy h2 {
+  font-size: clamp(2.5rem, 4.5vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.story-copy > p:not(.story-kicker) {
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #c1c2c6;
+  margin: 1rem 0;
+}
+.story-chapter:first-child .story-copy > p:not(.story-kicker) {
+  margin: 0 auto;
+  max-width: none;
+  font-size: 0.85rem;
+}
+.story-copy a {
+  pointer-events: auto;
+}
+.story-chapter:first-child .action {
+  position: absolute;
+  bottom: 3.6rem;
+  left: 3vw;
+  background: transparent;
+  border-bottom: 1px solid #777;
+  padding: 0.8rem 0;
+  font-size: 0.8rem;
+}
+.story-copy .quiet-link {
+  color: white;
+}
+.story-chapter:not(:first-child) .story-copy {
+  background: #101112da;
+  padding: 2rem;
+  border-left: 2px solid var(--red);
+}
+.studio-modes {
+  position: absolute;
+  bottom: 3.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  z-index: 3;
+  white-space: nowrap;
+}
+.studio-modes > span {
+  font-size: 0.55rem;
+  color: #9a9da2;
+  letter-spacing: 0.12em;
+}
+.studio-modes button,
+.studio-modes a {
+  font: inherit;
+  font-size: 0.7rem;
+  color: #a7a9ad;
+  background: none;
+  border: 0;
+  padding: 0.7rem 0;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.studio-modes [aria-pressed="true"] {
+  color: white;
+  border-bottom: 2px solid var(--red);
+}
+.cad-explorer {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 3.2rem;
+  z-index: 4;
+  width: 17rem;
+  color: #eeeae4;
+}
+.cad-explorer summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #666;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+}
+.engineering-console {
+  position: absolute;
+  bottom: 3.5rem;
+  right: 0;
+  width: 22rem;
+  max-width: calc(100vw - 2rem);
+  background: #17191bf5;
+  border: 1px solid #444;
+  padding: 1.2rem;
+  box-shadow: 0 20px 60px #0008;
+  max-height: 65svh;
+  overflow: auto;
+}
+.cad-options {
+  display: grid;
+  margin-top: 0.7rem;
+}
+.cad-options button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid #ffffff20;
+  font: inherit;
+  font-size: 0.78rem;
+  color: #c7c9ce;
+  text-align: left;
+  cursor: pointer;
+}
+.cad-options button span:last-child {
+  margin-left: auto;
+}
+.cad-options button[aria-pressed="true"] {
+  color: #fff;
+  box-shadow: inset 2px 0 var(--red);
+  padding-left: 0.5rem;
+}
+.cad-detail {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  padding-top: 1rem;
+}
+.cad-detail small {
+  color: #b6bac0;
+}
+.cinematic-home :is(button, a, summary):focus-visible {
+  outline: 2px solid #ff6155;
+  outline-offset: 4px;
+}
+.terrain-chapter {
+  position: relative;
+  min-height: 90svh;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+}
+.terrain-chapter figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.terrain-chapter img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.terrain-chapter figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #101112 0%, #10111299 30%, transparent 80%);
+}
+.terrain-chapter figcaption {
+  position: absolute;
+  right: 3vw;
+  top: 2rem;
+  z-index: 1;
+  background: #101112c9;
+  padding: 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+.terrain-copy {
+  position: relative;
+  z-index: 1;
+  padding: 6rem 6vw;
+}
+.terrain-copy h2,
+.team-chapter h2 {
+  font-size: clamp(3rem, 7vw, 8rem);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+  margin: 1.5rem 0;
+}
+.terrain-copy > p:not(.story-kicker) {
+  max-width: 38ch;
+  color: #c9c9cb;
+}
+.cinema-link {
+  color: #eeeae4;
+  display: inline-flex;
+  gap: 3rem;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #666;
+  text-decoration: none;
+  padding: 0.6rem 0;
+  margin-top: 1rem;
+}
+.cinema-link span {
+  color: #f14b43;
+}
+.team-chapter {
+  padding-block: 7rem;
+}
+.chapter-caption {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+.team-editorial {
+  display: flex;
+  gap: 4rem;
+  align-items: start;
+  justify-content: end;
+}
+.team-editorial p {
+  max-width: 35ch;
+  color: #bfc1c5;
+}
+.discipline-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 4rem;
+}
+.discipline-strip a {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-top: 1px solid #444;
+  padding: 1.4rem 1rem 1.4rem 0;
+  text-decoration: none;
+  color: #eeeae4;
+}
+.discipline-strip small {
+  color: #b4b6bb;
+}
+.discipline-strip a span:last-child {
+  margin-left: auto;
+  color: #ec433b;
+}
+.next-chapter {
+  padding-block: 2rem 7rem;
+}
+.next-chapter > a:not(.cinema-link) {
+  display: grid;
+  grid-template-columns: 1fr 3fr auto;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid #444;
+  padding: 2rem 0;
+  text-decoration: none;
+  color: #eeeae4;
+}
+.next-chapter > a > span:first-child {
+  font-size: 0.75rem;
+  color: #bfc1c5;
+}
+.next-chapter strong {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  letter-spacing: -0.04em;
+}
+.next-chapter > a:hover strong {
+  transform: translateX(10px);
+}
+.next-chapter strong {
+  transition: transform 0.25s;
+}
+.selection-status {
+  margin-top: 1.5rem;
+  color: #bfc1c5;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .studio-modes > span {
+    display: none;
+  }
+  .cad-explorer {
+    right: 1.2rem;
+    width: 12rem;
+  }
+  .studio-modes {
+    left: 1.2rem;
+    transform: none;
+  }
+  .story-chapter:first-child .action {
+    bottom: 7rem;
+  }
+  .story-copy {
+    width: 48%;
+  }
+  .discipline-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .story-stage {
+    height: 66svh;
+    min-height: 480px;
+    top: 82px;
+  }
+  .story-chapter {
+    min-height: 85svh;
+    padding: 1rem 0;
+    align-items: end;
+  }
+  .story-chapter:first-child {
+    min-height: max(480px, 66svh);
+  }
+  .story-copy h1 {
+    font-size: 3rem;
+  }
+  .story-chapter:first-child .story-copy {
+    padding: 0.6rem 1rem;
+  }
+  .story-chapter:first-child .story-copy > p:not(.story-kicker) {
+    font-size: 0.72rem;
+    max-width: 30ch;
+  }
+  .story-kicker {
+    font-size: 0.55rem;
+  }
+  .story-chapter:first-child .action {
+    bottom: 6.5rem;
+    left: 1.2rem;
+  }
+  .story-copy,
+  .story-chapter:not(:first-child) .story-copy {
+    width: calc(100% - 2rem);
+    margin: 0 1rem;
+    padding: 1.2rem;
+  }
+  .story-copy h2 {
+    font-size: 2.8rem;
+  }
+  .story-source {
+    font-size: 0.5rem;
+    right: 1rem;
+  }
+  .studio-modes {
+    gap: 0.65rem;
+    bottom: 2.6rem;
+  }
+  .studio-modes button,
+  .studio-modes a {
+    font-size: 0.6rem;
+  }
+  .cad-explorer {
+    bottom: 2.6rem;
+    width: 9rem;
+    right: 0.8rem;
+  }
+  .cad-explorer summary {
+    font-size: 0.65rem;
+  }
+  .engineering-console {
+    max-height: 45svh;
+  }
+  .terrain-copy {
+    padding: 4rem 1.2rem;
+  }
+  .terrain-chapter {
+    min-height: 75svh;
+  }
+  .team-chapter {
+    padding-block: 4rem;
+  }
+  .team-editorial {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .chapter-caption span:last-child {
+    display: none;
+  }
+  .discipline-strip {
+    grid-template-columns: 1fr;
+    margin-top: 2rem;
+  }
+  .next-chapter > a:not(.cinema-link) {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+  .next-chapter > a > span:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-stage {
+    position: relative;
+    top: auto;
+  }
+  .story-progress {
+    display: none;
+  }
+  .next-chapter strong {
+    transition: none;
+  }
+}
+html[data-motion="reduce"] .story-stage {
+  position: relative;
+  top: auto;
+}
+html[data-motion="reduce"] .story-progress {
+  display: none;
+}
 
-.site-header.cinematic-header { background: #101112; border-bottom: 1px solid #ffffff18; }
-.cinematic-header .wordmark,.cinematic-header .navigation a { color: #eeeae4; }
-.site-header.cinematic-header .navigation .header-support { background: #ab2027; }
-.cinematic-header .menu-toggle { color: #eeeae4; border-color: #555; background: #101112; }
-.cinematic-header .navigation.is-open { background: #101112; }
+.site-header.cinematic-header {
+  background: #101112;
+  border-bottom: 1px solid #ffffff18;
+}
+.cinematic-header .wordmark,
+.cinematic-header .navigation a {
+  color: #eeeae4;
+}
+.site-header.cinematic-header .navigation .header-support {
+  background: #ab2027;
+}
+.cinematic-header .menu-toggle {
+  color: #eeeae4;
+  border-color: #555;
+  background: #101112;
+}
+.cinematic-header .navigation.is-open {
+  background: #101112;
+}
 
-@media(max-width:600px) { .story-chapter:first-child .action { bottom: 6.5rem; font-size: .65rem; } }
+@media (max-width: 600px) {
+  .story-chapter:first-child .action {
+    bottom: 6.5rem;
+    font-size: 0.65rem;
+  }
+}
 
-.cad-activation { position: absolute; z-index: 5; right: 2.5rem; top: 1rem; min-height: 44px; padding: .65rem 1rem; border: 1px solid #96999d; background: #101112ed; color: #fff; cursor: pointer; font: inherit; font-size: .75rem; }
-@media(max-width:600px) { .cad-activation { top: auto; bottom: 2.5rem; right: 1rem; font-size: .7rem; } .cad-overlay .cad-explorer { bottom: 5.7rem; } }
+.cad-activation {
+  position: absolute;
+  z-index: 5;
+  right: 2.5rem;
+  top: 1rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #96999d;
+  background: #101112ed;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+}
+@media (max-width: 600px) {
+  .cad-activation {
+    top: auto;
+    bottom: 2.5rem;
+    right: 1rem;
+    font-size: 0.7rem;
+  }
+  .cad-overlay .cad-explorer {
+    bottom: 5.7rem;
+  }
+}
 
-.cad-quality { position: absolute; z-index: 5; left: 2rem; top: 1rem; min-height: 44px; background: #101112ed; color: #fff; border: 1px solid #777; padding: .6rem; cursor: pointer; font-size: .7rem; }
-@media(max-width:600px) { .cad-quality { top: auto; left: 1rem; bottom: 2.5rem; font-size: .6rem; max-width: 45%; } }
+.cad-quality {
+  position: absolute;
+  z-index: 5;
+  left: 2rem;
+  top: 1rem;
+  min-height: 44px;
+  background: #101112ed;
+  color: #fff;
+  border: 1px solid #777;
+  padding: 0.6rem;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+@media (max-width: 600px) {
+  .cad-quality {
+    top: auto;
+    left: 1rem;
+    bottom: 2.5rem;
+    font-size: 0.6rem;
+    max-width: 45%;
+  }
+}

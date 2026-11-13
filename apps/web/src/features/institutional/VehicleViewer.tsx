@@ -89,10 +89,7 @@ export default function VehicleViewer() {
       renderer.domElement.removeEventListener("webglcontextlost", contextLost);
       controls.dispose();
       scene.traverse((object) => {
-        if (
-          object instanceof THREE.Mesh ||
-          object instanceof THREE.LineSegments
-        ) {
+        if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
           object.geometry.dispose();
           for (const material of Array.isArray(object.material)
             ? object.material
@@ -108,29 +105,21 @@ export default function VehicleViewer() {
   if (failed)
     return (
       <p role="status">
-        Este dispositivo não conseguiu abrir o modelo 3D. As imagens da galeria
-        continuam disponíveis.
+        Este dispositivo não conseguiu abrir o modelo 3D. As imagens da galeria continuam
+        disponíveis.
       </p>
     );
   return (
     <div className="vehicle-viewer">
       <div className="viewer-canvas" ref={host} />
-      <div
-        className="gallery-controls"
-        role="group"
-        aria-label="Câmera do modelo 3D"
-      >
-        {(
-          ["Perspectiva", "Frente", "Lateral", "Aproximar", "Afastar"] as const
-        ).map((action) => (
-          <button
-            key={action}
-            type="button"
-            onClick={() => change.current?.(action)}
-          >
-            {action}
-          </button>
-        ))}
+      <div className="gallery-controls" role="group" aria-label="Câmera do modelo 3D">
+        {(["Perspectiva", "Frente", "Lateral", "Aproximar", "Afastar"] as const).map(
+          (action) => (
+            <button key={action} type="button" onClick={() => change.current?.(action)}>
+              {action}
+            </button>
+          ),
+        )}
       </div>
     </div>
   );

@@ -46,8 +46,7 @@ export const vehicleImages = [
 export const organization = [
   {
     name: "Orientação",
-    description:
-      "Professores oferecem apoio educacional, técnico e institucional.",
+    description: "Professores oferecem apoio educacional, técnico e institucional.",
   },
   {
     name: "Capitania",

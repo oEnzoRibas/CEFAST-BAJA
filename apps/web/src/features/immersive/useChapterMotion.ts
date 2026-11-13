@@ -64,10 +64,7 @@ export function useChapterMotion(
               ease: "none",
               onUpdate: () => {
                 progress.current = camera.value;
-                section.style.setProperty(
-                  "--story-progress",
-                  String(camera.value),
-                );
+                section.style.setProperty("--story-progress", String(camera.value));
                 renderFrameRef.current?.();
               },
             },

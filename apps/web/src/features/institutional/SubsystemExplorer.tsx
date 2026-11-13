@@ -8,11 +8,7 @@ export function SubsystemExplorer() {
 
   return (
     <div className="subsystem-explorer">
-      <div
-        className="explorer-navigation"
-        role="group"
-        aria-label="Explorar subsistemas"
-      >
+      <div className="explorer-navigation" role="group" aria-label="Explorar subsistemas">
         {institutionalContent.subsystems.map((item, index) => (
           <button
             type="button"
@@ -21,9 +17,7 @@ export function SubsystemExplorer() {
             aria-controls="subsystem-detail"
             onClick={() => setSelected(index)}
           >
-            <span className="system-number">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            <span className="system-number">{String(index + 1).padStart(2, "0")}</span>
             <span>{item.name}</span>
             <span aria-hidden="true">↗</span>
           </button>

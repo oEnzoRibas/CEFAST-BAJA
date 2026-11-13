@@ -13,11 +13,16 @@ export function EngineeringStory() {
   const root = useRef<HTMLElement>(null);
   const renderFrameRef = useRef<(() => void) | null>(null);
   const progress = useChapterMotion(root, renderFrameRef);
-  const model = useMemo(() => approvedModel(
-    prototype.status === "approved" && detail && prototype.detailUrl
-      ? { ...prototype, url: prototype.detailUrl } : prototype,
-    window.location.origin,
-  ), [detail]);
+  const model = useMemo(
+    () =>
+      approvedModel(
+        prototype.status === "approved" && detail && prototype.detailUrl
+          ? { ...prototype, url: prototype.detailUrl }
+          : prototype,
+        window.location.origin,
+      ),
+    [detail],
+  );
   const panorama = vehicleImages[4];
 
   return (
@@ -29,21 +34,42 @@ export function EngineeringStory() {
       data-cinematic="true"
     >
       <div className="story-stage">
-        {!cadReady && <div className="story-render">
-          <img
-            src={panorama.src}
-            alt={panorama.alt}
-            width={panorama.width}
-            height={panorama.height}
-            fetchPriority="high"
-          />
-        </div>}
-        {model && <button className="cad-activation" type="button" onClick={() => { setEnabled(!enabled); setCadReady(false); }}>
-          {enabled ? "Voltar à versão leve" : "Ativar experiência 3D"}
-        </button>}
-        {model && enabled && <button className="cad-quality" type="button" aria-pressed={detail} onClick={() => { setCadReady(false); setDetail(!detail); }}>
-          {detail ? "Usar 3D otimizado" : "Carregar detalhe completo"}
-        </button>}
+        {!cadReady && (
+          <div className="story-render">
+            <img
+              src={panorama.src}
+              alt={panorama.alt}
+              width={panorama.width}
+              height={panorama.height}
+              fetchPriority="high"
+            />
+          </div>
+        )}
+        {model && (
+          <button
+            className="cad-activation"
+            type="button"
+            onClick={() => {
+              setEnabled(!enabled);
+              setCadReady(false);
+            }}
+          >
+            {enabled ? "Voltar à versão leve" : "Ativar experiência 3D"}
+          </button>
+        )}
+        {model && enabled && (
+          <button
+            className="cad-quality"
+            type="button"
+            aria-pressed={detail}
+            onClick={() => {
+              setCadReady(false);
+              setDetail(!detail);
+            }}
+          >
+            {detail ? "Usar 3D otimizado" : "Carregar detalhe completo"}
+          </button>
+        )}
         {model && enabled && (
           <Suspense
             fallback={
@@ -52,7 +78,8 @@ export function EngineeringStory() {
               </p>
             }
           >
-            <CadStage key={model.url}
+            <CadStage
+              key={model.url}
               model={model}
               onReady={setCadReady}
               progress={progress}
@@ -61,7 +88,9 @@ export function EngineeringStory() {
           </Suspense>
         )}
         {!cadReady && <div className="story-shade" aria-hidden="true" />}
-        <div className="studio-wordmark" aria-hidden="true">CEFAST</div>
+        <div className="studio-wordmark" aria-hidden="true">
+          CEFAST
+        </div>
         <div className="story-progress" aria-hidden="true" />
         <p className="story-source">
           {cadReady
@@ -76,9 +105,7 @@ export function EngineeringStory() {
             <h1 className="story-title" id="machine-title">
               Feito para <em>superar.</em>
             </h1>
-            <p>
-              Engenharia que sai do papel. E encontra seu terreno.
-            </p>
+            <p>Engenharia que sai do papel. E encontra seu terreno.</p>
             <a className="action" href="#engenharia">
               Explore o projeto <span aria-hidden="true">↓</span>
             </a>
@@ -91,11 +118,15 @@ export function EngineeringStory() {
         >
           <div className="story-copy">
             <p className="story-kicker">01 / Dentro da engenharia</p>
-            <h2 id="engineering-title">Cada detalhe.<br /><em>Um propósito.</em></h2>
+            <h2 id="engineering-title">
+              Cada detalhe.
+              <br />
+              <em>Um propósito.</em>
+            </h2>
             <p>
-              Do chassi à transmissão, cada conjunto precisa funcionar com os
-              demais. As vistas do veículo mostram como estrutura, suspensão e
-              cockpit ocupam o mesmo espaço.
+              Do chassi à transmissão, cada conjunto precisa funcionar com os demais. As
+              vistas do veículo mostram como estrutura, suspensão e cockpit ocupam o mesmo
+              espaço.
             </p>
             <a className="quiet-link" href="/carros">
               Ver a galeria do veículo ↗
@@ -105,10 +136,14 @@ export function EngineeringStory() {
         <section className="story-chapter" aria-labelledby="systems-title">
           <div className="story-copy">
             <p className="story-kicker">02 / Sistemas conectados</p>
-            <h2 id="systems-title">Nada trabalha<br /><em>sozinho.</em></h2>
+            <h2 id="systems-title">
+              Nada trabalha
+              <br />
+              <em>sozinho.</em>
+            </h2>
             <p>
-              Freio, Powertrain, Eletrônica, Suspensão e Direção, Cálculo
-              Estrutural e Design e Ergonomia integram a Engenharia da CEFAST.
+              Freio, Powertrain, Eletrônica, Suspensão e Direção, Cálculo Estrutural e
+              Design e Ergonomia integram a Engenharia da CEFAST.
             </p>
             <a className="quiet-link" href="/carros#subsistemas">
               Conheça os subsistemas ↗
