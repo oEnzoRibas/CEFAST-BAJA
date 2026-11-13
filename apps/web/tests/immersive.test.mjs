@@ -86,7 +86,7 @@ test("three chapters, actual wheel scroll, navigation and reduced motion", async
   try {
     await substituteManifest(page, { status: "unavailable" });
     await page.goto(base);
-    await page.getByRole("heading", { name: "A máquina." }).waitFor();
+    await page.getByRole("heading", { name: "Feito para superar." }).waitFor();
     assert.equal(await page.locator(".story-chapter").count(), 3);
     assert.equal(await page.locator("canvas").count(), 0);
     await wheelThroughStory(page);
@@ -225,7 +225,7 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
     await fallback.waitFor();
     assert.ok(
       await page
-        .getByAltText("Render do Baja azul e laranja em terreno aberto")
+        .locator(".story-render").getByAltText("Render do Baja azul e laranja em terreno aberto")
         .isVisible(),
     );
   } finally {
@@ -250,15 +250,17 @@ test("studio selection, stationary rendering, offscreen suspension and mobile la
     assert.equal((await read()).frames, start.frames, "idle scene must not render");
     const evidence = process.env.CEFAST_QA_OUTPUT;
     if (evidence) { await mkdir(evidence, { recursive: true }); await page.screenshot({path: join(evidence, "studio-desktop.png")}); }
-    await page.getByRole("button", { name: "Suspensão e Direção", exact: true }).press("Enter");
+    await page.locator(".cad-explorer summary").click();
+    await page.getByRole("button", { name: /Suspensão e Direção/ }).press("Enter");
     await page.getByText("Destaque parcial: cubos e mangas de eixo identificados no CAD.").waitFor();
     await page.waitForTimeout(100);
     assert.ok(Number((await read()).frames) > Number(start.frames));
     if (evidence) await page.screenshot({path: join(evidence, "studio-subsystem.png")});
-    await page.getByRole("button", { name: "Chassi", exact: true }).click();
+    await page.getByRole("button", { name: /Chassi/ }).click();
     await page.getByText("Identificação das peças em revisão. Exibindo o carro completo.").waitFor();
-    await page.getByRole("button", { name: "Carro completo", exact: true }).click();
+    await page.getByRole("button", { name: /Carro completo/ }).click();
     assert.equal(await page.locator(".cad-detail").count(), 0);
+    await page.locator(".cad-explorer summary").click();
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(400);
     const offscreen = await read();
@@ -298,4 +300,38 @@ test("vehicle manifest references the exact optimized CAD nodes and bytes", asyn
   }
   assert.equal(manifest.explodedView, false);
   assert.equal(approvedModel({...model, components:[{id:"bad",node:"Part",nodeIndex:-1,subsystem:"chassis"}]},base), null);
+});
+
+
+test("cinematic modes, contextual console and responsive Home chapters", async () => {
+  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  try {
+    await page.goto(base);
+    await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+    const canvas = page.locator(".cad-canvas canvas");
+    const studio = await canvas.screenshot();
+    await page.getByRole("button",{name:"02 Técnica"}).click();
+    await page.waitForTimeout(100);
+    assert.notDeepEqual(await canvas.screenshot(),studio);
+    assert.equal(await page.getByRole("button",{name:"02 Técnica"}).getAttribute("aria-pressed"),"true");
+    await page.getByRole("button",{name:"01 Estúdio"}).click();
+    assert.equal(await page.locator(".cad-explorer").getAttribute("open"),null);
+    const evidence = process.env.CEFAST_QA_OUTPUT;
+    for (const width of [1440,768,390,320]) {
+      await page.setViewportSize({width,height:width > 600 ? 1000 : 844});
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.waitForTimeout(150);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+      if(evidence) await page.screenshot({path:join(evidence,`home-${width}.png`)});
+    }
+    await page.setViewportSize({width:1440,height:1000});
+    await page.getByRole("link",{name:"03 Terreno"}).click();
+    await page.locator("#terreno").scrollIntoViewIfNeeded();
+    if(evidence) await page.screenshot({path:join(evidence,"home-terrain.png")});
+    await page.locator("#equipe").scrollIntoViewIfNeeded();
+    if(evidence) await page.screenshot({path:join(evidence,"home-team.png")});
+    for (const route of ["/carros","/sobre","/patrocinadores","/processo-seletivo","/apoie","/blog"]) {
+      assert.ok(await page.locator(`.cinematic-home a[href="${route}"]`).count());
+    }
+  } finally {await page.close();}
 });

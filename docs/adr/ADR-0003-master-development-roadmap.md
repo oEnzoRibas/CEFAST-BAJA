@@ -215,3 +215,7 @@ The [CAD derivative and team explorer decision](ADR-0006-cad-derivative-and-team
 ### Revisão de apresentação e desempenho — ADR-0007
 
 A fase imersiva prioriza estúdio CAD estável, catálogo versionado e destaque de subsistemas identificados. Vista explodida fica posterior. A implementação desta revisão permanece local até validação visual e autorização explícita para PR. Ver [ADR-0007](ADR-0007-cad-studio-and-vehicle-catalog.md).
+
+### Home cinematográfica — ADR-0008
+
+O novo briefing autoriza PRs revisáveis na stack para a entrega inicial de hero/Home. Estúdio, narrativa, terreno e participação compõem esta etapa. Organograma gráfico e as demais páginas seguem em etapas futuras, sem alegar que o redesign integral está concluído. Ver [ADR-0008](ADR-0008-cinematic-home.md).

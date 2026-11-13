@@ -20,6 +20,7 @@ export function EngineeringStory() {
       ref={root}
       id="inicio"
       aria-label="Explore o projeto Baja"
+      data-cinematic="true"
     >
       <div className="story-stage">
         {!cadReady && <div className="story-render">
@@ -48,6 +49,7 @@ export function EngineeringStory() {
           </Suspense>
         )}
         {!cadReady && <div className="story-shade" aria-hidden="true" />}
+        <div className="studio-wordmark" aria-hidden="true">CEFAST</div>
         <div className="story-progress" aria-hidden="true" />
         <p className="story-source">
           {model
@@ -58,13 +60,12 @@ export function EngineeringStory() {
       <div className="story-chapters portal-width">
         <section className="story-chapter" aria-labelledby="machine-title">
           <div className="story-copy">
-            <p className="story-kicker">CEFET-MG / CEFAST Baja</p>
+            <p className="story-kicker">CEFAST BAJA / ENGINEERED TO CONQUER</p>
             <h1 className="story-title" id="machine-title">
-              A máquina<span>.</span>
+              Feito para <em>superar.</em>
             </h1>
             <p>
-              Um projeto universitário de engenharia feito para o desafio
-              off-road.
+              Engenharia que sai do papel. E encontra seu terreno.
             </p>
             <a className="action" href="#engenharia">
               Explore o projeto <span aria-hidden="true">↓</span>
@@ -77,8 +78,8 @@ export function EngineeringStory() {
           aria-labelledby="engineering-title"
         >
           <div className="story-copy">
-            <p className="story-kicker">Desenvolvimento</p>
-            <h2 id="engineering-title">A engenharia</h2>
+            <p className="story-kicker">01 / Dentro da engenharia</p>
+            <h2 id="engineering-title">Cada detalhe.<br /><em>Um propósito.</em></h2>
             <p>
               Do chassi à transmissão, cada conjunto precisa funcionar com os
               demais. As vistas do veículo mostram como estrutura, suspensão e
@@ -91,8 +92,8 @@ export function EngineeringStory() {
         </section>
         <section className="story-chapter" aria-labelledby="systems-title">
           <div className="story-copy">
-            <p className="story-kicker">Equipes técnicas</p>
-            <h2 id="systems-title">Os subsistemas</h2>
+            <p className="story-kicker">02 / Sistemas conectados</p>
+            <h2 id="systems-title">Nada trabalha<br /><em>sozinho.</em></h2>
             <p>
               Freio, Powertrain, Eletrônica, Suspensão e Direção, Cálculo
               Estrutural e Design e Ergonomia integram a Engenharia da CEFAST.

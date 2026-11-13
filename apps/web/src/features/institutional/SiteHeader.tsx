@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import darkLogo from "../../assets/institutional/cefast-dark.svg";
 import logo from "../../assets/institutional/cefast-light.svg";
 
 import { portalNavigation } from "./portalContent";
@@ -24,7 +25,7 @@ export function SiteHeader({ path }: { path: string }) {
   return (
     <header
       ref={header}
-      className="site-header"
+      className={path === "/" ? "site-header cinematic-header" : "site-header"}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget))
           setMenuOpen(false);
@@ -37,7 +38,7 @@ export function SiteHeader({ path }: { path: string }) {
       }}
     >
       <a className="wordmark" href="/" aria-label="CEFAST Baja, início">
-        <img src={logo} alt="" width="54" height="48" />
+        <img src={path === "/" ? darkLogo : logo} alt="" width="54" height="48" />
         <span>
           CEFAST <small>BAJA</small>
         </span>

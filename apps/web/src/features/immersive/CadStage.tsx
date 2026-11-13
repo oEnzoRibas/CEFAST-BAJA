@@ -5,6 +5,8 @@ import {
   Box3,
   Fog,
   PlaneGeometry,
+  PMREMGenerator,
+  SRGBColorSpace,
   MeshStandardMaterial,
   PCFShadowMap,
   Color,
@@ -19,6 +21,7 @@ import {
   WebGLRenderer,
 } from "three";
 import type { Material, Object3D } from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import subsystems from "../../vehicle-assets/shared/subsystem-config.json";
@@ -66,6 +69,8 @@ export default function CadStage({
   progress: RefObject<number>;
   renderFrameRef: RefObject<(() => void) | null>;
 }) {
+  const [mode, setMode] = useState<"studio" | "technical">("studio");
+  const modeRef = useRef<((technical: boolean) => void) | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [available, setAvailable] = useState<string[]>([]);
   const selectionRef = useRef<((id: string | null) => void) | null>(null);
@@ -88,19 +93,27 @@ export default function CadStage({
     }
 
     const scene = new Scene();
-    scene.background = new Color("#10283e");
-    scene.fog = new Fog(0x10283e, 8, 22);
+    scene.background = new Color("#101112");
+    scene.fog = new Fog(0x101112, 8, 22);
     const camera = new PerspectiveCamera(42, 1, 0.01, 300);
-    scene.add(new HemisphereLight(0xf0f7ff, 0x263746, 1.6));
-    const key = new DirectionalLight(0xffeee0, 3);
+    scene.add(new HemisphereLight(0xf0f7ff, 0x161617, 0.8));
+    const key = new DirectionalLight(0xffeee0, 3.5);
     key.position.set(4, 6, 3);
-    const rim = new DirectionalLight(0x9fc6ff, 2);
+    const rim = new DirectionalLight(0xb8d2ff, 3);
     rim.position.set(-3, 2, -4);
     const fill = new DirectionalLight(0xc6e4ff, 1.5);
     fill.position.set(-4, 3, 4);
     scene.add(key, fill, rim);
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1;
+    renderer.outputColorSpace = SRGBColorSpace;
+    const environmentGenerator = new PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const environment = environmentGenerator.fromScene(room, 0.04);
+    room.dispose();
+    environmentGenerator.dispose();
+    scene.environment = environment.texture;
+    scene.environmentIntensity = 0.65;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
@@ -109,7 +122,7 @@ export default function CadStage({
     Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.1, far: 15 });
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = 0.015;
-    const floor = new Mesh(new PlaneGeometry(200, 200), new MeshStandardMaterial({ color: 0x10283e, roughness: 1 }));
+    const floor = new Mesh(new PlaneGeometry(200, 200), new MeshStandardMaterial({ color: 0x030303, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.08 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
@@ -122,6 +135,8 @@ export default function CadStage({
     let disposed = false;
     let contextLost = false;
     let frame = 0;
+    let manualSelection = false;
+    let automaticHighlight = false;
     let focus: { position: Vector3; target: Vector3 } | null = null;
     const mapped = new Map<string, Mesh[]>();
     const originals = new Map<MeshStandardMaterial, { color: Color; emissive: Color }>();
@@ -132,6 +147,17 @@ export default function CadStage({
     const render = () => {
       frame = 0;
       if (!assembly || !visible || disposed || contextLost || document.hidden) return;
+      const highlight = progress.current > 0.78;
+      if (!manualSelection && highlight !== automaticHighlight) {
+        automaticHighlight = highlight;
+        for (const mesh of mapped.get("suspension-steering") ?? []) {
+          for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+            if (!(material instanceof MeshStandardMaterial)) continue;
+            const original = originals.get(material);
+            if (original) material.emissive.copy(highlight ? new Color(0x205676) : original.emissive);
+          }
+        }
+      }
       const segment = Math.min(1, Math.floor(progress.current * 2));
       const fraction = progress.current * 2 - segment;
       const start = model.camera[segment];
@@ -159,6 +185,8 @@ export default function CadStage({
     };
     document.addEventListener("visibilitychange", visibility);
     selectionRef.current = (id) => {
+      manualSelection = id !== null;
+      automaticHighlight = false;
       const meshes = id ? mapped.get(id) : undefined;
       focus = null;
       const selectedMeshes = new Set(meshes);
@@ -172,7 +200,8 @@ export default function CadStage({
       assembly?.traverse((node) => {
         if (!(node instanceof Mesh)) return;
         for (const material of Array.isArray(node.material) ? node.material : [node.material]) {
-          const original = originals.get(material);
+          if (!(material instanceof MeshStandardMaterial)) continue;
+            const original = originals.get(material);
           if (!original) continue;
           material.color.copy(original.color);
           material.emissive.copy(original.emissive);
@@ -190,6 +219,17 @@ export default function CadStage({
       });
       draw();
     };
+    modeRef.current = (technical) => {
+      scene.background = new Color(technical ? "#18232c" : "#101112");
+      scene.fog = new Fog(technical ? 0x18232c : 0x101112, 8, 22);
+      scene.environmentIntensity = technical ? 0.95 : 0.65;
+      assembly?.traverse((node) => {
+        if (!(node instanceof Mesh)) return;
+        for (const material of Array.isArray(node.material) ? node.material : [node.material])
+          if (material instanceof MeshStandardMaterial) material.wireframe = technical;
+      });
+      draw();
+    };
     renderFrameRef.current = draw;
 
     const resize = new ResizeObserver(() => {
@@ -204,19 +244,8 @@ export default function CadStage({
       );
       renderer.setSize(clientWidth, clientHeight, false);
       camera.aspect = clientWidth / clientHeight;
-      camera.fov = camera.aspect < 1.5 ? 48 : 42;
-      if (clientWidth > 760) {
-        camera.setViewOffset(
-          clientWidth,
-          clientHeight,
-          -clientWidth * 0.2,
-          0,
-          clientWidth,
-          clientHeight,
-        );
-      } else {
-        camera.clearViewOffset();
-      }
+      camera.fov = clientWidth < 600 ? 56 : camera.aspect < 1.5 ? 48 : 42;
+      camera.setViewOffset(clientWidth, clientHeight, 0, -clientHeight * (clientWidth < 600 ? 0.11 : 0.06), clientWidth, clientHeight);
       camera.updateProjectionMatrix();
       draw();
     });
@@ -273,8 +302,8 @@ export default function CadStage({
             const copy = material.clone();
             if (copy instanceof MeshStandardMaterial) {
               // CAD colors are retained. These are presentation values, not physical claims.
-              copy.metalness = 0.15;
-              copy.roughness = 0.65;
+              copy.metalness = 0.25;
+              copy.roughness = 0.48;
               originals.set(copy, { color: copy.color.clone(), emissive: copy.emissive.clone() });
             }
             return copy;
@@ -314,6 +343,9 @@ export default function CadStage({
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", visibility);
       selectionRef.current = null;
+      modeRef.current = null;
+      scene.environment = null;
+      environment.dispose();
       originals.clear();
       mapped.clear();
       renderFrameRef.current = null;
@@ -333,24 +365,36 @@ export default function CadStage({
     <div className="cad-overlay" data-ready={state === "ready"}>
       <div className="cad-canvas" ref={host} />
       {state === "ready" && (
-        <div className="cad-explorer" aria-label="Explorar subsistemas">
-          <div className="cad-options" role="group" aria-label="Selecionar conjunto">
-            <button type="button" aria-pressed={selected === null} onClick={() => { setSelected(null); selectionRef.current?.(null); }}>Carro completo</button>
-            {subsystems.map((system) => (
-              <button type="button" key={system.id} aria-pressed={selected === system.id}
-                onClick={() => { setSelected(system.id); selectionRef.current?.(system.id); }}>
-                {system.name}
-              </button>
-            ))}
+        <>
+          <div className="studio-modes" role="group" aria-label="Ambiente de visualização">
+            <span>VISUALIZAÇÃO</span>
+            <button type="button" aria-pressed={mode === "studio"} onClick={() => { setMode("studio"); modeRef.current?.(false); }}>01 Estúdio</button>
+            <button type="button" aria-pressed={mode === "technical"} onClick={() => { setMode("technical"); modeRef.current?.(true); }}>02 Técnica</button>
+            <a href="#terreno">03 Terreno ↗</a>
           </div>
-          {selected && <div className="cad-detail" role="status">
-            <strong>{subsystems.find((system) => system.id === selected)?.name}</strong>
-            <span>{subsystems.find((system) => system.id === selected)?.description}</span>
-            <small>{available.includes(selected)
-              ? "Destaque parcial: cubos e mangas de eixo identificados no CAD."
-              : "Identificação das peças em revisão. Exibindo o carro completo."}</small>
-          </div>}
-        </div>
+          <details className="cad-explorer">
+            <summary>Explorar engenharia <span aria-hidden="true">＋</span></summary>
+            <div className="engineering-console">
+              <p className="console-label">INSPEÇÃO / ASSEMBLY_3 v3</p>
+              <div className="cad-options" role="group" aria-label="Selecionar conjunto">
+                <button type="button" aria-pressed={selected === null} onClick={() => { setSelected(null); selectionRef.current?.(null); }}>Carro completo <span>↗</span></button>
+                {subsystems.map((system, index) => (
+                  <button type="button" key={system.id} aria-pressed={selected === system.id}
+                    onClick={() => { setSelected(system.id); selectionRef.current?.(system.id); }}>
+                    <span>0{index + 1}</span> {system.name}<span>↗</span>
+                  </button>
+                ))}
+              </div>
+              {selected && <div className="cad-detail" role="status">
+                <strong>{subsystems.find((system) => system.id === selected)?.name}</strong>
+                <span>{subsystems.find((system) => system.id === selected)?.description}</span>
+                <small>{available.includes(selected)
+                  ? "Destaque parcial: cubos e mangas de eixo identificados no CAD."
+                  : "Identificação das peças em revisão. Exibindo o carro completo."}</small>
+              </div>}
+            </div>
+          </details>
+        </>
       )}
       {state !== "ready" && (
         <p role="status">

@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { useHomeMotion } from "../immersive/useHomeMotion";
 import { OrganizationExplorer } from "./OrganizationExplorer";
 import { EngineeringStory } from "../immersive/EngineeringStory";
 import { institutionalContent } from "./content";
@@ -5,99 +7,32 @@ import { PageIntro } from "./PortalLayout";
 import { selection, sponsors, vehicleImages } from "./portalContent";
 
 export function InstitutionalPage() {
-  const vehicle = vehicleImages[0];
+  const home = useRef<HTMLDivElement>(null);
+  useHomeMotion(home);
+  const terrain = vehicleImages[4];
   return (
-    <>
+    <div className="cinematic-home" ref={home}>
       <EngineeringStory />
-      <section className="portal-width portal-section feature-band" id="equipe">
-        <figure>
-          <img
-            src={vehicle.src}
-            alt={vehicle.alt}
-            width={vehicle.width}
-            height={vehicle.height}
-            loading="lazy"
-          />
-        </figure>
-        <div>
-          <p className="kicker">Sobre a equipe</p>
-          <h2>Engenharia, gestão e trabalho em equipe</h2>
-          <p>
-            Da estrutura à eletrônica, seis subsistemas de engenharia trabalham
-            com as áreas de Gestão e Marketing no desenvolvimento do projeto.
-          </p>
-          <a className="quiet-link" href="/sobre">
-            Veja como a equipe se organiza ↗
-          </a>
-        </div>
+      <section className="terrain-chapter" id="terreno" aria-labelledby="terrain-title">
+        <figure><img src={terrain.src} alt={terrain.alt} width={terrain.width} height={terrain.height} loading="lazy" /><figcaption>VISÃO OFF-ROAD / RENDER OFICIAL DA EQUIPE</figcaption></figure>
+        <div className="terrain-copy"><p className="story-kicker">03 / Fora do papel</p><h2 id="terrain-title">O projeto encontra<br /><em>o terreno.</em></h2><p>Da integração dos sistemas ao desafio off-road. Explore o protótipo pelas vistas produzidas pela equipe.</p><a href="/carros" className="cinema-link">Entre no showroom <span>↗</span></a></div>
       </section>
-      <section
-        className="portal-width portal-section home-index"
-        aria-label="Explore o portal"
-      >
-        <a id="historia" href="/sobre#historia">
-          <strong>História</strong>
-          <span>Conheça a equipe ↗</span>
-        </a>
-        <a id="veiculo" href="/carros">
-          <strong>Veículo</strong>
-          <span>Explore as vistas ↗</span>
-        </a>
-        <a id="subsistemas" href="/carros#subsistemas">
-          <strong>Subsistemas</strong>
-          <span>Entenda a engenharia ↗</span>
-        </a>
-        <a id="patrocinadores" href="/patrocinadores">
-          <strong>Patrocinadores</strong>
-          <span>Conheça as formas de parceria ↗</span>
-        </a>
-        <a id="conquistas" href="/blog?categoria=Competi%C3%A7%C3%B5es">
-          <strong>Competições</strong>
-          <span>Acompanhe as notícias ↗</span>
-        </a>
+      <section className="team-chapter portal-width" id="equipe">
+        <div className="chapter-caption"><span>04 / A força por trás</span><span>CEFET-MG · CEFAST BAJA</span></div>
+        <h2>Uma máquina.<br /><em>Muitas mentes.</em></h2>
+        <div className="team-editorial"><p>Engenharia, gestão e comunicação. Áreas que se conectam para transformar conhecimento em um projeto off-road.</p><a className="cinema-link" href="/sobre">Conheça a equipe <span>↗</span></a></div>
+        <div className="discipline-strip" aria-label="Subsistemas de engenharia">{institutionalContent.subsystems.map((system, i) => <a href="/sobre" key={system.name}><small>0{i+1}</small><span>{system.name}</span><span aria-hidden="true">↗</span></a>)}</div>
       </section>
-      {sponsors.length > 0 && (
-        <section className="portal-width portal-section ruled-section">
-          <h2>Patrocinadores</h2>
-          <ul>
-            {sponsors.slice(0, 4).map(({ name }) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-          <a className="quiet-link" href="/patrocinadores">
-            Veja todas as parcerias ↗
-          </a>
-        </section>
-      )}
-      {institutionalContent.achievements.length > 0 && (
-        <section className="portal-width portal-section ruled-section">
-          <h2>Resultados em competições</h2>
-          <ul>
-            {institutionalContent.achievements
-              .slice(0, 3)
-              .map(({ event, year, result }) => (
-                <li key={event + year}>
-                  {event} ({year}) · {result}
-                </li>
-              ))}
-          </ul>
-        </section>
-      )}
-      <section className="recruit-band">
-        <div className="portal-width portal-section">
-          <p className="kicker">Processo seletivo</p>
-          <h2>Faça parte da CEFAST</h2>
-          <p>
-            {selection.status === "open"
-              ? "Inscrições abertas. Consulte as orientações do edital."
-              : "Veja como acompanhar as próximas seleções da equipe."}
-          </p>
-          <a className="action" href="/processo-seletivo">
-            Ver processo seletivo ↗
-          </a>
-        </div>
+      <section className="next-chapter portal-width" aria-label="Continue a experiência">
+        <p className="story-kicker">05 / Faça parte do próximo capítulo</p>
+        <a href="/patrocinadores"><span>Parcerias</span><strong>Construa com a gente.</strong><span aria-hidden="true">↗</span></a>
+        <a href="/processo-seletivo"><span>Processo seletivo</span><strong>Seu lugar na equipe.</strong><span aria-hidden="true">↗</span></a>
+        <a href="/apoie"><span>Apoie a CEFAST</span><strong>Impulsione o projeto.</strong><span aria-hidden="true">↗</span></a>
+        <p className="selection-status">{selection.status === "open" ? "Inscrições abertas. Consulte o edital." : "Acompanhe as próximas seleções na página do processo seletivo."}</p>
+        <a className="cinema-link" href="/blog">Bastidores e notícias <span>↗</span></a>
       </section>
-    </>
+      {sponsors.length > 0 && <section className="portal-width portal-section"><h2>Quem constrói conosco</h2><ul>{sponsors.map(sponsor => <li key={sponsor.name}>{sponsor.name}</li>)}</ul></section>}
+    </div>
   );
 }
 
