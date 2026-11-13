@@ -1,3 +1,4 @@
+import { EngineeringStory } from "../immersive/EngineeringStory";
 import { institutionalContent } from "./content";
 import { PageIntro } from "./PortalLayout";
 import {
@@ -8,44 +9,10 @@ import {
 } from "./portalContent";
 
 export function InstitutionalPage() {
-  const hero = vehicleImages[4];
   const vehicle = vehicleImages[0];
   return (
     <>
-      <section className="portal-hero" id="inicio">
-        <div className="portal-width hero-layout">
-          <div>
-            <p className="kicker">CEFET-MG / Engenharia off-road</p>
-            <h1>
-              Engenharia
-              <br />
-              em movimento<span>.</span>
-            </h1>
-            <p>
-              Conheça a CEFAST Baja, a equipe universitária que desenvolve um
-              veículo para o desafio off-road.
-            </p>
-            <div className="portal-actions">
-              <a className="action" href="/carros">
-                Explore o veículo <span aria-hidden="true">↗</span>
-              </a>
-              <a className="quiet-link" href="/sobre">
-                Conheça a equipe
-              </a>
-            </div>
-          </div>
-          <figure className="hero-render">
-            <img
-              src={hero.src}
-              alt={hero.alt}
-              width={hero.width}
-              height={hero.height}
-              fetchPriority="high"
-            />
-            <figcaption>Render do veículo CEFAST Baja</figcaption>
-          </figure>
-        </div>
-      </section>
+      <EngineeringStory />
       <section className="portal-width portal-section feature-band" id="equipe">
         <figure>
           <img
