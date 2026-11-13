@@ -313,18 +313,15 @@ The initial implementation will not introduce:
 
 These decisions may be revisited through Architecture Decision Records (ADRs).
 
-## 13. Initial Implementation Scope
+## 13. Development Roadmap
 
-The first implementation phase focuses on:
+[ADR-0003 — Master Development Roadmap](../adr/ADR-0003-master-development-roadmap.md) is the source of truth for delivery sequence and milestone acceptance criteria.
 
-1. Repository and development environment.
-2. Frontend and backend foundations.
-3. API communication.
-4. Database and migration infrastructure.
-5. Institutional website.
-6. Vehicle presentation and 3D viewer foundation.
+Phase 1 delivers the institutional website independently: basic frontend (1.1), UX refinement (1.2), optimized 3D experience (1.3), and production publication (1.4). Initial content is static and code-maintained; no temporary backend or CMS is required.
 
-Management and engineering modules will be introduced incrementally.
+Phase 2 adds backend/identity (2.1), member management (2.2), task management (2.3), content management (2.4), and separately approved future expansions (2.5). Google OAuth2 is planned for 2.1; its security/session implementation remains to be designed.
+
+The full Docker architecture in section 9 remains the target. Milestone 1.1 implements only `web`, through a root `compose.yaml` so `docker compose up --build` works from the repository root. API/database services are deferred to 2.1. No unrelated infrastructure directories are renamed.
 
 ## 14. Observability, Backup and Recovery
 
