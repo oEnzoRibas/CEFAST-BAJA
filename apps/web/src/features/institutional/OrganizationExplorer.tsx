@@ -40,7 +40,7 @@ export function OrganizationExplorer() {
               group.name === m.unit ||
               group.units.some((unit) => unit === m.unit),
           )
-          .map((m) => m.name),
+          .map((m) => `${m.name} ${m.role}`),
       ].join(" "),
     ).includes(filter),
   );
@@ -60,7 +60,7 @@ export function OrganizationExplorer() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ex.: Eletrônica"
+            placeholder="Área, integrante ou função"
           />
         </div>
         <button
@@ -74,6 +74,7 @@ export function OrganizationExplorer() {
           Restaurar visão
         </button>
       </div>
+      <p className="team-context">Explore as áreas da equipe e suas funções. As conexões abaixo representam os agrupamentos documentados.</p>
       <div className="team-grid">
         <nav aria-label="Áreas e subsistemas" className="team-tree">
           {visibleGroups.length ? (

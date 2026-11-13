@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { vehicleImages } from "../institutional/portalContent";
 import { approvedModel, prototype } from "./modelManifest";
 import { useChapterMotion } from "./useChapterMotion";
@@ -7,6 +7,7 @@ import "./engineeringStory.css";
 const CadStage = lazy(() => import("./CadStage"));
 
 export function EngineeringStory() {
+  const [cadReady, setCadReady] = useState(false);
   const root = useRef<HTMLElement>(null);
   const renderFrameRef = useRef<(() => void) | null>(null);
   const progress = useChapterMotion(root, renderFrameRef);
@@ -21,7 +22,7 @@ export function EngineeringStory() {
       aria-label="Explore o projeto Baja"
     >
       <div className="story-stage">
-        <div className="story-render">
+        {!cadReady && <div className="story-render">
           <img
             src={panorama.src}
             alt={panorama.alt}
@@ -29,7 +30,7 @@ export function EngineeringStory() {
             height={panorama.height}
             fetchPriority="high"
           />
-        </div>
+        </div>}
         {model && (
           <Suspense
             fallback={
@@ -40,12 +41,13 @@ export function EngineeringStory() {
           >
             <CadStage
               model={model}
+              onReady={setCadReady}
               progress={progress}
               renderFrameRef={renderFrameRef}
             />
           </Suspense>
         )}
-        <div className="story-shade" aria-hidden="true" />
+        {!cadReady && <div className="story-shade" aria-hidden="true" />}
         <div className="story-progress" aria-hidden="true" />
         <p className="story-source">
           {model

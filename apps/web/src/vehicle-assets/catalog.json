@@ -1,0 +1,10 @@
+{
+  "active": "assembly-v3",
+  "vehicles": [
+    {
+      "id": "assembly-v3",
+      "name": "CEFAST Baja · ASSEMBLY_3 v3",
+      "manifest": "assembly-v3/manifest.json"
+    }
+  ]
+}

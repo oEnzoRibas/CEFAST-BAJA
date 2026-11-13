@@ -211,3 +211,7 @@ The [immersive Home decision](ADR-0005-immersive-scroll-and-cad-scene.md) record
 ## CAD release and organization exploration
 
 The [CAD derivative and team explorer decision](ADR-0006-cad-derivative-and-team-explorer.md) records the approved visual derivative, scroll framing and organization explorer. The Home now points to a 4.42 MB Meshopt GLB of the actual assembly. The source STEP stays outside frontend distribution. The new organization explorer supports profiles, with portraits pending identified and approved source material. Part-level exploration and R2 delivery remain pending.
+
+### Revisão de apresentação e desempenho — ADR-0007
+
+A fase imersiva prioriza estúdio CAD estável, catálogo versionado e destaque de subsistemas identificados. Vista explodida fica posterior. A implementação desta revisão permanece local até validação visual e autorização explícita para PR. Ver [ADR-0007](ADR-0007-cad-studio-and-vehicle-catalog.md).

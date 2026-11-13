@@ -1,0 +1,13 @@
+{
+  "idle": {
+    "frames": "1",
+    "drawCalls": "219",
+    "triangles": "907140"
+  },
+  "offscreen": {
+    "frames": "5",
+    "drawCalls": "110",
+    "triangles": "453571"
+  },
+  "errors": []
+}

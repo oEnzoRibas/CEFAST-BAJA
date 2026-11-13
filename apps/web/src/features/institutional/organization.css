@@ -140,3 +140,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.team-context { margin: 0; padding: 1rem 2rem; color: var(--blue); background: #f7fafc; font-size: .9rem; }
+.team-branch { position: relative; }
+.team-tree ul ul li { position: relative; }
+.team-tree ul ul li::before { content: ""; position: absolute; width: .7rem; height: 1px; background: #a6bdcf; left: -.7rem; top: 22px; }
+.team-tree button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.team-detail { background: linear-gradient(130deg, #193e60, var(--navy) 75%); }
+@media (prefers-reduced-motion: reduce) { .team-detail-content { animation: none; } }
+html[data-motion="reduce"] .team-detail-content { animation: none; }

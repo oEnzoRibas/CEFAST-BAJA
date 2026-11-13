@@ -1,0 +1,129 @@
+{
+  "id": "assembly-v3",
+  "status": "approved",
+  "model": "assembly-v3/vehicle.glb",
+  "format": "glb",
+  "units": "m",
+  "axes": "Y-up",
+  "source": {
+    "revision": "ASSEMBLY_3 v3",
+    "sha256": "d71abe6d36ac13509045603228f32ac5117037cee782d1f7585675ba2c5c4edf"
+  },
+  "approval": {
+    "reference": "CEFAST owner authorization in project conversation, 2026-11-13"
+  },
+  "components": [
+    {
+      "id": "cad-node-79",
+      "node": "Rear Knuckle left side FINAL_igs:1",
+      "nodeIndex": 79,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: Rear Knuckle left side FINAL_igs:1"
+    },
+    {
+      "id": "cad-node-80",
+      "node": "rear hub_igs:1",
+      "nodeIndex": 80,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: rear hub_igs:1"
+    },
+    {
+      "id": "cad-node-82",
+      "node": "Front Knuckle Design 8_igs:1",
+      "nodeIndex": 82,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: Front Knuckle Design 8_igs:1"
+    },
+    {
+      "id": "cad-node-83",
+      "node": "front hub 1_igs:1",
+      "nodeIndex": 83,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: front hub 1_igs:1"
+    },
+    {
+      "id": "cad-node-84",
+      "node": "rear hub_igs (1):1",
+      "nodeIndex": 84,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: rear hub_igs (1):1"
+    },
+    {
+      "id": "cad-node-87",
+      "node": "front hub 1_igs:2",
+      "nodeIndex": 87,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: front hub 1_igs:2"
+    },
+    {
+      "id": "cad-node-88",
+      "node": "Front Knuckle Design 8_igs (1):1",
+      "nodeIndex": 88,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: Front Knuckle Design 8_igs (1):1"
+    },
+    {
+      "id": "cad-node-89",
+      "node": "rear hub_igs (1):2",
+      "nodeIndex": 89,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: rear hub_igs (1):2"
+    },
+    {
+      "id": "cad-node-91",
+      "node": "rear hub_igs:2",
+      "nodeIndex": 91,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: rear hub_igs:2"
+    },
+    {
+      "id": "cad-node-94",
+      "node": "Rear Knuckle left side FINAL_igs (1):1",
+      "nodeIndex": 94,
+      "subsystem": "suspension-steering",
+      "evidence": "Nome explícito no nó do CAD oficial: Rear Knuckle left side FINAL_igs (1):1"
+    }
+  ],
+  "displayRotationX": -1.5707963267948966,
+  "explodedView": false,
+  "camera": [
+    {
+      "position": [
+        2.65,
+        1.65,
+        2.0
+      ],
+      "target": [
+        0,
+        0.5,
+        -0.73
+      ]
+    },
+    {
+      "position": [
+        2.65,
+        1.85,
+        1.8
+      ],
+      "target": [
+        0,
+        0.54,
+        -0.73
+      ]
+    },
+    {
+      "position": [
+        3.7,
+        1.6,
+        -1.65
+      ],
+      "target": [
+        0,
+        0.5,
+        -0.73
+      ]
+    }
+  ],
+  "mappingNote": "Mapeamento parcial: somente cubos e mangas com nomes explícitos. Os nós Part não foram classificados.",
+  "derivativeSha256": "49e3bd39da2840f154da7cabaffe3d5a742ce36580c12e661086b8c51dd6b8e0"
+}

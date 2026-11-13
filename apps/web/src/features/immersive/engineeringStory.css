@@ -179,3 +179,25 @@ html[data-motion="reduce"] .story-stage {
 html[data-motion="reduce"] .story-progress {
   display: none;
 }
+
+/* Controls belong to the studio, above the scrolling editorial panels. */
+.cad-explorer { position: absolute; z-index: 3; bottom: 3.5rem; right: 1.5rem; width: min(42%, 34rem); pointer-events: auto; }
+.cad-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.cad-options button { font: inherit; font-size: .8rem; color: #e6eff7; background: #10283e; border: 1px solid #66839c; border-radius: 2rem; padding: .6rem .85rem; min-height: 44px; cursor: pointer; }
+.cad-options button[aria-pressed="true"] { background: #eaf3fa; color: #10283e; border-color: white; }
+.cad-options button:focus-visible { outline: 3px solid #ff755c; outline-offset: 3px; }
+.cad-detail { display: grid; gap: .4rem; padding: .8rem 1rem; margin-top: .65rem; background: #10283ef5; border-left: 3px solid var(--red); border-radius: .4rem; font-size: .86rem; }
+.cad-detail small { color: #bad2e5; }
+.story-stage { isolation: isolate; }
+.story-chapters { z-index: auto; }
+.story-copy { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .story-stage { height: clamp(360px, 56svh, 480px); }
+  .story-chapters { padding-top: clamp(360px, 56svh, 480px); }
+  .cad-explorer { right: .6rem; bottom: 2.5rem; width: calc(100% - 1.2rem); }
+  .cad-options { flex-wrap: nowrap; overflow-x: auto; padding: .2rem; }
+  .cad-options button { white-space: nowrap; }
+  .cad-detail { max-height: 100px; overflow: auto; }
+}
+
+.story-copy h1 { font-size: clamp(3rem, 6vw, 6rem); }

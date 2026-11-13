@@ -1,11 +1,11 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { join } from "node:path";
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import {
-  approvedModel,
-  prototype,
-} from "../src/features/immersive/modelManifest.ts";
+import { approvedModel } from "../src/features/immersive/modelContract.ts";
 
 const model = {
   status: "approved",
@@ -38,7 +38,6 @@ after(async () => {
 
 test("manifest requires format, provenance, approval and camera poses", () => {
   assert.equal(approvedModel({ status: "unavailable" }, base), null);
-  assert.equal(prototype.status, "approved");
   assert.equal(approvedModel(model, base), model);
   assert.equal(approvedModel({ ...model, url: "/secret.step" }, base), null);
   assert.equal(
@@ -72,7 +71,7 @@ async function substituteManifest(page, manifest) {
     const response = await route.fetch();
     const source = await response.text();
     const body = source.replace(
-      /const prototype = [\s\S]*?;(?=\s*export function approvedModel|\s*export \{)/,
+      /const prototype = [\s\S]*?;/,
       "const prototype = " + JSON.stringify(manifest) + ";",
     );
     assert.notEqual(body, source);
@@ -162,7 +161,7 @@ test("the released GLB renders and the organization can be explored by keyboard"
   page.on("pageerror", (error) => errors.push(error.message));
   try {
     const glb = page.waitForResponse((response) =>
-      response.url().endsWith("cefast-assembly-v3.glb"),
+      response.url().endsWith("vehicle.glb"),
     );
     await page.goto(base);
     assert.equal((await glb).status(), 200);
@@ -232,4 +231,71 @@ test("glTF camera follows scroll and WebGL or download errors keep the fallback"
   } finally {
     await page.close();
   }
+});
+
+
+test("studio selection, stationary rendering, offscreen suspension and mobile layout", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    await page.goto(base);
+    await page.locator(".cad-overlay[data-ready=true] canvas").waitFor();
+    await page.waitForFunction(() => Number(document.querySelector(".cad-canvas").dataset.frames) > 0);
+    assert.equal(await page.locator(".story-render").count(), 0, "fallback is unmounted, not hidden");
+    const read = () => page.locator(".cad-canvas").evaluate(el => ({ ...el.dataset }));
+    await page.waitForTimeout(400);
+    const start = await read();
+    await page.waitForTimeout(700);
+    assert.equal((await read()).frames, start.frames, "idle scene must not render");
+    const evidence = process.env.CEFAST_QA_OUTPUT;
+    if (evidence) { await mkdir(evidence, { recursive: true }); await page.screenshot({path: join(evidence, "studio-desktop.png")}); }
+    await page.getByRole("button", { name: "Suspensão e Direção", exact: true }).press("Enter");
+    await page.getByText("Destaque parcial: cubos e mangas de eixo identificados no CAD.").waitFor();
+    await page.waitForTimeout(100);
+    assert.ok(Number((await read()).frames) > Number(start.frames));
+    if (evidence) await page.screenshot({path: join(evidence, "studio-subsystem.png")});
+    await page.getByRole("button", { name: "Chassi", exact: true }).click();
+    await page.getByText("Identificação das peças em revisão. Exibindo o carro completo.").waitFor();
+    await page.getByRole("button", { name: "Carro completo", exact: true }).click();
+    assert.equal(await page.locator(".cad-detail").count(), 0);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+    const offscreen = await read();
+    await page.setViewportSize({width: 1400, height: 1000});
+    await page.waitForTimeout(400);
+    assert.equal((await read()).frames, offscreen.frames, "offscreen resize must not draw");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({width: 390, height: 844});
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (evidence) { await page.screenshot({path: join(evidence, "studio-mobile.png")}); await writeFile(join(evidence, "studio-metrics.json"), JSON.stringify({idle:start,offscreen, errors},null,2)); }
+    await page.goto(base + "sobre");
+    assert.equal(await page.locator("canvas").count(), 0);
+    await page.getByRole("searchbox", { name: "Buscar no organograma" }).fill("vice-capitao");
+    await page.getByRole("button", {name: "Vice-Capitão", exact: true}).press("Enter");
+    await page.getByRole("heading", {name: "Vice-Capitão", exact: true}).waitFor();
+    if (evidence) {
+      await page.setViewportSize({width: 1440, height: 1000});
+      await page.locator(".team-explorer").evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
+      await page.screenshot({path: join(evidence, "studio-organogram.png")});
+    }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+});
+
+
+test("vehicle manifest references the exact optimized CAD nodes and bytes", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../src/vehicle-assets/assembly-v3/manifest.json", import.meta.url), "utf8"));
+  const buffer = await readFile(new URL("../src/vehicle-assets/" + manifest.model, import.meta.url));
+  assert.equal(createHash("sha256").update(buffer).digest("hex"), manifest.derivativeSha256);
+  const gltf = JSON.parse(buffer.subarray(20, 20 + buffer.readUInt32LE(12)).toString());
+  assert.ok(manifest.components.length > 0);
+  for (const component of manifest.components) {
+    assert.equal(gltf.nodes[component.nodeIndex].name, component.node);
+    assert.ok(component.evidence);
+  }
+  assert.equal(manifest.explodedView, false);
+  assert.equal(approvedModel({...model, components:[{id:"bad",node:"Part",nodeIndex:-1,subsystem:"chassis"}]},base), null);
 });
