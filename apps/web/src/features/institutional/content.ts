@@ -1,17 +1,11 @@
 // Provisional editorial content. Replace only with team-approved information.
 // Empty collections intentionally prevent fabricated achievements or partners.
 export const institutionalContent = {
-  name: "CEFAST Baja",
-  notice: "Site em construção · conteúdo institucional em preparação",
-  about:
-    "Um espaço para conhecer a CEFAST Baja, acompanhar sua trajetória e explorar a engenharia por trás de um projeto off-road.",
   history: [] as { year: string; title: string; description: string }[],
-  sponsors: [] as { name: string; url: string }[],
   achievements: [] as { event: string; result: string; year: string }[],
-  contact: null as { email: string; instagramUrl?: string } | null,
   subsystems: [
     {
-      name: "Estrutura",
+      name: "Cálculo Estrutural",
       point: [326, 170] as const,
       relationship:
         "Recebe os esforços dos demais sistemas e conecta os pontos de fixação.",
@@ -20,7 +14,7 @@ export const institutionalContent = {
         "O chassi conecta os sistemas e define a estrutura do veículo.",
     },
     {
-      name: "Suspensão e direção",
+      name: "Suspensão e Direção",
       point: [204, 242] as const,
       relationship:
         "Relaciona as rodas à estrutura e traduz os comandos do piloto em trajetória.",
@@ -38,7 +32,7 @@ export const institutionalContent = {
         "O caminho da potência, da geração de torque à transmissão para as rodas.",
     },
     {
-      name: "Freios",
+      name: "Freio",
       point: [145, 263] as const,
       relationship:
         "Trabalha com pneus e distribuição de esforços para controlar a desaceleração.",
@@ -47,7 +41,7 @@ export const institutionalContent = {
         "O sistema responsável por reduzir a velocidade e imobilizar o veículo.",
     },
     {
-      name: "Elétrica",
+      name: "Eletrônica",
       point: [371, 230] as const,
       relationship:
         "Organiza alimentação e conexões em diálogo com os outros componentes.",
@@ -56,7 +50,7 @@ export const institutionalContent = {
         "Circuitos e conexões que integram os componentes elétricos do projeto.",
     },
     {
-      name: "Ergonomia",
+      name: "Design e Ergonomia",
       point: [340, 194] as const,
       relationship:
         "Conecta postura, alcance dos comandos e espaço disponível na estrutura.",
@@ -66,14 +60,3 @@ export const institutionalContent = {
     },
   ],
 };
-
-export const navigation = [
-  ["inicio", "Início"],
-  ["equipe", "Equipe"],
-  ["historia", "História"],
-  ["veiculo", "Veículo"],
-  ["subsistemas", "Subsistemas"],
-  ["patrocinadores", "Parceiros"],
-  ["conquistas", "Conquistas"],
-  ["contato", "Contato"],
-] as const;

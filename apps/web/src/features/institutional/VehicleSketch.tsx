@@ -55,8 +55,8 @@ export function VehicleSketch({
           <path d="M140 244 220 222 285 114 389 114 461 213 552 238 514 266 204 266Z" />
           <path d="m220 222 169-108-28 125-76-125m76 125 100-26-72-99m-169 108 141 17 153 27M285 114l-12-24h109l7 24M204 266l16-44 141 17 100-26 53 53" />
           <path d="m240 218 37-68 65 77m18 11 57-71 29 47M361 239v27M174 226l-30-36H91m370 23 42-26h48l39 35" />
-          <path stroke="#ff733e" strokeWidth="4" d="m223 225 138 14 100-26" />
-          <g fill="#202723">
+          <path stroke="#ed1c24" strokeWidth="4" d="m223 225 138 14 100-26" />
+          <g fill="#071c32">
             <circle cx="145" cy="263" r="54" />
             <circle cx="552" cy="263" r="54" />
           </g>
@@ -79,15 +79,15 @@ export function VehicleSketch({
           >
             <circle
               r="26"
-              fill="#ff956f"
+              fill="#ff8186"
               fillOpacity=".18"
-              stroke="#ff956f"
+              stroke="#ff8186"
               strokeWidth="2"
             />
-            <circle r="6" fill="#ff956f" />
+            <circle r="6" fill="#ff8186" />
             <path
               d="M-36 0h12M24 0h12M0-36v12M0 24v12"
-              stroke="#ff956f"
+              stroke="#ff8186"
               strokeWidth="2"
             />
           </g>

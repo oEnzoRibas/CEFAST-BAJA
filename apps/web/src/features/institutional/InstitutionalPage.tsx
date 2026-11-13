@@ -1,288 +1,199 @@
-import { SiteHeader } from "./SiteHeader";
-import { MotionPreference } from "../../components/MotionPreference";
-import { SubsystemExplorer } from "./SubsystemExplorer";
-import { SectionHeading } from "../../components/SectionHeading";
-import { institutionalContent as content } from "./content";
-import { VehicleSketch } from "./VehicleSketch";
+import { institutionalContent } from "./content";
+import { PageIntro } from "./PortalLayout";
+import {
+  organization,
+  selection,
+  sponsors,
+  vehicleImages,
+} from "./portalContent";
 
 export function InstitutionalPage() {
+  const hero = vehicleImages[4];
+  const vehicle = vehicleImages[0];
   return (
     <>
-      <a className="skip-link" href="#conteudo">
-        Pular para o conteúdo
-      </a>
-      <SiteHeader />
-      <main id="conteudo" tabIndex={-1}>
-        <section
-          id="inicio"
-          className="hero section-shell"
-          tabIndex={-1}
-          aria-labelledby="hero-title"
-        >
-          <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="status-dot" /> CEFAST / BAJA
-            </p>
-            <h1 id="hero-title">
+      <section className="portal-hero" id="inicio">
+        <div className="portal-width hero-layout">
+          <div>
+            <p className="kicker">CEFET-MG / Engenharia off-road</p>
+            <h1>
               Engenharia
               <br />
-              que encontra
-              <br />
-              <em>o terreno.</em>
+              em movimento<span>.</span>
             </h1>
-            <p className="hero-description">
-              Ideias, pessoas e um desafio em comum: transformar engenharia em
-              movimento.
-            </p>
-            <div className="hero-actions">
-              <a className="button" href="#veiculo">
-                Explore o projeto <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link" href="#equipe">
-                Conheça a equipe <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <span className="vertical-note" aria-hidden="true">
-              PROJETO · CONSTRUÇÃO · EVOLUÇÃO
-            </span>
-            <VehicleSketch />
-            <div className="visual-footer">
-              <span>DA IDEIA À PISTA</span>
-              <span aria-hidden="true">01 — CEFAST</span>
-            </div>
-          </div>
-          <p className="content-notice">{content.notice}</p>
-        </section>
-        <div className="principles-strip" aria-label="Temas do projeto">
-          <span>ENGENHARIA</span>
-          <span aria-hidden="true">+</span>
-          <span>COLABORAÇÃO</span>
-          <span aria-hidden="true">+</span>
-          <span>COMPETIÇÃO</span>
-        </div>
-        <section
-          id="equipe"
-          className="section-shell split-section"
-          tabIndex={-1}
-        >
-          <SectionHeading
-            number="01"
-            eyebrow="A equipe"
-            title="Um projeto. Muitas perspectivas."
-          />
-          <div className="section-copy">
-            <p className="lead">{content.about}</p>
             <p>
-              A engenharia de um Baja é um trabalho de integração. Cada decisão
-              conecta estrutura, movimento, controle e a experiência de quem
-              pilota.
+              Conheça a CEFAST Baja, a equipe universitária que desenvolve um
+              veículo para o desafio off-road.
             </p>
-            <p className="editorial-note">
-              A apresentação oficial da equipe e de seus integrantes está em
-              preparação.
-            </p>
-          </div>
-        </section>
-        <section
-          id="historia"
-          className="section-shell history-section"
-          tabIndex={-1}
-        >
-          <SectionHeading
-            number="02"
-            eyebrow="Nossa história"
-            title="Uma trajetória para compartilhar."
-          />
-          {content.history.length ? (
-            <ol className="timeline">
-              {content.history.map((item) => (
-                <li key={item.year + item.title}>
-                  <span>{item.year}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <div className="history-placeholder">
-              <span className="archive-mark" aria-hidden="true">
-                ARQUIVO
-                <br />
-                CEFAST
-              </span>
-              <div>
-                <h3>Das primeiras ideias aos próximos desafios.</h3>
-                <p>
-                  Estamos organizando os registros da equipe. Datas, histórias e
-                  imagens serão apresentados aqui após validação.
-                </p>
-                <span className="small-label">MEMÓRIA EM CONSTRUÇÃO</span>
-              </div>
-            </div>
-          )}
-        </section>
-        <section id="veiculo" className="vehicle-section" tabIndex={-1}>
-          <div className="section-shell split-section">
-            <div>
-              <SectionHeading
-                number="03"
-                eyebrow="O veículo"
-                title="Cada sistema faz parte de algo maior."
-              />
-              <p>
-                Estrutura, tração e controle se encontram em um projeto pensado
-                para o desafio off-road.
-              </p>
-              <a className="text-link" href="#subsistemas">
-                Conheça os subsistemas <span aria-hidden="true">↘</span>
+            <div className="portal-actions">
+              <a className="action" href="/carros">
+                Explore o veículo <span aria-hidden="true">↗</span>
+              </a>
+              <a className="quiet-link" href="/sobre">
+                Conheça a equipe
               </a>
             </div>
-            <div className="vehicle-note">
-              <span className="small-label">APRESENTAÇÃO DO PROJETO</span>
-              <h3>O detalhe importa.</h3>
-              <p>
-                Fotografias e informações técnicas do veículo serão publicadas
-                após aprovação da equipe. A ilustração desta página é conceitual
-                e não corresponde a uma ficha técnica.
-              </p>
-              <ul className="vehicle-index" aria-label="Explore o projeto">
-                <li>
-                  <a href="#subsistemas">
-                    01 <span>Explore a engenharia</span> ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="#historia">
-                    02 <span>Conheça a trajetória</span> ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
           </div>
-        </section>
-        <section id="subsistemas" className="section-shell" tabIndex={-1}>
-          <SectionHeading
-            number="04"
-            eyebrow="Por dentro da engenharia"
-            title="Diferentes sistemas. Um conjunto."
+          <figure className="hero-render">
+            <img
+              src={hero.src}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+              fetchPriority="high"
+            />
+            <figcaption>Render do veículo CEFAST Baja</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="portal-width portal-section feature-band" id="equipe">
+        <figure>
+          <img
+            src={vehicle.src}
+            alt={vehicle.alt}
+            width={vehicle.width}
+            height={vehicle.height}
+            loading="lazy"
           />
-          <p className="section-intro">
-            Uma introdução aos sistemas de um Baja. As soluções específicas da
-            CEFAST serão detalhadas com informações aprovadas. Selecione um
-            sistema para conhecer sua função; as marcações são ilustrativas.
+        </figure>
+        <div>
+          <p className="kicker">Sobre a equipe</p>
+          <h2>Engenharia, gestão e trabalho em equipe</h2>
+          <p>
+            Da estrutura à eletrônica, seis subsistemas de engenharia trabalham
+            com as áreas de Gestão e Marketing no desenvolvimento do projeto.
           </p>
-          <SubsystemExplorer />
+          <a className="quiet-link" href="/sobre">
+            Veja como a equipe se organiza ↗
+          </a>
+        </div>
+      </section>
+      <section
+        className="portal-width portal-section home-index"
+        aria-label="Explore o portal"
+      >
+        <a id="historia" href="/sobre#historia">
+          <strong>História</strong>
+          <span>Conheça a equipe ↗</span>
+        </a>
+        <a id="veiculo" href="/carros">
+          <strong>Veículo</strong>
+          <span>Explore as vistas ↗</span>
+        </a>
+        <a id="subsistemas" href="/carros#subsistemas">
+          <strong>Subsistemas</strong>
+          <span>Entenda a engenharia ↗</span>
+        </a>
+        <a id="patrocinadores" href="/patrocinadores">
+          <strong>Patrocinadores</strong>
+          <span>Conheça as formas de parceria ↗</span>
+        </a>
+        <a id="conquistas" href="/blog?categoria=Competi%C3%A7%C3%B5es">
+          <strong>Competições</strong>
+          <span>Acompanhe as notícias ↗</span>
+        </a>
+      </section>
+      {sponsors.length > 0 && (
+        <section className="portal-width portal-section ruled-section">
+          <h2>Patrocinadores</h2>
+          <ul>
+            {sponsors.slice(0, 4).map(({ name }) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <a className="quiet-link" href="/patrocinadores">
+            Veja todas as parcerias ↗
+          </a>
         </section>
-        <section
-          id="patrocinadores"
-          className="partners-section section-shell split-section"
-          tabIndex={-1}
-        >
-          <SectionHeading
-            number="05"
-            eyebrow="Patrocinadores e parceiros"
-            title="Construir também é conectar."
-          />
-          <div className="section-copy">
-            <p className="lead">
-              O espaço de quem ajuda a transformar um projeto em realidade.
-            </p>
-            {content.sponsors.length ? (
-              <ul>
-                {content.sponsors.map((sponsor) => (
-                  <li key={sponsor.name}>
-                    <a href={sponsor.url}>{sponsor.name}</a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="editorial-note">
-                A relação oficial de patrocinadores e parceiros será adicionada
-                após confirmação. Nenhuma marca está sendo representada nesta
-                versão.
-              </p>
-            )}
-            <a className="text-link" href="#contato">
-              Informações de contato <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
-        <section
-          id="conquistas"
-          className="section-shell achievements-section"
-          tabIndex={-1}
-        >
-          <SectionHeading
-            number="06"
-            eyebrow="Conquistas e competições"
-            title="O caminho também conta."
-          />
-          {content.achievements.length ? (
-            <ul>
-              {content.achievements.map((item) => (
-                <li key={item.event + item.year}>
-                  <h3>
-                    {item.event} · {item.year}
-                  </h3>
-                  <p>{item.result}</p>
+      )}
+      {institutionalContent.achievements.length > 0 && (
+        <section className="portal-width portal-section ruled-section">
+          <h2>Resultados em competições</h2>
+          <ul>
+            {institutionalContent.achievements
+              .slice(0, 3)
+              .map(({ event, year, result }) => (
+                <li key={event + year}>
+                  {event} ({year}) · {result}
                 </li>
               ))}
-            </ul>
-          ) : (
-            <div className="results-placeholder">
-              <span aria-hidden="true">↗</span>
-              <div>
-                <h3>Nosso registro de competições está em preparação.</h3>
-                <p>
-                  Participações, resultados e conquistas serão publicados com os
-                  registros oficiais da equipe.
-                </p>
-              </div>
-              <span className="small-label">EM BREVE</span>
-            </div>
-          )}
+          </ul>
         </section>
-        <section id="contato" className="contact-section" tabIndex={-1}>
-          <div className="section-shell">
-            <p className="eyebrow">07 / CONTATO</p>
-            <h2>
-              Vamos conectar
-              <br />
-              <em>ideias?</em>
-            </h2>
-            {content.contact ? (
-              <div className="contact-links">
-                <a className="button" href={`mailto:${content.contact.email}`}>
-                  {content.contact.email} ↗
-                </a>
-                {content.contact.instagramUrl && (
-                  <a href={content.contact.instagramUrl}>Instagram</a>
-                )}
-              </div>
-            ) : (
-              <p>
-                Os canais oficiais de contato serão disponibilizados aqui após
-                confirmação pela equipe.
-              </p>
-            )}
-            <a className="text-link" href="#inicio">
-              Voltar ao início <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer">
-        <span className="footer-brand">
-          CEFAST <span>BAJA</span>
-        </span>
-        <p>Engenharia em movimento.</p>
-        <MotionPreference />
-        <small>
-          Versão institucional inicial · identidade visual provisória
-        </small>
-      </footer>
+      )}
+      <section className="recruit-band">
+        <div className="portal-width portal-section">
+          <p className="kicker">Processo seletivo</p>
+          <h2>Faça parte da CEFAST</h2>
+          <p>
+            {selection.status === "open"
+              ? "Inscrições abertas. Consulte as orientações do edital."
+              : "Veja como acompanhar as próximas seleções da equipe."}
+          </p>
+          <a className="action" href="/processo-seletivo">
+            Ver processo seletivo ↗
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function AboutPage() {
+  return (
+    <>
+      <PageIntro label="CEFAST Baja" title="Sobre nós">
+        <p>
+          Projeto universitário de engenharia off-road do CEFET-MG, com atuação
+          técnica, administrativa e de comunicação.
+        </p>
+      </PageIntro>
+      <section
+        className="portal-width portal-section"
+        aria-labelledby="organization-title"
+      >
+        <h2 id="organization-title">Como a equipe se organiza</h2>
+        <p>
+          A estrutura de áreas e funções segue as referências da equipe. Os
+          vínculos de liderança ainda estão em validação.
+        </p>
+        <ul className="org-list">
+          {organization.map((group) => (
+            <li key={group.name}>
+              <h3>{group.name}</h3>
+              <p>{group.description}</p>
+              {"units" in group && (
+                <ul>
+                  {group.units.map((unit) => (
+                    <li key={unit}>{unit}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section
+        className="portal-width portal-section ruled-section"
+        id="historia"
+      >
+        <h2>História</h2>
+        {institutionalContent.history.length ? (
+          <ol className="timeline">
+            {institutionalContent.history.map((item) => (
+              <li key={item.year + item.title}>
+                <time>{item.year}</time>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>
+            Os marcos da trajetória serão incluídos após a revisão dos registros
+            da equipe.
+          </p>
+        )}
+      </section>
     </>
   );
 }

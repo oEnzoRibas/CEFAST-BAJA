@@ -1,53 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import { navigation } from "./content";
+import logo from "../../assets/institutional/cefast-light.svg";
 
-export function SiteHeader() {
+import { portalNavigation } from "./portalContent";
+
+export function SiteHeader({ path }: { path: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("inicio");
   const header = useRef<HTMLElement>(null);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const threshold = (header.current?.offsetHeight ?? 100) + 80;
-      let active: string = "inicio";
-      for (const [id] of navigation) {
-        if (
-          (document.getElementById(id)?.getBoundingClientRect().top ??
-            Infinity) <= threshold
-        )
-          active = id;
-      }
-      if (
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 4
-      )
-        active = "contato";
-      setActiveSection(active);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const outside = (event: PointerEvent) => {
+    if (!menuOpen) return;
+    function dismiss(event: PointerEvent) {
       if (
         event.target instanceof Node &&
         !header.current?.contains(event.target)
       )
         setMenuOpen(false);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    document.addEventListener("pointerdown", outside);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      document.removeEventListener("pointerdown", outside);
-    };
-  }, []);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [menuOpen]);
 
   return (
     <header
@@ -60,56 +32,53 @@ export function SiteHeader() {
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
-          menuButton.current?.focus();
+          button.current?.focus();
         }
       }}
     >
-      <a
-        className="wordmark"
-        href="#inicio"
-        aria-label="CEFAST Baja — início"
-        onClick={() => setMenuOpen(false)}
-      >
-        <span className="brand-symbol" aria-hidden="true">
-          C/
-        </span>
+      <a className="wordmark" href="/" aria-label="CEFAST Baja, início">
+        <img src={logo} alt="" width="54" height="48" />
         <span>
-          CEFAST<small>BAJA TEAM</small>
+          CEFAST <small>BAJA</small>
         </span>
       </a>
       <button
+        ref={button}
         className="menu-toggle"
-        ref={menuButton}
         type="button"
-        aria-expanded={menuOpen}
         aria-controls="main-navigation"
+        aria-expanded={menuOpen}
         onClick={() => setMenuOpen(!menuOpen)}
       >
-        {menuOpen ? "Fechar" : "Menu"}
+        {menuOpen ? "Fechar" : "Menu"}{" "}
         <span aria-hidden="true">{menuOpen ? "×" : "+"}</span>
       </button>
       <nav
+        className={menuOpen ? "navigation is-open" : "navigation"}
         id="main-navigation"
         aria-label="Navegação principal"
-        className={menuOpen ? "navigation is-open" : "navigation"}
       >
-        {navigation.map(([id, label], index) => (
+        {portalNavigation.map(([href, label]) => (
           <a
-            href={`#${id}`}
-            key={id}
-            aria-current={activeSection === id ? "location" : undefined}
-            onClick={() => {
-              setMenuOpen(false);
-              setActiveSection(id);
-              document.getElementById(id)?.focus({ preventScroll: true });
-            }}
+            key={href}
+            href={href}
+            aria-current={
+              path === href || (href !== "/" && path.startsWith(href + "/"))
+                ? "page"
+                : undefined
+            }
+            onClick={() => setMenuOpen(false)}
           >
-            <span className="nav-number" aria-hidden="true">
-              {String(index).padStart(2, "0")}
-            </span>
             {label}
           </a>
         ))}
+        <a
+          className="header-support"
+          href="/apoie"
+          aria-current={path === "/apoie" ? "page" : undefined}
+        >
+          Apoie a CEFAST <span aria-hidden="true">↗</span>
+        </a>
       </nav>
     </header>
   );
