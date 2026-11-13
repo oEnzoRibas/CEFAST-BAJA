@@ -32,3 +32,7 @@ Preparar cópias para publicação a partir das fontes autorizadas. Verificar cr
 4. **Fase 2.** Preservar identificadores da estrutura estática ao introduzir membros e designações no módulo `team`. O CMS poderá gerenciar textos e referências a derivados, com rascunho, revisão e publicação explícita. A API pública expõe apenas projeções autorizadas. Originais e dados internos ficam em armazenamento separado e com autorização do backend. O frontend institucional mantém sua capacidade de entrega independente.
 
 O lote resolve a disponibilidade de referências de marca, veículo e estrutura. Homologação, direitos de publicação e implementação permanecem etapas próprias do roadmap.
+
+## Registro local dos originais
+
+A equipe autorizou um commit local dos 21 arquivos catalogados, incluindo o STEP de 34.127.815 bytes como fonte de referência da montagem. A extensão `.step` tem normalização de texto desativada no Git para preservar os bytes do original. O commit é local, fora do PR remoto e da distribuição pública. Qualquer envio de fontes de engenharia para armazenamento remoto exige autorização específica.

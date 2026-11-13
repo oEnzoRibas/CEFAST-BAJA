@@ -1,6 +1,6 @@
 # Inventário de materiais institucionais
 
-O inventário cobre os 21 originais recebidos: 12 imagens de veículo, um STEP, quatro SVGs e quatro fontes de organograma. Os caminhos de originais são relativos à raiz e aparecem como código porque os arquivos locais não integram este PR. Os [documentos de estrutura](../Organogram/organizational-structure.md) e o [plano de integração](../architecture/official-materials-integration.md) complementam o catálogo.
+O inventário cobre os 21 originais recebidos: 12 imagens de veículo, um STEP, quatro SVGs e quatro fontes de organograma. Os caminhos são relativos à raiz. Os originais foram incluídos em um commit local por solicitação da equipe. A classificação de publicação de cada arquivo permanece indicada nas tabelas. Os [documentos de estrutura](../Organogram/organizational-structure.md) e o [plano de integração](../architecture/official-materials-integration.md) complementam o catálogo.
 
 **Classificação:** P = pronto tecnicamente para o uso indicado. O = requer otimização ou conversão. C = requer confirmação editorial ou técnica da equipe. I = original ou conteúdo para circulação interna. P e O não substituem a confirmação de publicação quando marcada C.
 
