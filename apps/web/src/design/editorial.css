@@ -102,6 +102,27 @@
   width: 100%;
   height: 100%;
 }
+.wheel-grip {
+  position: absolute;
+  inset: 19%;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.wheel-grip[data-dragging="true"] {
+  cursor: grabbing;
+}
+.wheel-grip:focus-visible {
+  outline: 2px solid #ff9380;
+  outline-offset: 0.2rem;
+}
+.wheel-instruction {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #c9c4bb;
+}
 .wheel-copy {
   position: relative;
   max-width: 35rem;

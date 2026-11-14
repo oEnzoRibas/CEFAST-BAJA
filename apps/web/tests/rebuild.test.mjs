@@ -396,6 +396,7 @@ test("the wheel stays half visible while topics appear and rises at the end", as
       await page.waitForFunction(
         () => document.querySelector("#roda canvas")?.width > 300,
       );
+      await topics.nth(0).and(section.locator('[aria-pressed="true"]')).waitFor();
       assert.equal(await topics.nth(1).getAttribute("data-reached"), "false");
       const initial = await page.screenshot();
 
@@ -434,6 +435,80 @@ test("the wheel stays half visible while topics appear and rises at the end", as
           path: join(output, `wheel-transition-${viewport.width}.png`),
         });
     }
+  } finally {
+    await page.close();
+  }
+});
+
+test("dragging the wheel advances and reverses the chapter, and keys reveal it", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    await page.goto(base);
+    const grip = page.getByRole("slider", { name: "Girar a roda" });
+    await grip.waitFor();
+    await page.locator("#roda").evaluate((section) => {
+      scrollTo({ top: section.offsetTop + 200, behavior: "instant" });
+    });
+    await page.waitForFunction(
+      () => document.querySelector("#roda").dataset.scroll === "active",
+    );
+    const bounds = await grip.boundingBox();
+    const x = bounds.x + bounds.width / 2;
+    const y = 835;
+    const distance = bounds.width * 0.32;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + distance, y, { steps: 7 });
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+    await page.mouse.move(x, y, { steps: 7 });
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Suspensão e Direção");
+    await page.mouse.up();
+    await grip.press("ArrowRight");
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+    await grip.press("End");
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Roda inteira");
+    await grip.press("Home");
+    assert.equal(await grip.getAttribute("aria-valuenow"), "1");
+  } finally {
+    await page.close();
+  }
+});
+
+test("a horizontal touch turns the wheel and a vertical touch scrolls the page", async () => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    await page.goto(base);
+    const grip = page.getByRole("slider", { name: "Girar a roda" });
+    await grip.waitFor();
+    await page.locator("#roda").evaluate((section) => {
+      scrollTo({ top: section.offsetTop + 160, behavior: "instant" });
+    });
+    await page.waitForFunction(
+      () => document.querySelector("#roda").dataset.scroll === "active",
+    );
+    const touch = await page.context().newCDPSession(page);
+    const finger = (type, x, y) =>
+      touch.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    await finger("touchStart", 173, 789);
+    await finger("touchMove", 236, 788);
+    await finger("touchMove", 285, 786);
+    await finger("touchEnd");
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+
+    const before = await page.evaluate(() => scrollY);
+    await finger("touchStart", 195, 789);
+    await finger("touchMove", 197, 735);
+    await finger("touchMove", 196, 660);
+    await finger("touchEnd");
+    await page.waitForFunction((before) => scrollY > before + 25, before);
+    assert.equal(await grip.getAttribute("data-dragging"), "false");
   } finally {
     await page.close();
   }

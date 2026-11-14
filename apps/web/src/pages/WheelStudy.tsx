@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { institutionalContent } from "../content/engineering";
@@ -8,8 +9,11 @@ gsap.registerPlugin(ScrollTrigger);
 const WheelModel = lazy(() => import("../scene/WheelModel"));
 const topics = [1, 3, 0] as const;
 const chapterLength = 0.25;
+const revealStart = 0.82;
 export function WheelStudy() {
-  const [active, setActive] = useState(0);
+  const [step, setStep] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [scrollDriven, setScrollDriven] = useState(false);
   const [started, setStarted] = useState(false);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -18,13 +22,28 @@ export function WheelStudy() {
   const turns = useRef(0);
   const drawRef = useRef<(() => void) | null>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const progressRef = useRef(0);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    progress: number;
+    moved: boolean;
+  } | null>(null);
+  const active = Math.min(step, topics.length - 1);
   const topic = institutionalContent.subsystems[topics[active]];
 
-  function rotate(value: number) {
-    turns.current = value;
-    if (fallback.current) fallback.current.style.rotate = `${-value}turn`;
+  const applyProgress = useCallback((progress: number, canReveal: boolean) => {
+    progressRef.current = progress;
+    turns.current = Math.min(progress, 0.95) * 1.35;
+    if (fallback.current) fallback.current.style.rotate = `${-turns.current}turn`;
     drawRef.current?.();
-  }
+    setStep(
+      canReveal && progress >= revealStart
+        ? topics.length
+        : Math.min(topics.length - 1, Math.floor(progress / chapterLength)),
+    );
+  }, []);
 
   useEffect(() => {
     const element = root.current;
@@ -54,8 +73,12 @@ export function WheelStudy() {
         !element ||
         reduced.matches ||
         document.documentElement.dataset.motion === "reduce"
-      )
+      ) {
+        setScrollDriven(false);
+        applyProgress(Math.min(progressRef.current, 0.72), false);
         return;
+      }
+      setScrollDriven(true);
       element.dataset.scroll = "active";
       context = gsap.context(() => {
         const timeline = gsap.timeline({
@@ -65,12 +88,8 @@ export function WheelStudy() {
             end: "bottom bottom",
             scrub: true,
             invalidateOnRefresh: true,
-            onUpdate: ({ progress }) => {
-              rotate(Math.min(progress, 0.95) * 1.35);
-              setActive(
-                Math.min(topics.length - 1, Math.floor(progress / chapterLength)),
-              );
-            },
+            onRefresh: ({ progress }) => applyProgress(progress, true),
+            onUpdate: ({ progress }) => applyProgress(progress, true),
           },
         });
         triggerRef.current = timeline.scrollTrigger ?? null;
@@ -83,7 +102,7 @@ export function WheelStudy() {
         timeline.to(
           ".wheel-visual",
           { "--wheel-lift": "-50svh", duration: 0.15, ease: "power1.inOut" },
-          0.82,
+          revealStart,
         );
         timeline.set(".wheel-visual", { "--wheel-lift": "-50svh" }, 1);
       }, element);
@@ -101,20 +120,72 @@ export function WheelStudy() {
       observer.disconnect();
       reduced.removeEventListener("change", sync);
     };
-  }, []);
+  }, [applyProgress]);
 
-  function choose(index: number) {
-    setActive(index);
+  function seek(progress: number) {
     const trigger = triggerRef.current;
     if (trigger) {
       window.scrollTo({
-        top:
-          trigger.start + (trigger.end - trigger.start) * ((index + 0.4) * chapterLength),
+        top: trigger.start + (trigger.end - trigger.start) * progress,
         behavior: "instant",
       });
+      ScrollTrigger.update();
     } else {
-      rotate(index / 6);
+      applyProgress(progress, false);
     }
+  }
+
+  function choose(index: number) {
+    seek(index === topics.length ? 1 : (index + 0.4) * chapterLength);
+  }
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      progress: progressRef.current,
+      moved: false,
+    };
+    setDragging(true);
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const distance = event.clientX - gesture.x;
+    if (
+      !gesture.moved &&
+      Math.abs(distance) < Math.max(5, Math.abs(event.clientY - gesture.y))
+    )
+      return;
+    gesture.moved = true;
+    const width = event.currentTarget.clientWidth;
+    const end = triggerRef.current ? 1 : 0.72;
+    seek(Math.max(0, Math.min(end, gesture.progress + distance / Math.max(240, width))));
+  }
+
+  function finishDrag(event: PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    setDragging(false);
+  }
+
+  function turnWithKeys(event: KeyboardEvent<HTMLDivElement>) {
+    const last = triggerRef.current ? topics.length : topics.length - 1;
+    const keys: Record<string, number> = {
+      ArrowRight: step + 1,
+      ArrowUp: step + 1,
+      ArrowLeft: step - 1,
+      ArrowDown: step - 1,
+      Home: 0,
+      End: last,
+    };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    choose(Math.max(0, Math.min(last, keys[event.key])));
   }
 
   return (
@@ -137,10 +208,28 @@ export function WheelStudy() {
               <WheelModel turns={turns} drawRef={drawRef} ready={onReady} />
             </Suspense>
           )}
+          <div
+            className="wheel-grip"
+            role="slider"
+            tabIndex={0}
+            aria-label="Girar a roda"
+            aria-valuemin={1}
+            aria-valuemax={topics.length + Number(scrollDriven)}
+            aria-valuenow={step + 1}
+            aria-valuetext={step === topics.length ? "Roda inteira" : topic.name}
+            data-dragging={dragging}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+            onLostPointerCapture={finishDrag}
+            onKeyDown={turnWithKeys}
+          />
         </div>
         <div className="wheel-copy">
           <span className="eyebrow">Roda off-road · ilustração 3D</span>
           <h2 id="wheel-heading">O contato com o terreno.</h2>
+          <p className="wheel-instruction">Arraste a roda para girar ou use as setas.</p>
           <div className="wheel-detail" aria-live="polite">
             <h3>{topic.name}</h3>
             <p>{topic.description}</p>
