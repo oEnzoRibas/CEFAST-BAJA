@@ -25,7 +25,7 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
-    for (const width of [1440, 390]) {
+    for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       for (const route of [
         "/",
@@ -38,11 +38,22 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
       ]) {
         await page.goto(base + route.slice(1));
         await page.locator("h1").waitFor();
+        // Linux and machines without condensed system fonts need a reliable fallback.
+        if (width < 600)
+          await page.addStyleTag({
+            content: "h1, h2 {font-family: Arial, sans-serif !important}",
+          });
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           route + " " + width,
         );
         assert.equal(await page.locator("canvas").count(), 0);
+        if (output && route === "/")
+          await page.waitForFunction(() =>
+            Array.from(document.querySelectorAll(".revelation h1 > *")).every(
+              (node) => getComputedStyle(node).opacity === "1",
+            ),
+          );
         if (output)
           await page.screenshot({
             path: join(output, `${route.replaceAll("/", "") || "home"}-${width}.png`),
@@ -85,6 +96,8 @@ test("organization spatial search, keyboard, pan, zoom and collapse", async () =
     await page.mouse.move(box.x + 90, box.y + 50);
     await page.mouse.up();
     assert.notEqual(await map.getAttribute("viewBox"), zoomed);
+    await page.getByRole("button", { name: "Restaurar vista" }).click();
+    assert.equal(await map.getAttribute("viewBox"), "360 -50 1150 552");
     await page.getByLabel("Buscar área ou função").fill("vice");
     await page.getByRole("button", { name: "Localizar" }).click();
     const initial = await page.locator(".org-node").count();
@@ -126,6 +139,7 @@ test("CAD opt-in, scroll camera, selection, idle frames and WebGL fallback", asy
     await page.mouse.wheel(0, 800);
     await page.waitForTimeout(400);
     assert.notDeepEqual(await canvas.screenshot(), first);
+    await page.getByText("Inspeção técnica", { exact: true }).click();
     await page.getByRole("button", { name: "Cubos e mangas", exact: true }).click();
     await page.getByRole("status").filter({ hasText: "Seleção parcial" }).waitFor();
     await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
@@ -247,9 +261,16 @@ test("Carros offers orbit, presets and transparency with the official derivative
       await page.getByRole("slider", { name: "Enquadramento" }).inputValue(),
       "100",
     );
+    await page.getByText("Inspeção técnica", { exact: true }).click();
     const transparency = page.getByRole("button", { name: "Transparência", exact: true });
     await transparency.click();
     assert.equal(await transparency.getAttribute("aria-pressed"), "true");
+    const detailed = page.waitForResponse((response) =>
+      response.url().endsWith("/vehicle.glb"),
+    );
+    await page.getByRole("button", { name: "Carregar detalhe completo" }).click();
+    assert.equal((await detailed).status(), 200);
+    await page.locator(".cad-renderer[data-ready=true]").waitFor();
   } finally {
     await page.close();
   }

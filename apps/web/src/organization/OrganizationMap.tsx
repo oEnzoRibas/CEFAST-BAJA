@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { nodes } from "./structure";
+const initialView = { x: 360, y: -50, w: 1150 };
 const normalize = (s: string) =>
   s
     .normalize("NFD")
@@ -9,7 +10,7 @@ export default function OrganizationMap() {
   const [selected, setSelected] = useState("captain"),
     [query, setQuery] = useState(""),
     [collapsed, setCollapsed] = useState<string[]>([]),
-    [view, setView] = useState({ x: 360, y: -50, w: 1150 });
+    [view, setView] = useState(initialView);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
   const chosen = nodes.find((n) => n.id === selected)!;
@@ -76,6 +77,16 @@ export default function OrganizationMap() {
             Ver tudo
           </button>
           <button onClick={() => center(selected)}>Centralizar</button>
+          <button
+            onClick={() => {
+              setView(initialView);
+              setCollapsed([]);
+              setQuery("");
+              setSelected("captain");
+            }}
+          >
+            Restaurar vista
+          </button>
         </div>
       </div>
       {query && !nodes.some((n) => normalize(n.label).includes(normalize(query))) && (
@@ -88,14 +99,14 @@ export default function OrganizationMap() {
           role="group"
           aria-label="Diagrama organizacional interativo"
           onPointerDown={(e) => {
-            if ((e.target as Element).closest("button")) return;
+            if (e.button !== 0 || (e.target as Element).closest("button")) return;
             drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
             e.currentTarget.setPointerCapture(e.pointerId);
           }}
           onPointerMove={(e) => {
             const d = drag.current;
             if (!d) return;
-            const scale = view.w / (svg.current?.clientWidth || 1);
+            const scale = 1 / (svg.current?.getScreenCTM()?.a || 1);
             setView((v) => ({
               ...v,
               x: d.vx - (e.clientX - d.x) * scale,

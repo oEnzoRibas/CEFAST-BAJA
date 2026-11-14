@@ -1479,3 +1479,75 @@ html[data-motion="reduce"] .machine-chapters section {
     mask-image: linear-gradient(transparent, black 17%, black 75%, transparent);
   }
 }
+.about-intro h1,
+.org-section h2,
+.history-panel h2 {
+  overflow-wrap: anywhere;
+}
+.org-tools > *,
+.org-detail > * {
+  min-width: 0;
+}
+.scene-inspector {
+  position: relative;
+}
+.scene-inspector summary {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  list-style-position: inside;
+}
+.scene-inspector-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  width: min(22rem, calc(100vw - 3rem));
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #15191a;
+  box-shadow: 0 10px 36px #0006;
+}
+.scene-inspector-panel p {
+  font: 0.68rem monospace;
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+.scene-inspector-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.scene-inspector-actions button {
+  white-space: normal;
+}
+.vehicle-experience:has(.scene-inspector[open]) .mapping-note {
+  right: auto;
+  left: 9vw;
+}
+@media (max-width: 600px) {
+  .about-intro h1,
+  .org-section h2,
+  .history-panel h2 {
+    font-size: clamp(2.1rem, 9.5vw, 3.5rem);
+  }
+  .scene-inspector-panel {
+    right: auto;
+    left: 0;
+  }
+  .mapping-note {
+    bottom: 4.5rem;
+  }
+}
+.scene-terrain {
+  font-size: 0.7rem;
+  padding: 0.55rem 0.25rem;
+}
+.scene-inspector-panel .scene-inspector-note {
+  margin-top: 0.7rem;
+  line-height: 1.45;
+}
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}

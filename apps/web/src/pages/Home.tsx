@@ -100,7 +100,7 @@ export default function Home() {
           </section>
         </div>
       </section>
-      <section className="field-section">
+      <section className="field-section" id="pista">
         <img src={vehicleImages[3].src} alt={vehicleImages[3].alt} loading="lazy" />
         <div data-reveal>
           <span className="eyebrow">04 / Da oficina à pista</span>

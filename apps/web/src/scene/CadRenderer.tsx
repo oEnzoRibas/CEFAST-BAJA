@@ -53,6 +53,7 @@ export default function CadRenderer({
   const modeRef = useRef<((technical: boolean) => void) | null>(null);
   const selectionRef = useRef<((id: string | null) => void) | null>(null);
   const host = useRef<HTMLDivElement>(null);
+  const [download, setDownload] = useState<number | null>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
@@ -360,9 +361,35 @@ export default function CadRenderer({
     });
     const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
     fetch(url, { signal: controller.signal, credentials: "omit" })
-      .then((response) => {
+      .then(async (response) => {
         if (!response.ok) throw new Error("Model download failed");
-        return response.arrayBuffer();
+        const size = Number(response.headers.get("content-length"));
+        if (!response.body || !size || response.headers.has("content-encoding"))
+          return response.arrayBuffer();
+        const reader = response.body.getReader();
+        const chunks: Uint8Array[] = [];
+        let received = 0;
+        let lastPercent = -1;
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.byteLength;
+            const percent = Math.min(100, Math.floor((received / size) * 10) * 10);
+            if (percent !== lastPercent && !disposed) setDownload(percent);
+            lastPercent = percent;
+          }
+        } finally {
+          reader.releaseLock();
+        }
+        const bytes = new Uint8Array(received);
+        let offset = 0;
+        for (const chunk of chunks) {
+          bytes.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return bytes.buffer;
       })
       .then((buffer) => loader.parseAsync(buffer, new URL(".", url).href))
       .then(({ scene: group, parser }) => {
@@ -469,7 +496,9 @@ export default function CadRenderer({
       {state !== "ready" && (
         <p className="scene-status" role="status">
           {state === "loading"
-            ? "Preparando a montagem…"
+            ? download === null || download === 100
+              ? "Preparando a montagem…"
+              : `Carregando CAD: ${download}%`
             : "Visualização 3D indisponível. A imagem oficial permanece disponível."}
         </p>
       )}

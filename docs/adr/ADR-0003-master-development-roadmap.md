@@ -231,3 +231,7 @@ Prettier, ESLint no pre-commit e verificações no CI acompanham o frontend. For
 ### Reconstrução da experiência — ADR-0011
 
 A reconstrução das sete rotas substitui a experiência visual das ADRs 0004 a 0008 e preserva as decisões de proveniência, orçamento de WebGL e qualidade automática. O estado dos PRs anteriores e os limites de conteúdo estão na [ADR-0011](ADR-0011-rebuild-experience.md).
+
+### Refinamento da narrativa e da inspeção — ADR-0012
+
+A reconstrução recebe entrada cinematográfica, inspeção contextual, alternância de nível de detalhe e correções responsivas. Veja a [ADR-0012](ADR-0012-cinematic-stage-refinement.md). A abertura de PR depende de autorização explícita do responsável.

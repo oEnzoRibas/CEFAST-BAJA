@@ -56,7 +56,15 @@ export function useNarrative(
           ),
         );
         const image = el.querySelector(".reveal-image");
-        if (image)
+        if (image) {
+          gsap.from(".revelation h1 > *", {
+            y: 26,
+            opacity: 0,
+            stagger: 0.09,
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "opacity,transform",
+          });
           gsap.to(image, {
             scale: 1.13,
             yPercent: 8,
@@ -68,6 +76,7 @@ export function useNarrative(
               scrub: true,
             },
           });
+        }
       }, el);
     };
     sync();
