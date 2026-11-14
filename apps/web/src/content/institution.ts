@@ -86,10 +86,47 @@ export type Sponsor = {
 };
 export const sponsors: readonly Sponsor[] = [];
 
-export const automotiveReferences = [
-  { name: "Ford", url: "https://www.ford.com.br/" },
-  { name: "Mitsubishi Motors", url: "https://www.mitsubishimotors.com.br/" },
-  { name: "Nissan", url: "https://www.nissan.com.br/" },
+export const automotiveTiers = [
+  {
+    id: "diamond",
+    label: "Diamante",
+    brands: [
+      { id: "ford", name: "Ford", url: "https://www.ford.com.br/" },
+      {
+        id: "mitsubishi",
+        name: "Mitsubishi Motors",
+        url: "https://www.mitsubishimotors.com.br/",
+      },
+    ],
+  },
+  {
+    id: "gold",
+    label: "Ouro",
+    brands: [
+      { id: "nissan", name: "Nissan", url: "https://www.nissan.com.br/" },
+      { id: "toyota", name: "Toyota", url: "https://www.toyota.com.br/" },
+      { id: "jeep", name: "Jeep", url: "https://www.jeep.com.br/" },
+    ],
+  },
+  {
+    id: "silver",
+    label: "Prata",
+    brands: [
+      { id: "volkswagen", name: "Volkswagen", url: "https://www.vw.com.br/" },
+      { id: "chevrolet", name: "Chevrolet", url: "https://www.chevrolet.com.br/" },
+      { id: "honda", name: "Honda", url: "https://www.honda.com.br/automoveis" },
+    ],
+  },
+  {
+    id: "bronze",
+    label: "Bronze",
+    brands: [
+      { id: "hyundai", name: "Hyundai", url: "https://www.hyundai.com.br/" },
+      { id: "renault", name: "Renault", url: "https://www.renault.com.br/" },
+      { id: "fiat", name: "Fiat", url: "https://www.fiat.com.br/" },
+      { id: "bmw", name: "BMW", url: "https://www.bmw.com.br/" },
+    ],
+  },
 ] as const;
 
 type Selection =

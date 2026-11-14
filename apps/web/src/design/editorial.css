@@ -577,9 +577,40 @@
 .partner-stage > a img {
   max-width: 200px;
 }
+.automotive-tier {
+  --tier-accent: #dedede;
+  --tier-columns: 3;
+  --tier-mark-height: clamp(9rem, 16vw, 15rem);
+  --tier-logo-height: 6rem;
+  margin-top: clamp(2.4rem, 5vw, 5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--tier-accent);
+}
+.automotive-tier h2 {
+  color: var(--tier-accent);
+  font-size: clamp(1.8rem, 3.8vw, 3.6rem);
+}
+.automotive-tier[data-tier="diamond"] {
+  --tier-accent: #a7e1fa;
+  --tier-columns: 2;
+  --tier-mark-height: clamp(12rem, 25vw, 23rem);
+  --tier-logo-height: 10rem;
+}
+.automotive-tier[data-tier="gold"] {
+  --tier-accent: #efd38a;
+  --tier-mark-height: clamp(10rem, 20vw, 18rem);
+  --tier-logo-height: 8rem;
+}
+.automotive-tier[data-tier="bronze"] {
+  --tier-accent: #e4af8d;
+  --tier-columns: 4;
+  --tier-mark-height: clamp(7rem, 13vw, 11rem);
+  --tier-logo-height: 4.5rem;
+}
 .automotive-references[data-featured="true"] ul {
+  grid-template-columns: repeat(var(--tier-columns), minmax(0, 1fr));
   gap: clamp(0.7rem, 1.6vw, 1.75rem);
-  margin-top: clamp(1.5rem, 4vw, 3.25rem);
+  margin-top: 1.25rem;
 }
 .automotive-references[data-featured="true"] a {
   display: block;
@@ -589,7 +620,7 @@
 .automotive-mark {
   display: grid;
   place-items: center;
-  height: clamp(10rem, 23vw, 24rem);
+  height: var(--tier-mark-height);
   background: #edeae3;
   overflow: hidden;
   transition: background-color 220ms ease;
@@ -599,12 +630,12 @@
 }
 .automotive-mark img {
   width: min(66%, 13rem);
-  height: min(78%, 12rem);
+  height: min(78%, var(--tier-logo-height));
   object-fit: contain;
   transition: transform 240ms ease;
 }
 .automotive-mark[data-dark="true"] img {
-  height: min(54%, 8.5rem);
+  height: min(66%, var(--tier-logo-height));
 }
 .automotive-mark:not([data-dark="true"]) img {
   mix-blend-mode: multiply;
@@ -660,8 +691,23 @@
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .automotive-mark {
-    height: clamp(10rem, 52vw, 15rem);
+  .automotive-references[data-featured="true"] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .automotive-tier {
+    --tier-mark-height: clamp(6.5rem, 25vw, 10rem);
+  }
+  .automotive-tier[data-tier="diamond"] {
+    --tier-mark-height: clamp(9rem, 35vw, 14rem);
+  }
+  .automotive-tier[data-tier="gold"] {
+    --tier-mark-height: clamp(7.75rem, 30vw, 12rem);
+  }
+  .automotive-tier[data-tier="bronze"] {
+    --tier-mark-height: clamp(5.5rem, 21vw, 8rem);
+  }
+  .automotive-references[data-featured="true"] .automotive-link-label {
+    font-size: 1.1rem;
   }
 }
 @media (max-width: 650px) {

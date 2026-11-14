@@ -60,14 +60,35 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
           const links = await references
             .getByRole("link")
             .evaluateAll((nodes) => nodes.map((node) => node.href));
-          assert.deepEqual(links, [
+          assert.deepEqual(links.slice(0, 3), [
             "https://www.ford.com.br/",
             "https://www.mitsubishimotors.com.br/",
             "https://www.nissan.com.br/",
           ]);
           await page.getByText(/Marcas ilustrativas, sem vínculo/).waitFor();
+          assert.equal(new Set(links).size, route === "/" ? 3 : 12);
           if (route === "/patrocinadores") {
+            const tiers = page.locator(".automotive-tier");
+            assert.deepEqual(await tiers.getByRole("heading").allTextContents(), [
+              "Diamante",
+              "Ouro",
+              "Prata",
+              "Bronze",
+            ]);
+            const heights = await tiers.evaluateAll((nodes) =>
+              nodes.map((node) => node.querySelector(".automotive-mark").offsetHeight),
+            );
+            assert.ok(
+              heights.every(
+                (height, index) => index === 0 || height < heights[index - 1],
+              ),
+            );
             await references.locator("img").last().waitFor();
+            await references
+              .locator("img")
+              .evaluateAll((images) =>
+                Promise.all(images.map((image) => image.decode())),
+              );
             assert.equal(
               await references
                 .locator("img")
@@ -76,7 +97,7 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
                     images.filter((image) => image.complete && image.naturalWidth > 0)
                       .length,
                 ),
-              3,
+              12,
             );
             if (width === 1440) {
               const ford = references.getByRole("link", { name: /Ford/ });
