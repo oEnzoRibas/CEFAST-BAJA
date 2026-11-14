@@ -158,16 +158,16 @@ test("the organogram follows the page flow and its branches open by keyboard", a
     assert.ok((await vice.boundingBox()).y < (await branches.boundingBox()).y);
     assert.equal(await org.locator("svg, canvas").count(), 0);
     assert.equal(await org.locator(".org-group details").count(), 8);
-    const graph = org.getByRole("region", { name: "Mapa da estrutura" });
-    assert.equal(await graph.locator(".org-graph-front").count(), 8);
-    assert.equal(await graph.locator(".org-graph-roles li").count(), 24);
-    assert.equal(await graph.locator(".org-graph-support li").count(), 14);
+    assert.equal(await org.locator(".org-command").count(), 1);
+    assert.equal(await org.locator(".org-front-roles dt").count(), 24);
+    await page.waitForFunction(
+      () => document.documentElement.dataset.smoothScroll === "active",
+    );
     const suspension = org
       .locator(".org-group summary")
       .filter({ hasText: "Suspensão e Direção" });
     const description = org.getByText(/^Desenvolve a geometria da suspensão/);
-    await graph.getByRole("link", { name: "Suspensão e Direção" }).press("Enter");
-    await page.waitForURL("**/sobre#frente-suspensao-e-direcao");
+    await suspension.press("Enter");
     await description.waitFor({ state: "visible" });
     const activeColor = "rgb(255, 118, 110)";
     await page.waitForFunction(

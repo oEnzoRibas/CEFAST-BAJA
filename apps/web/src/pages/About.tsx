@@ -1,5 +1,7 @@
 import OrganizationMap from "../organization/OrganizationMap";
+import { useSmoothScroll } from "../motion/useSmoothScroll";
 export default function About() {
+  useSmoothScroll();
   return (
     <article className="about-page">
       <section className="about-intro pad">
