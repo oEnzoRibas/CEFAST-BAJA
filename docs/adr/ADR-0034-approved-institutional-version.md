@@ -24,3 +24,7 @@ As imagens editoriais são referências visuais, com fontes registradas nas ADRs
 Executar npm run check e npm test na versão publicada. Os testes abrangem as rotas visíveis, o Blog oculto, a hierarquia de cotas, os logotipos, o organograma por teclado, as duas cenas 3D e os gestos da roda em desktop e celular. O giro livre tem regressão com mais de três voltas em cada sentido e verificação da posição da página.
 
 O CI Web quality valida cada camada da stack. A validação automatizada usa Chromium e viewports de celular.
+
+## Material de design
+
+Incluir no PR o [wireframe em PSD criado por Enzo Ribas](../Design/Wireframing/README.md), por solicitação do autor. O arquivo original foi registrado com seu hash e dimensões na pasta de design.
