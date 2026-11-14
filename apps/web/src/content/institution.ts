@@ -86,6 +86,12 @@ export type Sponsor = {
 };
 export const sponsors: readonly Sponsor[] = [];
 
+export const automotiveReferences = [
+  { name: "Ford", url: "https://www.ford.com.br/" },
+  { name: "Mitsubishi Motors", url: "https://www.mitsubishimotors.com.br/" },
+  { name: "Nissan", url: "https://www.nissan.com.br/" },
+] as const;
+
 type Selection =
   | { status: "closed"; guidance?: { label: string; url: string } }
   | {

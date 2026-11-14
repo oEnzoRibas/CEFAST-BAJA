@@ -1,4 +1,5 @@
 import { EditorialImage } from "../design/EditorialImage";
+import { AutomotiveReferences } from "../design/AutomotiveReferences";
 import {
   officialContact,
   selection,
@@ -29,7 +30,7 @@ export default function Community({ path }: { path: string }) {
           </a>
         </section>
         <section className="pad confirmed">
-          <span className="eyebrow">QUEM CONSTRÓI CONOSCO</span>
+          <h2>{sponsors.length ? "Quem constrói conosco" : "Referências automotivas"}</h2>
           {sponsors.length ? (
             sponsors.map((s) => (
               <a key={s.name} href={s.url}>
@@ -37,10 +38,7 @@ export default function Community({ path }: { path: string }) {
               </a>
             ))
           ) : (
-            <p>
-              As marcas dos parceiros serão apresentadas após confirmação oficial. Não há
-              cotas ou patrocinadores fictícios neste espaço.
-            </p>
+            <AutomotiveReferences />
           )}
           {officialContact.commercialEmail && (
             <a href={`mailto:${officialContact.commercialEmail}`}>

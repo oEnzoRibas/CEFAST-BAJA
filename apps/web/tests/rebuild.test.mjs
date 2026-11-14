@@ -55,6 +55,18 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
           route + " " + width,
         );
         if (route === "/") assert.equal(await page.locator("canvas").count(), 0);
+        if (route === "/" || route === "/patrocinadores") {
+          const references = page.getByRole("list", { name: "Referências automotivas" });
+          const links = await references
+            .getByRole("link")
+            .evaluateAll((nodes) => nodes.map((node) => node.href));
+          assert.deepEqual(links, [
+            "https://www.ford.com.br/",
+            "https://www.mitsubishimotors.com.br/",
+            "https://www.nissan.com.br/",
+          ]);
+          await page.getByText(/Marcas ilustrativas, sem vínculo/).waitFor();
+        }
         if (output && route === "/")
           await page.waitForFunction(() =>
             Array.from(document.querySelectorAll(".revelation h1 > *")).every(

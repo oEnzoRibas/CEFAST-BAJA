@@ -1,4 +1,5 @@
 import { EditorialImage } from "../design/EditorialImage";
+import { AutomotiveReferences } from "../design/AutomotiveReferences";
 import { WheelStudy } from "./WheelStudy";
 import { useSmoothScroll } from "../motion/useSmoothScroll";
 import { useRef } from "react";
@@ -159,7 +160,7 @@ export default function Home() {
         {sponsors.length ? (
           <p>{sponsors.map((s) => s.name).join(" · ")}</p>
         ) : (
-          <p>Espaço reservado às parcerias oficialmente confirmadas.</p>
+          <AutomotiveReferences />
         )}
         <a className="text-link" href="/patrocinadores">
           Parcerias com a CEFAST ↗

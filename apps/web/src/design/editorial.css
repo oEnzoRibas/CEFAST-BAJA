@@ -521,6 +521,46 @@
 .confirmed {
   background: #111a23;
 }
+.automotive-references p {
+  color: inherit;
+  font-size: 0.9rem;
+  margin: 1.35rem 0 0;
+}
+.automotive-references ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+}
+.automotive-references a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 54px;
+  border-block-start: 1px solid currentColor;
+  padding-block: 0.65rem;
+  font: 900 clamp(1.35rem, 3vw, 2.6rem)/1 var(--display-font);
+}
+.automotive-references a:is(:hover, :focus-visible) {
+  color: #ff9380;
+}
+.partners-section .automotive-references a:is(:hover, :focus-visible) {
+  color: #9d1e25;
+}
+.automotive-references a span {
+  font:
+    1rem Arial,
+    sans-serif;
+}
+@media (max-width: 650px) {
+  .automotive-references ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
 @media (max-width: 650px) {
   .revelation h1 {
     top: 19%;
