@@ -1,3 +1,5 @@
+import { EditorialImage } from "../design/EditorialImage";
+import { WheelStudy } from "./WheelStudy";
 import { useSmoothScroll } from "../motion/useSmoothScroll";
 import { useRef } from "react";
 import { vehicleImages, sponsors, selection, articles } from "../content/institution";
@@ -15,12 +17,22 @@ export default function Home() {
   return (
     <article ref={root} className="home">
       <section className="revelation">
-        <img
+        <EditorialImage
+          variant="road"
           className="reveal-image"
-          src={vehicleImages[4].src}
-          alt={vehicleImages[4].alt}
+          alt="Estrada de terra entre campos"
+          sizes="100vw"
           fetchPriority="high"
         />
+        <div className="reveal-product">
+          <EditorialImage
+            variant="baja"
+            alt={vehicleImages[4].alt}
+            fallback={vehicleImages[4].src}
+            sizes="(max-width: 650px) 94vw, 53vw"
+          />
+          <span>Protótipo CEFAST / render da equipe</span>
+        </div>
         <div className="reveal-vignette" />
         <div className="issue-line">
           <span>PROJETO UNIVERSITÁRIO / CEFET-MG</span>
@@ -37,16 +49,21 @@ export default function Home() {
             <br />
             Engenharia além do asfalto.
           </p>
-          <a href="#maquina" className="round-link" aria-label="Explorar a máquina">
+          <a href="#roda" className="round-link" aria-label="Explorar a máquina">
             ↓
           </a>
           <small>
-            VISUALIZAÇÃO OFICIAL
+            Foto de contexto:{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Dirt_road_in_countryside.jpg">
+              ian munroe
+            </a>{" "}
+            · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
             <br />
-            RENDER DA EQUIPE
+            Recorte e tratamento de cor
           </small>
         </div>
       </section>
+      <WheelStudy />
       <section className="machine-journey" id="maquina" ref={journey}>
         <div className="machine-sticky">
           <div className="section-code">01—03 / ANATOMIA DO PROJETO</div>
@@ -101,7 +118,13 @@ export default function Home() {
         </div>
       </section>
       <section className="field-section" id="pista">
-        <img src={vehicleImages[3].src} alt={vehicleImages[3].alt} loading="lazy" />
+        <EditorialImage
+          variant="field"
+          alt={vehicleImages[3].alt}
+          fallback={vehicleImages[3].src}
+          loading="lazy"
+          sizes="100vw"
+        />
         <div data-reveal>
           <span className="eyebrow">04 / Da oficina à pista</span>
           <h2>

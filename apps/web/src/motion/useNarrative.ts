@@ -55,6 +55,35 @@ export function useNarrative(
             },
           ),
         );
+        const wheel = el.querySelector(".wheel-visual");
+        if (wheel)
+          gsap.to(".wheel-aperture", {
+            rotation: 115,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wheel,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        const product = el.querySelector(".reveal-product");
+        if (product)
+          gsap.fromTo(
+            product,
+            { xPercent: 0 },
+            {
+              xPercent: 13,
+              yPercent: -12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".revelation",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
         const image = el.querySelector(".reveal-image");
         if (image) {
           gsap.from(".revelation h1 > *", {
@@ -70,7 +99,7 @@ export function useNarrative(
             yPercent: 8,
             ease: "none",
             scrollTrigger: {
-              trigger: el,
+              trigger: ".revelation",
               start: "top top",
               end: "bottom top",
               scrub: true,

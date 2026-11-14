@@ -45,6 +45,8 @@ export default function CadRenderer({
     technical: (value: boolean) => void;
     translucent: (value: boolean) => void;
     isolate: (value: boolean) => void;
+    separate: (value: boolean) => void;
+    orbit: (value: boolean) => void;
   } | null>;
   onReady: (ready: boolean) => void;
   progress: RefObject<number>;
@@ -128,7 +130,9 @@ export default function CadRenderer({
     let visible = false;
     let disposed = false;
     let contextLost = false;
-    const controls = interactive ? new OrbitControls(camera, renderer.domElement) : null;
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enabled = interactive;
+    if (!interactive) renderer.domElement.style.touchAction = "auto";
     if (controls) {
       controls.enablePan = false;
       controls.enableZoom = false;
@@ -136,6 +140,7 @@ export default function CadRenderer({
       controls.maxPolarAngle = Math.PI / 2;
       controls.rotateSpeed = 0.6;
     }
+    let manualCamera = false;
     let lastPose = -1;
     let lastFocus: typeof focus | undefined;
     let frame = 0;
@@ -172,7 +177,7 @@ export default function CadRenderer({
       const fraction = progress.current * 2 - segment;
       const start = model.camera[segment];
       const end = model.camera[segment + 1];
-      if (!controls || lastPose !== progress.current || lastFocus !== focus) {
+      if (lastFocus !== focus || (!manualCamera && lastPose !== progress.current)) {
         camera.position
           .set(...start.position)
           .lerp(nextPosition.set(...end.position), fraction);
@@ -279,7 +284,34 @@ export default function CadRenderer({
       draw();
     };
     controls?.addEventListener("change", draw);
+    const restPositions = new Map<Mesh, Vector3>();
     actionsRef.current = {
+      orbit: (value) => {
+        controls.enabled = value;
+        manualCamera = value;
+        renderer.domElement.style.touchAction = value ? "none" : "auto";
+        if (!value) lastPose = -1;
+        draw();
+      },
+      separate: (value) => {
+        for (const mesh of mapped.get("suspension-steering") ?? []) {
+          const parent = mesh.parent;
+          if (!parent) continue;
+          const rest = restPositions.get(mesh) ?? mesh.position.clone();
+          restPositions.set(mesh, rest);
+          mesh.position.copy(rest);
+          if (value) {
+            const origin = parent.localToWorld(rest.clone());
+            const offset = origin
+              .clone()
+              .add(new Vector3(origin.x < 0 ? -0.24 : 0.24, 0.1, 0));
+            mesh.position.copy(parent.worldToLocal(offset));
+          }
+          mesh.updateMatrix();
+        }
+        renderer.shadowMap.needsUpdate = true;
+        draw();
+      },
       translucent: (value) => {
         const selected = new Set(mapped.get("suspension-steering") ?? []);
         assembly?.traverse((node) => {

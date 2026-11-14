@@ -1,3 +1,4 @@
+import { EditorialImage } from "../design/EditorialImage";
 import { useState } from "react";
 import { articles, newsCategories, vehicleImages } from "../content/institution";
 export default function Journal() {
@@ -39,7 +40,13 @@ export default function Journal() {
         <p>As histórias por trás da engenharia.</p>
       </header>
       <figure className="journal-image">
-        <img src={vehicleImages[3].src} alt={vehicleImages[3].alt} />
+        <EditorialImage
+          variant="field"
+          alt={vehicleImages[3].alt}
+          fallback={vehicleImages[3].src}
+          sizes="100vw"
+          loading="lazy"
+        />
         <figcaption>ACERVO CEFAST / RENDER OFICIAL</figcaption>
       </figure>
       <section className="pad">

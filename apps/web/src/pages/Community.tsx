@@ -1,3 +1,4 @@
+import { EditorialImage } from "../design/EditorialImage";
 import {
   officialContact,
   selection,
@@ -53,7 +54,13 @@ export default function Community({ path }: { path: string }) {
     return (
       <article className="recruit-page">
         <section className="recruit-cover">
-          <img src={vehicleImages[2].src} alt={vehicleImages[2].alt} />
+          <EditorialImage
+            variant="side"
+            alt={vehicleImages[2].alt}
+            fallback={vehicleImages[2].src}
+            sizes="100vw"
+            loading="lazy"
+          />
           <div className="pad">
             <span className="eyebrow">PRÓXIMA GERAÇÃO / CEFAST</span>
             <h1>

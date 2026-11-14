@@ -235,3 +235,7 @@ A reconstrução das sete rotas substitui a experiência visual das ADRs 0004 a 
 ### Refinamento da narrativa e da inspeção — ADR-0012
 
 A reconstrução recebe entrada cinematográfica, inspeção contextual, alternância de nível de detalhe e correções responsivas. Veja a [ADR-0012](ADR-0012-cinematic-stage-refinement.md). A abertura de PR depende de autorização explícita do responsável.
+
+### Direção artística SerenX — ADR-0013
+
+Fotografia de contexto licenciada, imagens responsivas, estudo da roda, inspeção CAD com vista explodida parcial e constelação organizacional integram o refinamento. Veja a [ADR-0013](ADR-0013-serenx-art-direction.md).

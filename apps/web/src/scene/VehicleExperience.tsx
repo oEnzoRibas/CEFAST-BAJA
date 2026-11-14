@@ -16,6 +16,8 @@ export function VehicleExperience({
   const [ready, setReady] = useState(false);
   const [detail, setDetail] = useState(false);
   const [technical, setTechnical] = useState(false);
+  const [orbiting, setOrbiting] = useState(false);
+  const [separated, setSeparated] = useState(false);
   const [isolated, setIsolated] = useState(false);
   const [translucent, setTranslucent] = useState(false);
   const [selected, setSelected] = useState(false);
@@ -24,6 +26,8 @@ export function VehicleExperience({
     technical: (value: boolean) => void;
     translucent: (value: boolean) => void;
     isolate: (value: boolean) => void;
+    separate: (value: boolean) => void;
+    orbit: (value: boolean) => void;
   } | null>(null);
   const model = useMemo(
     () =>
@@ -41,6 +45,8 @@ export function VehicleExperience({
     setTechnical(false);
     setSelected(false);
     setIsolated(false);
+    setSeparated(false);
+    setOrbiting(false);
     setTranslucent(false);
   }
   return (
@@ -89,6 +95,12 @@ export function VehicleExperience({
             <summary>Inspeção técnica</summary>
             <div className="scene-inspector-panel">
               <p>Montagem ASSEMBLY_3 v3</p>
+              {separated && (
+                <p role="status">
+                  Vista explodida parcial de cubos e mangas. Deslocamento visual para
+                  inspeção.
+                </p>
+              )}
               {selected && (
                 <p className="scene-inspector-note" role="status">
                   Seleção parcial de Suspensão e Direção. Peças identificadas no CAD;
@@ -96,6 +108,26 @@ export function VehicleExperience({
                 </p>
               )}
               <div className="scene-inspector-actions">
+                {!interactive && (
+                  <button
+                    aria-pressed={orbiting}
+                    onClick={() => {
+                      setOrbiting(!orbiting);
+                      actions.current?.orbit(!orbiting);
+                    }}
+                  >
+                    {orbiting ? "Voltar ao scroll" : "Girar o protótipo"}
+                  </button>
+                )}
+                <button
+                  aria-pressed={separated}
+                  onClick={() => {
+                    setSeparated(!separated);
+                    actions.current?.separate(!separated);
+                  }}
+                >
+                  Vista explodida parcial
+                </button>
                 <button
                   aria-pressed={technical}
                   onClick={() => {

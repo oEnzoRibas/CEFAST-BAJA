@@ -120,17 +120,12 @@ export default function OrganizationMap() {
             drag.current = null;
           }}
         >
-          <defs>
-            <pattern id="org-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="1" fill="#42535a" />
-            </pattern>
-          </defs>
           <rect
             x={view.x}
             y={view.y}
             width={view.w}
             height={view.w * 0.48}
-            fill="url(#org-grid)"
+            fill="transparent"
           />
           {visible
             .filter((n) => n.parent)
@@ -139,14 +134,15 @@ export default function OrganizationMap() {
               return (
                 <path
                   key={n.id}
+                  className="org-connection"
                   d={
                     n.relation === "advice"
-                      ? `M${p.x + 105} ${p.y + 35} L${n.x + 105} ${n.y + 35}`
-                      : `M${p.x + 105} ${p.y + 80} V${n.y - 35} H${n.x + 105} V${n.y}`
+                      ? `M${p.x + 105} ${p.y + 34} Q${(p.x + n.x) / 2 + 105} ${p.y - 32} ${n.x + 105} ${n.y + 34}`
+                      : `M${p.x + 105} ${p.y + 34} C${p.x + 105} ${(p.y + n.y) / 2 + 34} ${n.x + 105} ${(p.y + n.y) / 2 + 34} ${n.x + 105} ${n.y + 34}`
                   }
                   fill="none"
                   stroke={n.relation === "advice" ? "#8f9fa6" : "#be3035"}
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   strokeDasharray={n.relation === "advice" ? "6 6" : undefined}
                 />
               );

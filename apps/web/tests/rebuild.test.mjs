@@ -140,6 +140,19 @@ test("CAD opt-in, scroll camera, selection, idle frames and WebGL fallback", asy
     await page.waitForTimeout(400);
     assert.notDeepEqual(await canvas.screenshot(), first);
     await page.getByText("Inspeção técnica", { exact: true }).click();
+    const exploded = page.getByRole("button", { name: "Vista explodida parcial" });
+    const assembledImage = await canvas.screenshot();
+    await exploded.click();
+    assert.equal(await exploded.getAttribute("aria-pressed"), "true");
+    await page.getByText(/Deslocamento visual para inspeção/).waitFor();
+    await page.waitForTimeout(250);
+    assert.notDeepEqual(await canvas.screenshot(), assembledImage);
+    if (output) await page.screenshot({ path: join(output, "cad-exploded.png") });
+    await exploded.click();
+    const orbit = page.getByRole("button", { name: "Girar o protótipo" });
+    await orbit.click();
+    await page.getByRole("button", { name: "Voltar ao scroll" }).click();
+
     await page.getByRole("button", { name: "Cubos e mangas", exact: true }).click();
     await page.getByRole("status").filter({ hasText: "Seleção parcial" }).waitFor();
     await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
@@ -271,6 +284,34 @@ test("Carros offers orbit, presets and transparency with the official derivative
     await page.getByRole("button", { name: "Carregar detalhe completo" }).click();
     assert.equal((await detailed).status(), 200);
     await page.locator(".cad-renderer[data-ready=true]").waitFor();
+  } finally {
+    await page.close();
+  }
+});
+
+test("field image is responsive and wheel topics update by keyboard", async () => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: "reduce",
+  });
+  try {
+    await page.goto(base);
+    const photo = page.getByAltText("Estrada de terra entre campos");
+    await photo.waitFor();
+    await page.waitForFunction(
+      () => document.querySelector(".reveal-image")?.naturalWidth > 0,
+    );
+    assert.match(await photo.evaluate((node) => node.currentSrc), /road-640/);
+    const section = page.locator("#roda");
+    await section.getByRole("button", { name: "Freio", exact: true }).press("Enter");
+    await section.getByRole("heading", { name: "Freio", exact: true }).waitFor();
+    assert.equal(
+      await section
+        .getByRole("button", { name: "Freio", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    if (output) await section.screenshot({ path: join(output, "wheel-390.png") });
   } finally {
     await page.close();
   }
