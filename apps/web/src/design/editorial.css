@@ -446,8 +446,16 @@
 .lab-view {
   background: #121518;
 }
+.product-study {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+  align-items: center;
+}
 .product-heading {
-  padding-block: 3.5rem 1rem;
+  padding: 3rem 0 3rem 6vw;
+}
+.product-heading h2 {
+  font-size: clamp(2.9rem, 5.5vw, 6.4rem);
 }
 .product-heading .eyebrow {
   margin-bottom: 0.8rem;
@@ -458,10 +466,19 @@
   margin: 0;
   min-height: 0;
 }
-.product-study .vehicle-poster,
-.lab-view .vehicle-poster {
+.vehicle-experience {
+  background: transparent;
+}
+.vehicle-poster {
   mix-blend-mode: normal;
-  background: #e6e6e3;
+  padding: clamp(2rem, 6vw, 5rem);
+  filter: drop-shadow(0 1rem 1.25rem #0007);
+}
+.cad-canvas {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(0deg, transparent, #000 18%, #000 96%, transparent);
+  mask-composite: intersect;
 }
 .cad-canvas canvas {
   cursor: grab;
@@ -469,7 +486,7 @@
 .cad-canvas canvas:active {
   cursor: grabbing;
 }
-.cad-canvas canvas:focus-visible {
+.vehicle-experience:has(canvas:focus-visible) {
   outline: 3px solid #ff9a80;
   outline-offset: -6px;
 }
@@ -504,6 +521,12 @@
   }
   .revelation .reveal-bottom small {
     flex-basis: auto;
+  }
+  .product-study {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-heading {
+    padding: 2.7rem 5vw 0;
   }
   .product-study .vehicle-experience,
   .lab-view {
@@ -592,9 +615,6 @@
 .product-hint {
   color: #c7c7c7;
   margin-top: 0.65rem;
-}
-.product-footer {
-  padding-block: 1.75rem 2.5rem;
 }
 @media (max-width: 650px) {
   .wheel-ground {

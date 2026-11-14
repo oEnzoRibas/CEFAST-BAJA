@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { approvedModel, prototype } from "./modelManifest";
 import { vehicleImages } from "../content/institution";
+import vehicleCutout from "../assets/editorial/vehicle-cutout.webp";
 
 const Renderer = lazy(() => import("./CadRenderer"));
 
@@ -30,10 +31,10 @@ export function VehicleExperience() {
       {!ready && (
         <img
           className="vehicle-poster"
-          src={vehicleImages[0].src}
+          src={vehicleCutout}
           alt={vehicleImages[0].alt}
-          width="1440"
-          height="810"
+          width="787"
+          height="720"
           loading="lazy"
         />
       )}

@@ -74,13 +74,11 @@ export default function Home() {
           <span className="eyebrow">CEFAST Baja / ASSEMBLY_3 v3</span>
           <h2 id="model-title">O protótipo.</h2>
           <p className="product-hint">Arraste para girar. No teclado, use as setas.</p>
-        </div>
-        <VehicleExperience />
-        <div className="product-footer pad">
           <a className="text-link" href="/carros">
             Conheça os carros ↗
           </a>
         </div>
+        <VehicleExperience />
       </section>
       <section className="field-section" id="pista">
         <EditorialImage

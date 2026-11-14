@@ -4,12 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import {
   ACESFilmicToneMapping,
   Box3,
-  Fog,
   PMREMGenerator,
   SRGBColorSpace,
   MeshStandardMaterial,
   PCFShadowMap,
-  Color,
   DirectionalLight,
   HemisphereLight,
   LoadingManager,
@@ -56,8 +54,6 @@ export default function CadRenderer({
     }
 
     const scene = new Scene();
-    scene.background = new Color("#6c6961");
-    scene.fog = new Fog(0x6c6961, 4, 15);
     const camera = new PerspectiveCamera(42, 1, 0.01, 300);
     scene.add(new HemisphereLight(0xe4ebff, 0x8c6243, 0.85));
     const key = new DirectionalLight(0xffe1bb, 2.75);
@@ -113,7 +109,7 @@ export default function CadRenderer({
     renderer.domElement.style.removeProperty("cursor");
     const offset = new Vector3();
     const angle = new Spherical();
-    const initialDirection = new Vector3(1, 0.48, 0.92).normalize();
+    const initialDirection = new Vector3(1, 0.4, 0.92).normalize();
     let radius = 0;
     let frame = 0;
     let timer = 0;

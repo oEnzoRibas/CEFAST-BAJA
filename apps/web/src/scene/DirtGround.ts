@@ -9,7 +9,7 @@ import {
 import soilUrl from "../assets/editorial/soil-640.webp";
 
 export function createDirtGround(onTextureReady: () => void) {
-  const geometry = new PlaneGeometry(36, 36, 96, 96);
+  const geometry = new PlaneGeometry(5.2, 6, 28, 32);
   geometry.rotateX(-Math.PI / 2);
   const vertices = geometry.attributes.position;
   for (let index = 0; index < vertices.count; index++) {
@@ -27,14 +27,35 @@ export function createDirtGround(onTextureReady: () => void) {
   const context = canvas.getContext("2d");
   const surface = new CanvasTexture(canvas);
   surface.wrapS = surface.wrapT = RepeatWrapping;
-  surface.repeat.set(12, 12);
+  surface.repeat.set(1.56, 1.8);
   surface.colorSpace = SRGBColorSpace;
   surface.anisotropy = 4;
+
+  const mask = document.createElement("canvas");
+  mask.width = mask.height = 128;
+  const maskContext = mask.getContext("2d")!;
+  const pixels = maskContext.createImageData(mask.width, mask.height);
+  for (let y = 0; y < mask.height; y++) {
+    for (let x = 0; x < mask.width; x++) {
+      const u = ((x + 0.5) / mask.width) * 2 - 1;
+      const v = ((y + 0.5) / mask.height) * 2 - 1;
+      const edge =
+        Math.hypot(u, v) + 0.035 * Math.sin(u * 25 + v * 12) * Math.cos(v * 22);
+      const fade = Math.max(0, Math.min(1, (0.94 - edge) / 0.45));
+      const alpha = Math.round(255 * fade * fade * (3 - 2 * fade));
+      pixels.data.set([alpha, alpha, alpha, 255], (y * mask.width + x) * 4);
+    }
+  }
+  maskContext.putImageData(pixels, 0, 0);
+  const footprint = new CanvasTexture(mask);
 
   const material = new MeshStandardMaterial({
     color: 0x9f8162,
     roughness: 0.97,
     bumpScale: 0.065,
+    alphaMap: footprint,
+    transparent: true,
+    depthWrite: false,
   });
   const floor = new Mesh(geometry, material);
   floor.receiveShadow = true;
@@ -70,6 +91,7 @@ export function createDirtGround(onTextureReady: () => void) {
       geometry.dispose();
       material.dispose();
       surface.dispose();
+      footprint.dispose();
     },
   };
 }

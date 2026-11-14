@@ -135,6 +135,12 @@ test("CAD loads near the viewport and responds only to direct rotation", async (
     await page.locator(".vehicle-experience").scrollIntoViewIfNeeded();
     const canvas = page.locator(".cad-renderer[data-ready=true] canvas");
     await canvas.waitFor();
+    assert.equal(
+      await canvas.evaluate(
+        (node) => getComputedStyle(node.closest(".vehicle-experience")).backgroundColor,
+      ),
+      "rgba(0, 0, 0, 0)",
+    );
     await page.waitForFunction(
       () => Number(document.querySelector(".cad-canvas")?.dataset.frames) > 0,
     );
@@ -174,6 +180,9 @@ test("CAD loads near the viewport and responds only to direct rotation", async (
     if (output) {
       await canvas.blur();
       await canvas.screenshot({ path: join(output, "baja-rotation-desktop.png") });
+      await page
+        .locator("#maquina")
+        .screenshot({ path: join(output, "baja-integrated-desktop.png") });
     }
     await canvas.dispatchEvent("webglcontextlost", { cancelable: true });
     await page
