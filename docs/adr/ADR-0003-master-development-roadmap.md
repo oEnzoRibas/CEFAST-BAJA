@@ -243,3 +243,7 @@ Fotografia de contexto licenciada, imagens responsivas, estudo da roda, inspeç�
 ### Rotação direta do protótipo — ADR-0014
 
 O visualizador compartilhado usa rotação direta e carregamento ao se aproximar da viewport. A composição da abertura adota o render oficial em tela cheia. Veja a [ADR-0014](ADR-0014-rotation-only.md).
+
+### Narrativa de terreno — ADR-0015
+
+A Home liga o render de abertura, o contexto fotográfico do terreno, o estudo da roda e a montagem em rotação direta. Veja a [ADR-0015](ADR-0015-terrain-story.md).

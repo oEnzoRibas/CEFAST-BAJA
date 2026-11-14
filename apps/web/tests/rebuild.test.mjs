@@ -314,3 +314,32 @@ test("field image is responsive and wheel topics update by keyboard", async () =
     await page.close();
   }
 });
+
+test("terrain chapter loads its licensed image before the CAD", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await page.goto(base);
+    const chapter = page.getByRole("region", {
+      name: "O terreno muda. A roda responde.",
+    });
+    const photo = chapter.getByRole("img", { name: "Estrada de terra entre campos" });
+    await page.getByRole("link", { name: "Explorar a máquina" }).click();
+    await page.waitForURL("**/#terreno");
+    await chapter.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => document.querySelector(".terrain-image")?.naturalWidth > 0,
+    );
+    assert.match(await photo.evaluate((node) => node.currentSrc), /road-640/);
+    const credit = chapter.getByRole("link", { name: "CC BY 2.0" });
+    assert.equal(
+      await credit.getAttribute("href"),
+      "https://creativecommons.org/licenses/by/2.0/",
+    );
+    assert.equal(await page.locator(".cad-renderer").count(), 0);
+    if (output) await chapter.screenshot({ path: join(output, "terrain-390.png") });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    if (output) await chapter.screenshot({ path: join(output, "terrain-1440.png") });
+  } finally {
+    await page.close();
+  }
+});

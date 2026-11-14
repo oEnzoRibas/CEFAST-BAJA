@@ -30,10 +30,42 @@ export default function Home() {
           <span>Engenharia</span> <em>fora do asfalto.</em>
         </h1>
         <div className="reveal-bottom">
-          <a href="#roda" className="round-link" aria-label="Explorar a máquina">
+          <a href="#terreno" className="round-link" aria-label="Explorar a máquina">
             ↓
           </a>
           <small>Render oficial do protótipo CEFAST</small>
+        </div>
+      </section>
+      <section id="terreno" className="terrain-story" aria-labelledby="terrain-title">
+        <figure className="terrain-frame">
+          <EditorialImage
+            variant="road"
+            className="terrain-image"
+            alt="Estrada de terra entre campos"
+            sizes="(max-width: 650px) 100vw, 65vw"
+            loading="lazy"
+            width={1280}
+            height={850}
+          />
+          <figcaption>
+            Foto de contexto:{" "}
+            <a href="https://commons.wikimedia.org/wiki/File:Dirt_road_in_countryside.jpg">
+              ian munroe
+            </a>{" "}
+            · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> ·
+            recorte editorial
+          </figcaption>
+        </figure>
+        <div className="terrain-copy" data-reveal>
+          <span className="eyebrow">Engenharia off-road</span>
+          <h2 id="terrain-title">O terreno muda. A roda responde.</h2>
+          <p>
+            Em solo irregular, suspensão, direção e freio trabalham em conjunto para
+            manter o controle do Baja.
+          </p>
+          <a className="text-link" href="#roda">
+            Explore a roda ↓
+          </a>
         </div>
       </section>
       <WheelStudy />
@@ -41,8 +73,14 @@ export default function Home() {
         <div className="product-heading pad" data-reveal>
           <span className="eyebrow">CEFAST Baja / ASSEMBLY_3 v3</span>
           <h2 id="model-title">O protótipo.</h2>
+          <p className="product-hint">Arraste para girar. No teclado, use as setas.</p>
         </div>
         <VehicleExperience />
+        <div className="product-footer pad">
+          <a className="text-link" href="/carros">
+            Conheça os carros ↗
+          </a>
+        </div>
       </section>
       <section className="field-section" id="pista">
         <EditorialImage

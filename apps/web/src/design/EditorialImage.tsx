@@ -7,6 +7,7 @@ const files = import.meta.glob<string>("../assets/editorial/*.webp", {
 });
 const widths = {
   baja: [640, 1280],
+  road: [640, 1280, 1920],
   side: [640, 1440],
   field: [640, 1018],
 } as const;

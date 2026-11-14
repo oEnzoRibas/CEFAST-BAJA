@@ -30,6 +30,22 @@ export function useNarrative(root: RefObject<HTMLElement | null>) {
             },
           ),
         );
+        const terrain = el.querySelector(".terrain-image");
+        if (terrain)
+          gsap.fromTo(
+            terrain,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".terrain-story",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            },
+          );
         const wheel = el.querySelector(".wheel-visual");
         if (wheel)
           gsap.to(".wheel-aperture", {

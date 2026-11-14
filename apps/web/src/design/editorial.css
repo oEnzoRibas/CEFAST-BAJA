@@ -375,3 +375,57 @@ h2 {
     min-height: 310px;
   }
 }
+.terrain-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2rem, 7vw, 8rem) 5vw;
+  background: #171c20;
+  color: #f1ede5;
+}
+.terrain-frame {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #323c39;
+}
+.terrain-image {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+}
+.terrain-frame figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: #171c20ed;
+  font-size: 0.68rem;
+}
+.terrain-frame a {
+  text-decoration: underline;
+}
+.terrain-copy h2 {
+  font:
+    400 clamp(2.5rem, 5vw, 5.4rem)/0.95 Georgia,
+    serif;
+  margin-bottom: 1.3rem;
+}
+.product-hint {
+  color: #c7c7c7;
+  margin-top: 0.65rem;
+}
+.product-footer {
+  padding-block: 1.75rem 2.5rem;
+}
+@media (max-width: 650px) {
+  .terrain-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
