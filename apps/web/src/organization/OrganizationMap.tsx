@@ -1,11 +1,13 @@
 import {
   advisoryResponsibilities,
+  frontAnchor,
   leadership,
   participation,
   sharedSupport,
   units,
 } from "./structure";
 import type { Responsibility } from "./structure";
+import { OrganizationGraph } from "./OrganizationGraph";
 
 function Responsibilities({ items }: { items: Responsibility[] }) {
   return (
@@ -23,6 +25,7 @@ function Responsibilities({ items }: { items: Responsibility[] }) {
 export default function OrganizationMap() {
   return (
     <div className="org-structure">
+      <OrganizationGraph />
       <ol className="org-command" aria-label="Capitania">
         {leadership.command.map(({ label, description }) => (
           <li key={label}>
@@ -51,7 +54,7 @@ export default function OrganizationMap() {
                 {fronts.map(({ name, description, roles, support }) => (
                   <li key={name}>
                     <details name="org-front">
-                      <summary>{name}</summary>
+                      <summary id={frontAnchor(name)}>{name}</summary>
                       <p>{description}</p>
                       <div className="org-front-support">
                         <h5>Atribuições na frente</h5>

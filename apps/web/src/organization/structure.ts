@@ -1,3 +1,11 @@
+export function frontAnchor(name: string) {
+  return `frente-${name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replaceAll(" ", "-")}`;
+}
+
 export const leadership = {
   command: [
     {

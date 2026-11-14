@@ -158,9 +158,16 @@ test("the organogram follows the page flow and its branches open by keyboard", a
     assert.ok((await vice.boundingBox()).y < (await branches.boundingBox()).y);
     assert.equal(await org.locator("svg, canvas").count(), 0);
     assert.equal(await org.locator(".org-group details").count(), 8);
-    const suspension = org.getByText("Suspensão e Direção", { exact: true });
+    const graph = org.getByRole("region", { name: "Mapa da estrutura" });
+    assert.equal(await graph.locator(".org-graph-front").count(), 8);
+    assert.equal(await graph.locator(".org-graph-roles li").count(), 24);
+    assert.equal(await graph.locator(".org-graph-support li").count(), 14);
+    const suspension = org
+      .locator(".org-group summary")
+      .filter({ hasText: "Suspensão e Direção" });
     const description = org.getByText(/^Desenvolve a geometria da suspensão/);
-    await suspension.press("Enter");
+    await graph.getByRole("link", { name: "Suspensão e Direção" }).press("Enter");
+    await page.waitForURL("**/sobre#frente-suspensao-e-direcao");
     await description.waitFor({ state: "visible" });
     const activeColor = "rgb(255, 118, 110)";
     await page.waitForFunction(
@@ -169,7 +176,7 @@ test("the organogram follows the page flow and its branches open by keyboard", a
           .color === color,
       activeColor,
     );
-    const management = org.getByText("Gestão", { exact: true });
+    const management = org.locator(".org-group summary").filter({ hasText: /^Gestão$/ });
     await management.press("Space");
     await description.waitFor({ state: "hidden" });
     const managementSupport = org
