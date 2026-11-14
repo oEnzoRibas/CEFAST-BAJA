@@ -1,0 +1,64 @@
+{
+  "initial": {
+    "longTasks": [
+      60,
+      72,
+      1882,
+      91
+    ],
+    "canvas": 1,
+    "resources": [
+      {
+        "url": "preview.glb?import&url",
+        "bytes": 755
+      },
+      {
+        "url": "vehicle.glb?import&url",
+        "bytes": 755
+      },
+      {
+        "url": "CadStage.tsx",
+        "bytes": 56828
+      },
+      {
+        "url": "three.js?v=cd713c75",
+        "bytes": 45686
+      },
+      {
+        "url": "three_addons_environments_RoomEnvironment__js.js?v=3d895eea",
+        "bytes": 15924
+      },
+      {
+        "url": "three_addons_loaders_GLTFLoader__js.js?v=11d4a91d",
+        "bytes": 430821
+      },
+      {
+        "url": "three_addons_libs_meshopt___decoder__module__js.js?v=52b0b9e3",
+        "bytes": 75185
+      },
+      {
+        "url": "three.module-Dl--ppud.js?v=72fb1e87",
+        "bytes": 5999868
+      },
+      {
+        "url": "vehicle.glb",
+        "bytes": 0
+      },
+      {
+        "url": "vehicle.glb",
+        "bytes": 300
+      }
+    ]
+  },
+  "scroll": {
+    "p50": 16.899999999441206,
+    "p95": 987,
+    "max": 1736.2999999998137
+  },
+  "scene": {
+    "frames": "29",
+    "drawCalls": "110",
+    "triangles": "453571"
+  },
+  "longTasks": []
+}

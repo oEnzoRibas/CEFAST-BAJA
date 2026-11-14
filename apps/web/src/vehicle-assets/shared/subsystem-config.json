@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chassis",
+    "name": "Chassi",
+    "description": "Estrutura que conecta os conjuntos do veículo."
+  },
+  {
+    "id": "suspension-steering",
+    "name": "Suspensão e Direção",
+    "description": "Geometria das rodas, suspensão e controle da trajetória."
+  },
+  {
+    "id": "brakes",
+    "name": "Freios",
+    "description": "Sistema responsável pelo controle da desaceleração."
+  },
+  {
+    "id": "powertrain",
+    "name": "Powertrain",
+    "description": "Motorização e transmissão de potência às rodas."
+  },
+  {
+    "id": "electronics",
+    "name": "Eletrônica",
+    "description": "Instrumentação e sistemas embarcados."
+  },
+  {
+    "id": "ergonomics",
+    "name": "Design e Ergonomia",
+    "description": "Habitabilidade e interação do piloto com o veículo."
+  }
+]

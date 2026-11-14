@@ -1,0 +1,51 @@
+[
+  {
+    "baseRefName": "perf/interactive-render-budget",
+    "headRefName": "chore/automatic-code-quality",
+    "number": 16,
+    "title": "chore(web): automate Prettier and ESLint checks",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/16"
+  },
+  {
+    "baseRefName": "feat/cinematic-home",
+    "headRefName": "perf/interactive-render-budget",
+    "number": 15,
+    "title": "perf(web): defer WebGL and bound interactive rendering cost",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/15"
+  },
+  {
+    "baseRefName": "feat/cad-studio-subsystems",
+    "headRefName": "feat/cinematic-home",
+    "number": 14,
+    "title": "feat(web): rebuild Home as cinematic engineering experience",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/14"
+  },
+  {
+    "baseRefName": "feat/cefast-cad-publication",
+    "headRefName": "feat/cad-studio-subsystems",
+    "number": 13,
+    "title": "feat(web): refine CAD studio and introduce vehicle catalog",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/13"
+  },
+  {
+    "baseRefName": "feat/immersive-engineering-home",
+    "headRefName": "feat/cefast-cad-publication",
+    "number": 12,
+    "title": "feat(web): release Baja CAD derivative and interactive organization",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/12"
+  },
+  {
+    "baseRefName": "docs/institutional-portal-roadmap",
+    "headRefName": "feat/immersive-engineering-home",
+    "number": 11,
+    "title": "feat(web): introduce scroll-directed Baja engineering story",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/11"
+  },
+  {
+    "baseRefName": "feat/institutional-portal-implementation",
+    "headRefName": "docs/institutional-portal-roadmap",
+    "number": 9,
+    "title": "docs(adr): record institutional portal decisions",
+    "url": "https://github.com/oEnzoRibas/CEFAST-BAJA/pull/9"
+  }
+]

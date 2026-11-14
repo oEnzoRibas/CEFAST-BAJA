@@ -204,3 +204,30 @@ The supplied simplified and white-outline SVGs and five selected renders are int
 Desktop, tablet and mobile browser smoke checks in Chromium covered eight routes at 1440, 820, 390 and 320 px, image decoding, keyboard and mobile navigation, gallery switching, empty and missing news routes, camera presets, zoom, mouse orbit, reduced motion and simulated WebGL failure. Docker startup and lint/TypeScript/production build passed. No existing frontend test suite was configured. Real device and cross-browser testing remain pending. The optional viewer bundle is approximately 139 kB gzip and is requested only when opened. Production build warns about the uncompressed viewer chunk.
 
 Before closing this milestone for publication, confirm the final logo choice, image rights, organizational relationships, contact, editorial records, partners and support channels. Phase 1.3 retains approved CAD selection, offline conversion, GLB/glTF optimization and R2 delivery. The existing STEP was not converted or bundled.
+## 1.3 first vertical slice
+
+The [immersive Home decision](ADR-0005-immersive-scroll-and-cad-scene.md) records the three-chapter Home, the Lenis and ScrollTrigger lifecycle, the approved model contract and the CAD publication path. This slice implements scroll-directed framing and a conditional Three.js camera. The real vehicle scene remains unavailable pending approval of a derivative. The institutional pages and original source files are preserved. Remaining 1.3 work includes the approved derivative, component exploration, later story chapters and the interactive organization tree.
+
+## CAD release and organization exploration
+
+The [CAD derivative and team explorer decision](ADR-0006-cad-derivative-and-team-explorer.md) records the approved visual derivative, scroll framing and organization explorer. The Home now points to a 4.42 MB Meshopt GLB of the actual assembly. The source STEP stays outside frontend distribution. The new organization explorer supports profiles, with portraits pending identified and approved source material. Part-level exploration and R2 delivery remain pending.
+
+### Revisão de apresentação e desempenho — ADR-0007
+
+A fase imersiva prioriza estúdio CAD estável, catálogo versionado e destaque de subsistemas identificados. Vista explodida fica posterior. A implementação desta revisão permanece local até validação visual e autorização explícita para PR. Ver [ADR-0007](ADR-0007-cad-studio-and-vehicle-catalog.md).
+
+### Home cinematográfica — ADR-0008
+
+O novo briefing autoriza PRs revisáveis na stack para a entrega inicial de hero/Home. Estúdio, narrativa, terreno e participação compõem esta etapa. Organograma gráfico e as demais páginas seguem em etapas futuras, sem alegar que o redesign integral está concluído. Ver [ADR-0008](ADR-0008-cinematic-home.md).
+
+### Desempenho antes da expansão visual — ADR-0009
+
+Após relato de travamentos, priorizar entrada leve, nível de detalhe e orçamento de renderização. Organograma gráfico e demais páginas permanecem no plano e devem respeitar os limites medidos. Ver [ADR-0009](ADR-0009-render-budget.md).
+
+### Qualidade automática — ADR-0010
+
+Prettier, ESLint no pre-commit e verificações no CI acompanham o frontend. Formatação e configuração seguem em camada própria da stack, após a otimização de renderização. Ver [ADR-0010](ADR-0010-automatic-code-quality.md).
+
+### Reconstrução da experiência — ADR-0011
+
+A reconstrução das sete rotas substitui a experiência visual das ADRs 0004 a 0008 e preserva as decisões de proveniência, orçamento de WebGL e qualidade automática. O estado dos PRs anteriores e os limites de conteúdo estão na [ADR-0011](ADR-0011-rebuild-experience.md).
