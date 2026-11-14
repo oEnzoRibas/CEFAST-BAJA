@@ -7,115 +7,42 @@ import { institutionalContent } from "../content/engineering";
 import { useNarrative } from "../motion/useNarrative";
 import { VehicleExperience } from "../scene/VehicleExperience";
 export default function Home() {
-  const root = useRef<HTMLElement>(null),
-    journey = useRef<HTMLElement>(null);
-  const progress = useRef(0);
-  const draw = useRef<(() => void) | null>(null);
+  const root = useRef<HTMLElement>(null);
   useSmoothScroll();
   useNarrative(root);
-  useNarrative(journey, progress, draw);
   return (
     <article ref={root} className="home">
       <section className="revelation">
         <EditorialImage
-          variant="road"
+          variant="baja"
           className="reveal-image"
-          alt="Estrada de terra entre campos"
+          alt={vehicleImages[4].alt}
+          fallback={vehicleImages[4].src}
           sizes="100vw"
           fetchPriority="high"
         />
-        <div className="reveal-product">
-          <EditorialImage
-            variant="baja"
-            alt={vehicleImages[4].alt}
-            fallback={vehicleImages[4].src}
-            sizes="(max-width: 650px) 94vw, 53vw"
-          />
-          <span>Protótipo CEFAST / render da equipe</span>
-        </div>
         <div className="reveal-vignette" />
         <div className="issue-line">
           <span>PROJETO UNIVERSITÁRIO / CEFET-MG</span>
           <span>BAJA · ENGENHARIA OFF-ROAD</span>
         </div>
         <h1>
-          <span>ENGINEERED</span>
-          <span>FOR THE</span>
-          <em>EXTREME.</em>
+          <span>Engenharia</span> <em>fora do asfalto.</em>
         </h1>
         <div className="reveal-bottom">
-          <p>
-            Conhecimento no projeto.
-            <br />
-            Engenharia além do asfalto.
-          </p>
           <a href="#roda" className="round-link" aria-label="Explorar a máquina">
             ↓
           </a>
-          <small>
-            Foto de contexto:{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Dirt_road_in_countryside.jpg">
-              ian munroe
-            </a>{" "}
-            · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
-            <br />
-            Recorte e tratamento de cor
-          </small>
+          <small>Render oficial do protótipo CEFAST</small>
         </div>
       </section>
       <WheelStudy />
-      <section className="machine-journey" id="maquina" ref={journey}>
-        <div className="machine-sticky">
-          <div className="section-code">01—03 / ANATOMIA DO PROJETO</div>
-          <VehicleExperience progress={progress} draw={draw} />
-          <div className="journey-track" />
+      <section className="product-study" id="maquina" aria-labelledby="model-title">
+        <div className="product-heading pad" data-reveal>
+          <span className="eyebrow">CEFAST Baja / ASSEMBLY_3 v3</span>
+          <h2 id="model-title">O protótipo.</h2>
         </div>
-        <div className="machine-chapters">
-          <section>
-            <span className="eyebrow">01 / Revelação</span>
-            <h2>
-              UMA MÁQUINA.
-              <br />
-              <em>
-                NENHUM DETALHE
-                <br />
-                POR ACASO.
-              </em>
-            </h2>
-            <p>
-              Estrutura, piloto e terreno. Um projeto construído na integração entre
-              sistemas.
-            </p>
-          </section>
-          <section>
-            <span className="eyebrow">02 / Exploração</span>
-            <h2>
-              MUDE O<br />
-              <em>PONTO DE VISTA.</em>
-            </h2>
-            <p>
-              Ative o CAD para acompanhar a montagem por diferentes enquadramentos
-              conforme a página avança.
-            </p>
-            <a className="text-link" href="/carros">
-              Abrir laboratório do veículo ↗
-            </a>
-          </section>
-          <section>
-            <span className="eyebrow">03 / Engenharia</span>
-            <h2>
-              O TODO
-              <br />
-              <em>DEPENDE DAS PARTES.</em>
-            </h2>
-            <p>
-              Do chassi à interação com o piloto, explore as frentes de desenvolvimento.
-            </p>
-            <a className="text-link" href="/carros#sistemas">
-              Conheça os subsistemas ↗
-            </a>
-          </section>
-        </div>
+        <VehicleExperience />
       </section>
       <section className="field-section" id="pista">
         <EditorialImage

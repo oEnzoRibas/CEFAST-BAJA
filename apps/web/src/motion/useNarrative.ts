@@ -3,11 +3,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
-export function useNarrative(
-  root: RefObject<HTMLElement | null>,
-  progressRef?: RefObject<number>,
-  draw?: RefObject<(() => void) | null>,
-) {
+export function useNarrative(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -16,29 +12,8 @@ export function useNarrative(
     const sync = () => {
       context?.revert();
       context = undefined;
-      if (media.matches || document.documentElement.dataset.motion === "reduce") {
-        if (progressRef) progressRef.current = 0;
-        draw?.current?.();
-        return;
-      }
+      if (media.matches || document.documentElement.dataset.motion === "reduce") return;
       context = gsap.context(() => {
-        const camera = { value: 0 };
-        if (progressRef)
-          gsap.to(camera, {
-            value: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: true,
-            },
-            onUpdate: () => {
-              progressRef.current = camera.value;
-              el.style.setProperty("--journey", String(camera.value));
-              draw?.current?.();
-            },
-          });
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((node) =>
           gsap.fromTo(
             node,
@@ -67,23 +42,6 @@ export function useNarrative(
               scrub: true,
             },
           });
-        const product = el.querySelector(".reveal-product");
-        if (product)
-          gsap.fromTo(
-            product,
-            { xPercent: 0 },
-            {
-              xPercent: 13,
-              yPercent: -12,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".revelation",
-                start: "top top",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
         const image = el.querySelector(".reveal-image");
         if (image) {
           gsap.from(".revelation h1 > *", {
@@ -119,7 +77,6 @@ export function useNarrative(
       context?.revert();
       observer.disconnect();
       media.removeEventListener("change", sync);
-      el.style.removeProperty("--journey");
     };
-  }, [root, progressRef, draw]);
+  }, [root]);
 }

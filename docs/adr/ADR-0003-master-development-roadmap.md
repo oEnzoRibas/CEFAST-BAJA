@@ -239,3 +239,7 @@ A reconstrução recebe entrada cinematográfica, inspeção contextual, altern�
 ### Direção artística SerenX — ADR-0013
 
 Fotografia de contexto licenciada, imagens responsivas, estudo da roda, inspeção CAD com vista explodida parcial e constelação organizacional integram o refinamento. Veja a [ADR-0013](ADR-0013-serenx-art-direction.md).
+
+### Rotação direta do protótipo — ADR-0014
+
+O visualizador compartilhado usa rotação direta e carregamento ao se aproximar da viewport. A composição da abertura adota o render oficial em tela cheia. Veja a [ADR-0014](ADR-0014-rotation-only.md).

@@ -100,7 +100,6 @@ h3 {
   padding: 7rem 6vw 7rem 9vw;
 }
 .eyebrow,
-.section-code,
 .issue-line,
 .masthead-note {
   font-family: monospace;
@@ -348,39 +347,11 @@ h3 {
   place-items: center;
   font-size: 2rem;
 }
-.machine-journey {
-  position: relative;
-  display: grid;
-  background: #d9dcda;
-  color: #161a1a;
-  --journey: 0;
-}
-.machine-sticky,
-.machine-chapters {
-  grid-area: 1/1;
-}
-.machine-sticky {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  align-self: start;
-  min-height: 650px;
-  overflow: hidden;
-}
-.section-code {
-  padding: 2rem 6vw 0 9vw;
-  position: relative;
-  z-index: 3;
-  color: #555;
-}
 .vehicle-experience {
   position: relative;
   height: 100%;
   overflow: hidden;
   background: #d9dcda;
-}
-.machine-sticky > .vehicle-experience {
-  height: calc(100% - 45px);
 }
 .vehicle-poster {
   width: 100%;
@@ -400,105 +371,6 @@ h3 {
 }
 .cad-renderer:not([data-ready="true"]) .cad-canvas {
   visibility: hidden;
-}
-.scene-status {
-  position: absolute;
-  z-index: 3;
-  left: 1rem;
-  top: 2rem;
-  background: #121414;
-  color: #eee;
-  padding: 1rem;
-}
-.scene-toolbar {
-  position: absolute;
-  left: 9vw;
-  right: 3vw;
-  bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  z-index: 5;
-  background: #121414ed;
-  color: #eee;
-  padding: 0.8rem 1rem;
-}
-.scene-toolbar > span {
-  font: 0.6rem monospace;
-  letter-spacing: 0.08em;
-  margin-right: auto;
-}
-.scene-toolbar button {
-  font-size: 0.7rem;
-  white-space: nowrap;
-}
-.scene-toolbar [aria-pressed="true"] {
-  border-color: var(--red);
-  color: #ff736f;
-}
-.mapping-note {
-  position: absolute;
-  bottom: 7rem;
-  right: 3rem;
-  max-width: 30ch;
-  font-size: 0.75rem;
-  color: #eee;
-  background: #121414df;
-  padding: 1rem;
-  z-index: 4;
-}
-.journey-track {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--red);
-  transform: scaleX(var(--journey));
-  transform-origin: left;
-}
-.machine-chapters {
-  pointer-events: none;
-  z-index: 2;
-}
-.machine-chapters section {
-  height: 100svh;
-  min-height: 650px;
-  padding: 12vh 0 0 9vw;
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: start;
-}
-.machine-chapters h2 {
-  font-size: clamp(2.5rem, 4vw, 4.8rem);
-  max-width: 45%;
-  background: #d9dcdad9;
-  padding: 0.8rem;
-}
-.machine-chapters h2 em {
-  color: #161a1a;
-}
-.machine-chapters p {
-  max-width: 30ch;
-  background: #d9dcdaf0;
-  padding: 1rem;
-  font-size: 0.85rem;
-}
-.machine-chapters .eyebrow {
-  color: #555;
-  background: #d9dcdada;
-  padding: 0.5rem;
-}
-.machine-chapters a {
-  pointer-events: auto;
-  background: #d9dcda;
-}
-.machine-chapters section:nth-child(2) {
-  align-items: end;
-  padding-right: 5vw;
-}
-.machine-chapters section:nth-child(3) {
-  justify-content: center;
 }
 .field-section {
   position: relative;
@@ -763,27 +635,6 @@ h3 {
   min-height: 650px;
   position: relative;
   margin-left: 48px;
-}
-.lab-view .scene-toolbar {
-  bottom: 5rem;
-  left: 2rem;
-}
-.angle-control {
-  position: absolute;
-  bottom: 1rem;
-  left: 2rem;
-  right: 2rem;
-  background: #121414dd;
-  color: white;
-  display: flex;
-  align-items: center;
-  padding: 1rem;
-  gap: 2rem;
-  font-size: 0.7rem;
-}
-.angle-control input {
-  flex: 1;
-  accent-color: var(--red);
 }
 .system-layout {
   display: grid;
@@ -1070,17 +921,6 @@ h3 {
   .revelation h1 {
     font-size: 12vw;
   }
-  .machine-chapters h2 {
-    max-width: 60%;
-    font-size: 4.8vw;
-  }
-  .scene-toolbar {
-    flex-wrap: wrap;
-    left: 7vw;
-  }
-  .scene-toolbar > span {
-    width: 100%;
-  }
   .org-stage svg {
     height: 460px;
   }
@@ -1185,60 +1025,6 @@ h3 {
     width: 48px;
     height: 48px;
   }
-  .machine-sticky {
-    min-height: 420px;
-    height: 60svh;
-  }
-  .section-code {
-    padding: 1rem 1.3rem;
-    font-size: 0.55rem;
-  }
-  .machine-chapters section {
-    min-height: 85svh;
-    height: auto;
-    padding: 62svh 1.3rem 3rem;
-    justify-content: start;
-  }
-  .machine-chapters section:first-child {
-    padding-top: 62svh;
-  }
-  .machine-chapters section:nth-child(2),
-  .machine-chapters section:nth-child(3) {
-    align-items: start;
-    justify-content: start;
-    padding-right: 1.3rem;
-  }
-  .machine-chapters h2 {
-    max-width: 100%;
-    font-size: 2.7rem;
-    padding: 0;
-    background: #d9dcda;
-  }
-  .machine-chapters p {
-    padding: 1rem 0;
-  }
-  .machine-chapters .eyebrow {
-    padding: 0;
-  }
-  .scene-toolbar {
-    left: 0.6rem;
-    right: 0.6rem;
-    bottom: 0.6rem;
-    gap: 0.4rem;
-    padding: 0.6rem;
-  }
-  .scene-toolbar button {
-    font-size: 0.6rem;
-    padding: 0.5rem;
-  }
-  .scene-toolbar > span {
-    font-size: 0.5rem;
-  }
-  .mapping-note {
-    right: 1rem;
-    bottom: 7rem;
-    font-size: 0.65rem;
-  }
   .field-section {
     padding: 4rem 1.3rem;
     min-height: 85svh;
@@ -1333,16 +1119,6 @@ h3 {
     min-height: 500px;
     height: 70svh;
   }
-  .lab-view .scene-toolbar {
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 5rem;
-  }
-  .angle-control {
-    left: 0.5rem;
-    right: 0.5rem;
-    gap: 0.6rem;
-  }
   .system-layout {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -1397,35 +1173,10 @@ h3 {
     scroll-behavior: auto !important;
     transition: none !important;
   }
-  .machine-sticky {
-    position: relative;
-  }
-  .machine-chapters section {
-    height: auto;
-    min-height: 0;
-    padding: 3rem 9vw;
-  }
-  .machine-chapters {
-    grid-area: auto;
-  }
-  .machine-journey {
-    display: block;
-  }
 }
 html[data-motion="reduce"] * {
   animation: none !important;
   transition: none !important;
-}
-html[data-motion="reduce"] .machine-sticky {
-  position: relative;
-}
-html[data-motion="reduce"] .machine-journey {
-  display: block;
-}
-html[data-motion="reduce"] .machine-chapters section {
-  height: auto;
-  min-height: 0;
-  padding: 3rem 9vw;
 }
 
 @media (max-width: 600px) {
@@ -1447,29 +1198,12 @@ html[data-motion="reduce"] .machine-chapters section {
     background: linear-gradient(0deg, #121414 2%, transparent 35%, #12141455 70%);
   }
 }
-.angle-control {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.angle-control label,
 .views {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
-.angle-control button {
-  font-size: 0.7rem;
-  padding: 0.4rem 0.7rem;
-}
-.lab-view .scene-toolbar {
-  bottom: 6rem;
-}
-@media (max-width: 600px) {
-  .lab-view .scene-toolbar {
-    bottom: 8rem;
-  }
-}
+
 @media (max-width: 600px) {
   .reveal-image {
     top: 34%;
@@ -1488,64 +1222,12 @@ html[data-motion="reduce"] .machine-chapters section {
 .org-detail > * {
   min-width: 0;
 }
-.scene-inspector {
-  position: relative;
-}
-.scene-inspector summary {
-  cursor: pointer;
-  border: 1px solid var(--line);
-  padding: 0.75rem;
-  font-size: 0.75rem;
-  list-style-position: inside;
-}
-.scene-inspector-panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.75rem);
-  width: min(22rem, calc(100vw - 3rem));
-  padding: 1rem;
-  border: 1px solid var(--line);
-  background: #15191a;
-  box-shadow: 0 10px 36px #0006;
-}
-.scene-inspector-panel p {
-  font: 0.68rem monospace;
-  margin-bottom: 0.8rem;
-  color: var(--muted);
-}
-.scene-inspector-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.4rem;
-}
-.scene-inspector-actions button {
-  white-space: normal;
-}
-.vehicle-experience:has(.scene-inspector[open]) .mapping-note {
-  right: auto;
-  left: 9vw;
-}
 @media (max-width: 600px) {
   .about-intro h1,
   .org-section h2,
   .history-panel h2 {
     font-size: clamp(2.1rem, 9.5vw, 3.5rem);
   }
-  .scene-inspector-panel {
-    right: auto;
-    left: 0;
-  }
-  .mapping-note {
-    bottom: 4.5rem;
-  }
-}
-.scene-terrain {
-  font-size: 0.7rem;
-  padding: 0.55rem 0.25rem;
-}
-.scene-inspector-panel .scene-inspector-note {
-  margin-top: 0.7rem;
-  line-height: 1.45;
 }
 h1,
 h2 {

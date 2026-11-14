@@ -1,12 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { VehicleExperience } from "../scene/VehicleExperience";
 import { vehicleImages } from "../content/institution";
 import { institutionalContent } from "../content/engineering";
 export default function Cars() {
-  const progress = useRef(0),
-    draw = useRef<(() => void) | null>(null);
-  const [angle, setAngle] = useState(0),
-    [photo, setPhoto] = useState(0),
+  const [photo, setPhoto] = useState(0),
     [system, setSystem] = useState(0);
   const selected = institutionalContent.subsystems[system];
   return (
@@ -21,42 +18,7 @@ export default function Cars() {
         <p>Montagem oficial · ASSEMBLY_3 v3</p>
       </header>
       <section className="lab-view">
-        <VehicleExperience progress={progress} draw={draw} interactive />
-        <div className="angle-control">
-          <div className="views" aria-label="Vistas predefinidas">
-            {[
-              [0, "Frontal"],
-              [50, "Lateral"],
-              [100, "Traseira"],
-            ].map(([value, label]) => (
-              <button
-                key={label}
-                onClick={() => {
-                  setAngle(Number(value));
-                  progress.current = Number(value) / 100;
-                  draw.current?.();
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <label>
-            Enquadramento{" "}
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={angle}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setAngle(v);
-                progress.current = v / 100;
-                draw.current?.();
-              }}
-            />
-          </label>
-        </div>
+        <VehicleExperience />
       </section>
       <span id="subsistemas" />
       <section id="sistemas" className="system-workbench pad">
@@ -79,11 +41,6 @@ export default function Cars() {
             <h2>{selected.name}</h2>
             <p>{selected.description}</p>
             <p>{selected.relationship}</p>
-            <small>
-              Responsabilidades institucionais. O destaque geométrico disponível no CAD
-              cobre somente cubos e mangas identificados; não representa classificação
-              completa.
-            </small>
           </div>
         </div>
       </section>

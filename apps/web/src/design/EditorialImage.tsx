@@ -6,7 +6,6 @@ const files = import.meta.glob<string>("../assets/editorial/*.webp", {
   import: "default",
 });
 const widths = {
-  road: [640, 1280, 1920],
   baja: [640, 1280],
   side: [640, 1440],
   field: [640, 1018],

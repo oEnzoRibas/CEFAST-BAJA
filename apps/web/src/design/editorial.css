@@ -39,30 +39,6 @@ h2 {
     linear-gradient(90deg, #0b1017db, transparent 84%),
     linear-gradient(0deg, #101318 0%, transparent 42%);
 }
-.reveal-product {
-  position: absolute;
-  z-index: 2;
-  bottom: 15%;
-  right: 5vw;
-  width: 53%;
-  border: 1px solid #ffffff66;
-  background: #151916;
-  padding: 0.4rem;
-  box-shadow: 0 30px 70px #0a0d135e;
-}
-.reveal-product img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1280/586;
-  object-fit: cover;
-}
-.reveal-product span {
-  display: block;
-  font: 0.65rem monospace;
-  color: #e5e2d9;
-  padding: 0.55rem 0.35rem 0.25rem;
-}
 .reveal-bottom small a {
   text-decoration: underline;
 }
@@ -238,11 +214,6 @@ h2 {
   .revelation .reveal-image {
     object-position: 50% 65%;
   }
-  .reveal-product {
-    bottom: 15%;
-    right: 4vw;
-    width: 92%;
-  }
   .reveal-bottom {
     flex-wrap: wrap;
     bottom: 1.25rem;
@@ -273,7 +244,134 @@ h2 {
     max-width: calc(100% - 2.6rem);
     overflow-wrap: normal;
   }
-  .reveal-product {
-    bottom: 19%;
+}
+
+/* The vehicle scene fills the frame, while editorial copy stays outside it. */
+.revelation {
+  height: calc(100svh - 76px);
+  min-height: 560px;
+  margin: 76px 4px 0;
+}
+.masthead {
+  height: 76px;
+  background: #edeae4;
+  color: #17191c;
+}
+.masthead button {
+  border-color: #202226;
+}
+.side-rail {
+  display: none;
+}
+.navigation {
+  top: 76px;
+}
+.revelation .reveal-image {
+  object-position: 60% 50%;
+  filter: brightness(0.81) saturate(0.8);
+}
+.revelation .reveal-vignette {
+  background:
+    linear-gradient(0deg, #0f1419ed, transparent 62%),
+    linear-gradient(90deg, #10151955, transparent 70%);
+}
+.revelation h1 {
+  top: auto;
+  bottom: 18%;
+  left: 5vw;
+  max-width: 16ch;
+  font:
+    400 clamp(3rem, 7.8vw, 8rem)/0.93 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.revelation h1 span {
+  display: inline;
+}
+.revelation h1 em {
+  display: block;
+  -webkit-text-fill-color: #f1ede5;
+  color: #f1ede5;
+  font-style: italic;
+}
+.revelation .issue-line {
+  top: 2rem;
+  left: 5vw;
+}
+.revelation .reveal-bottom {
+  left: 5vw;
+  bottom: 1.5rem;
+}
+.revelation .reveal-bottom small {
+  display: block;
+  max-width: 21ch;
+}
+.product-study,
+.lab-view {
+  background: #121518;
+}
+.product-heading {
+  padding-block: 3.5rem 1rem;
+}
+.product-heading .eyebrow {
+  margin-bottom: 0.8rem;
+}
+.product-study .vehicle-experience,
+.lab-view {
+  height: clamp(420px, 82svh, 920px);
+  margin: 0;
+  min-height: 0;
+}
+.product-study .vehicle-poster,
+.lab-view .vehicle-poster {
+  mix-blend-mode: normal;
+  background: #e6e6e3;
+}
+.cad-canvas canvas {
+  cursor: grab;
+}
+.cad-canvas canvas:active {
+  cursor: grabbing;
+}
+.cad-canvas canvas:focus-visible {
+  outline: 3px solid #ff9a80;
+  outline-offset: -6px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .masthead {
+    height: 64px;
+  }
+  .navigation {
+    top: 64px;
+  }
+  .revelation {
+    margin-top: 64px;
+    height: calc(100svh - 64px);
+    min-height: 490px;
+  }
+  .revelation h1 {
+    bottom: 27%;
+    font-size: clamp(2.9rem, 11.8vw, 5rem);
+  }
+  .revelation .reveal-image {
+    object-position: 57% 45%;
+  }
+  .revelation .reveal-bottom small {
+    flex-basis: auto;
+  }
+  .product-study .vehicle-experience,
+  .lab-view {
+    height: 58svh;
+    min-height: 310px;
   }
 }

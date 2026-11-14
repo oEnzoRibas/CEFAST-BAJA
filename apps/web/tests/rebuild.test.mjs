@@ -2,7 +2,7 @@ import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 let server, browser, base;
@@ -47,7 +47,7 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           route + " " + width,
         );
-        assert.equal(await page.locator("canvas").count(), 0);
+        if (route === "/") assert.equal(await page.locator("canvas").count(), 0);
         if (output && route === "/")
           await page.waitForFunction(() =>
             Array.from(document.querySelectorAll(".revelation h1 > *")).every(
@@ -114,82 +114,71 @@ test("organization spatial search, keyboard, pan, zoom and collapse", async () =
     await page.close();
   }
 });
-test("CAD opt-in, scroll camera, selection, idle frames and WebGL fallback", async () => {
+test("CAD loads near the viewport and responds only to direct rotation", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.setDefaultTimeout(10000);
   try {
     const downloads = [];
-    page.on("request", (r) => {
-      if (/\.glb$/.test(r.url())) downloads.push(r.url());
+    page.on("request", (request) => {
+      if (/\.glb$/.test(request.url())) downloads.push(request.url());
     });
     await page.goto(base);
-    await page.locator("h1").waitFor();
-    assert.equal(downloads.length, 0);
-    await page.locator("#maquina").scrollIntoViewIfNeeded();
-    await page.getByRole("button", { name: "Explorar CAD 3D" }).click();
-    await page.locator(".cad-renderer[data-ready=true]").waitFor();
-    const canvas = page.locator(".cad-canvas canvas");
-    await page.waitForTimeout(300);
-    const first = await canvas.screenshot();
-    const frames = await page.locator(".cad-canvas").getAttribute("data-frames");
-    await page.waitForTimeout(500);
-    assert.equal(await page.locator(".cad-canvas").getAttribute("data-frames"), frames);
+    await page.locator(".revelation h1").waitFor();
+    assert.deepEqual(downloads, []);
+    await page.locator(".vehicle-experience").scrollIntoViewIfNeeded();
+    const canvas = page.locator(".cad-renderer[data-ready=true] canvas");
+    await canvas.waitFor();
     await page.waitForFunction(
-      () => document.documentElement.dataset.smoothScroll === "active",
+      () => Number(document.querySelector(".cad-canvas")?.dataset.frames) > 0,
     );
-    await page.mouse.wheel(0, 800);
+    assert.ok(downloads.some((url) => url.endsWith("preview.glb")));
+    assert.equal(
+      await page
+        .locator(
+          ".vehicle-experience button, .vehicle-experience input, .vehicle-experience details",
+        )
+        .count(),
+      0,
+    );
+    const original = await canvas.screenshot();
+    const box = await canvas.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.45);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.45, {
+      steps: 6,
+    });
+    await page.mouse.up();
+    await page.waitForTimeout(220);
+    const rotated = await canvas.screenshot();
+    assert.ok(!rotated.equals(original), "drag should change the camera view");
+    await canvas.press("ArrowLeft");
+    await page.waitForTimeout(220);
+    assert.ok(
+      !(await canvas.screenshot()).equals(rotated),
+      "keyboard should rotate the model",
+    );
+    const frameCount = await page.locator(".cad-canvas").getAttribute("data-frames");
+    await page.mouse.wheel(0, 130);
     await page.waitForTimeout(400);
-    assert.notDeepEqual(await canvas.screenshot(), first);
-    await page.getByText("Inspeção técnica", { exact: true }).click();
-    const exploded = page.getByRole("button", { name: "Vista explodida parcial" });
-    const assembledImage = await canvas.screenshot();
-    await exploded.click();
-    assert.equal(await exploded.getAttribute("aria-pressed"), "true");
-    await page.getByText(/Deslocamento visual para inspeção/).waitFor();
-    await page.waitForTimeout(250);
-    assert.notDeepEqual(await canvas.screenshot(), assembledImage);
-    if (output) await page.screenshot({ path: join(output, "cad-exploded.png") });
-    await exploded.click();
-    const orbit = page.getByRole("button", { name: "Girar o protótipo" });
-    await orbit.click();
-    await page.getByRole("button", { name: "Voltar ao scroll" }).click();
-
-    await page.getByRole("button", { name: "Cubos e mangas", exact: true }).click();
-    await page.getByRole("status").filter({ hasText: "Seleção parcial" }).waitFor();
-    await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
     assert.equal(
-      await page
-        .getByRole("button", { name: "Isolar seleção", exact: true })
-        .getAttribute("aria-pressed"),
-      "true",
-    );
-    await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
-    await page.getByRole("button", { name: "Malha técnica", exact: true }).click();
-    assert.equal(
-      await page
-        .getByRole("button", { name: "Malha técnica" })
-        .getAttribute("aria-pressed"),
-      "true",
+      await page.locator(".cad-canvas").getAttribute("data-frames"),
+      frameCount,
     );
     if (output) {
-      await page.screenshot({ path: join(output, "cad-active.png") });
-      await writeFile(
-        join(output, "render-metrics.json"),
-        JSON.stringify(
-          await page.locator(".cad-canvas").evaluate((el) => ({ ...el.dataset })),
-          null,
-          2,
-        ),
-      );
+      await canvas.blur();
+      await canvas.screenshot({ path: join(output, "baja-rotation-desktop.png") });
     }
     await canvas.dispatchEvent("webglcontextlost", { cancelable: true });
-    await page.getByRole("status").filter({ hasText: "indisponível" }).waitFor();
+    await page
+      .getByRole("status")
+      .filter({ hasText: "indisponível" })
+      .waitFor({ state: "attached" });
     await page.locator(".vehicle-poster").waitFor();
-    await page.getByRole("button", { name: "Fechar 3D" }).click();
-    assert.equal(await page.locator("canvas").count(), 0);
   } finally {
     await page.close();
   }
 });
+
 test("reduced motion, download failure, gallery and journal filters", async () => {
   const page = await browser.newPage({
     reducedMotion: "reduce",
@@ -200,13 +189,16 @@ test("reduced motion, download failure, gallery and journal filters", async () =
     await page.locator("#maquina").waitFor();
     assert.equal(
       await page
-        .locator(".machine-sticky")
-        .evaluate((el) => getComputedStyle(el).position),
-      "relative",
+        .locator(".reveal-image")
+        .evaluate((el) => getComputedStyle(el).transform),
+      "none",
     );
     await page.route("**/*.glb", (r) => r.fulfill({ status: 404 }));
-    await page.getByRole("button", { name: "Explorar CAD 3D" }).click();
-    await page.getByRole("status").filter({ hasText: "indisponível" }).waitFor();
+    await page.locator(".vehicle-experience").scrollIntoViewIfNeeded();
+    await page
+      .getByRole("status")
+      .filter({ hasText: "indisponível" })
+      .waitFor({ state: "attached" });
     await page.goto(base + "carros");
     await page.getByRole("button", { name: "Próxima vista" }).click();
     await page.getByText("Frontal / Render oficial").waitFor();
@@ -247,43 +239,49 @@ test("preserved derivative provenance matches actual CAD nodes", async () => {
   }
 });
 
-test("Carros offers orbit, presets and transparency with the official derivative", async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+test("Carros supports touch rotation and vertical page scroll", async () => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
   try {
     await page.goto(base + "carros");
-    await page.getByRole("button", { name: /Explorar CAD 3D/ }).click();
-    await page.locator(".cad-renderer[data-ready=true]").waitFor();
-    const canvas = page.locator(".cad-canvas canvas");
-    const original = await canvas.screenshot();
+    const stage = page.locator(".vehicle-experience");
+    await stage.scrollIntoViewIfNeeded();
+    const canvas = stage.locator(".cad-renderer[data-ready=true] canvas");
+    await canvas.waitFor();
+    await page.waitForFunction(
+      () => Number(document.querySelector(".cad-canvas")?.dataset.frames) > 0,
+    );
+    const initial = await canvas.screenshot();
     const box = await canvas.boundingBox();
-    await page.mouse.move(
-      box.x + box.width * 0.6,
-      Math.max(40, box.y + box.height * 0.4),
+    const cdp = await page.context().newCDPSession(page);
+    async function swipe(dx, dy) {
+      const x = box.x + box.width * 0.5,
+        y = box.y + box.height * 0.5;
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x, y }],
+      });
+      for (let i = 1; i <= 8; i++)
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [{ x: x + (dx * i) / 8, y: y + (dy * i) / 8 }],
+        });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    }
+    await swipe(82, 0);
+    await page.waitForTimeout(220);
+    assert.ok(
+      !(await canvas.screenshot()).equals(initial),
+      "horizontal touch should rotate",
     );
-    await page.mouse.down();
-    await page.mouse.move(
-      box.x + box.width * 0.45,
-      Math.max(40, box.y + box.height * 0.42),
-      { steps: 8 },
-    );
-    await page.mouse.up();
-    await page.waitForTimeout(250);
-    assert.notDeepEqual(await canvas.screenshot(), original);
-    await page.getByRole("button", { name: "Traseira", exact: true }).press("Enter");
-    assert.equal(
-      await page.getByRole("slider", { name: "Enquadramento" }).inputValue(),
-      "100",
-    );
-    await page.getByText("Inspeção técnica", { exact: true }).click();
-    const transparency = page.getByRole("button", { name: "Transparência", exact: true });
-    await transparency.click();
-    assert.equal(await transparency.getAttribute("aria-pressed"), "true");
-    const detailed = page.waitForResponse((response) =>
-      response.url().endsWith("/vehicle.glb"),
-    );
-    await page.getByRole("button", { name: "Carregar detalhe completo" }).click();
-    assert.equal((await detailed).status(), 200);
-    await page.locator(".cad-renderer[data-ready=true]").waitFor();
+    if (output)
+      await canvas.screenshot({ path: join(output, "baja-rotation-mobile.png") });
+    const before = await page.evaluate(() => scrollY);
+    await swipe(0, -120);
+    await page.waitForFunction((y) => scrollY > y, before);
   } finally {
     await page.close();
   }
@@ -296,12 +294,12 @@ test("field image is responsive and wheel topics update by keyboard", async () =
   });
   try {
     await page.goto(base);
-    const photo = page.getByAltText("Estrada de terra entre campos");
+    const photo = page.locator(".reveal-image");
     await photo.waitFor();
     await page.waitForFunction(
       () => document.querySelector(".reveal-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /road-640/);
+    assert.match(await photo.evaluate((node) => node.currentSrc), /baja-640/);
     const section = page.locator("#roda");
     await section.getByRole("button", { name: "Freio", exact: true }).press("Enter");
     await section.getByRole("heading", { name: "Freio", exact: true }).waitFor();
