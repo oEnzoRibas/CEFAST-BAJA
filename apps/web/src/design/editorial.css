@@ -504,7 +504,6 @@
   }
 }
 .about-intro,
-.partner-manifest,
 .journal-title,
 .recruit-status {
   background: #e8e5dc;
@@ -517,8 +516,7 @@
   background: #651a27;
 }
 .lab-heading,
-.support-options,
-.confirmed {
+.support-options {
   background: #111a23;
 }
 .automotive-references p {
@@ -544,6 +542,13 @@
   padding-block: 0.65rem;
   font: 900 clamp(1.35rem, 3vw, 2.6rem)/1 var(--display-font);
 }
+.automotive-link-label {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
 .automotive-references a:is(:hover, :focus-visible) {
   color: #ff9380;
 }
@@ -555,10 +560,108 @@
     1rem Arial,
     sans-serif;
 }
+.partner-stage {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: max(120px, 14svh);
+  background: #151819;
+}
+.partner-stage .eyebrow {
+  margin-bottom: 1rem;
+}
+.partner-stage h1 {
+  font-size: clamp(2.5rem, 5.5vw, 6rem);
+}
+.partner-stage > a img {
+  max-width: 200px;
+}
+.automotive-references[data-featured="true"] ul {
+  gap: clamp(0.7rem, 1.6vw, 1.75rem);
+  margin-top: clamp(1.5rem, 4vw, 3.25rem);
+}
+.automotive-references[data-featured="true"] a {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+.automotive-mark {
+  display: grid;
+  place-items: center;
+  height: clamp(10rem, 23vw, 24rem);
+  background: #edeae3;
+  overflow: hidden;
+  transition: background-color 220ms ease;
+}
+.automotive-mark[data-dark="true"] {
+  background: #242729;
+}
+.automotive-mark img {
+  width: min(66%, 13rem);
+  height: min(78%, 12rem);
+  object-fit: contain;
+  transition: transform 240ms ease;
+}
+.automotive-mark[data-dark="true"] img {
+  height: min(54%, 8.5rem);
+}
+.automotive-mark:not([data-dark="true"]) img {
+  mix-blend-mode: multiply;
+}
+.automotive-references a:is(:hover, :focus-visible) .automotive-mark {
+  background: #fff;
+}
+.automotive-references a:is(:hover, :focus-visible) .automotive-mark[data-dark="true"] {
+  background: #383a3d;
+}
+.automotive-references a:is(:hover, :focus-visible) .automotive-mark img {
+  transform: scale(1.1);
+}
+.automotive-references a:active .automotive-mark img {
+  transform: scale(1.04);
+}
+.automotive-references[data-featured="true"] .automotive-link-label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.65rem;
+  padding: 0.75rem 0 0.55rem;
+}
+.automotive-link-label small {
+  grid-row: 2;
+  font:
+    0.75rem Arial,
+    sans-serif;
+  color: #c5c4be;
+}
+.automotive-references[data-featured="true"] .automotive-link-label span {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 220ms ease;
+}
+.automotive-references[data-featured="true"] a:is(:hover, :focus-visible) span {
+  transform: translate(2px, -2px);
+}
+.partner-invitation {
+  background: #e8e5dc;
+  color: #17191c;
+}
+.partner-invitation h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+}
 @media (max-width: 650px) {
   .automotive-references ul {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+  .automotive-mark {
+    height: clamp(10rem, 52vw, 15rem);
   }
 }
 @media (max-width: 650px) {

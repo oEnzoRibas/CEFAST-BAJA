@@ -616,38 +616,6 @@ h3 {
   background: #171c1c;
   color: #fff;
 }
-.partner-manifest {
-  padding-top: 180px;
-  min-height: 95vh;
-  background: #cdd5d3;
-  color: #15201f;
-}
-.partner-manifest h1 em {
-  color: #15201f;
-}
-.partner-manifest .eyebrow {
-  color: #4e605c;
-}
-.partner-rule {
-  width: 30%;
-  height: 7px;
-  background: #9d1e25;
-  margin: 3rem 0;
-}
-.partner-manifest p {
-  max-width: 42ch;
-}
-.partner-manifest .block-link {
-  max-width: 36rem;
-}
-.confirmed p {
-  font-size: 1.6rem;
-  max-width: 40ch;
-  color: #aab5b4;
-}
-.confirmed img {
-  max-width: 200px;
-}
 .recruit-cover {
   position: relative;
   overflow: hidden;
@@ -829,7 +797,6 @@ h3 {
   }
   .about-intro,
   .lab-heading,
-  .partner-manifest,
   .journal-title,
   .support-cover {
     padding-top: 160px;
@@ -959,7 +926,6 @@ h3 {
   }
   .about-intro,
   .lab-heading,
-  .partner-manifest,
   .journal-title,
   .support-cover {
     padding-top: 130px;

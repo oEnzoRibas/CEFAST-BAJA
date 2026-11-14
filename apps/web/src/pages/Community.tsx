@@ -11,26 +11,13 @@ export default function Community({ path }: { path: string }) {
   if (path === "/patrocinadores")
     return (
       <article className="partner-page">
-        <section className="pad partner-manifest">
-          <span className="eyebrow">PARCERIAS / CEFAST BAJA</span>
-          <h1>
-            A ENGENHARIA
-            <br />
-            AVANÇA COM
-            <br />
-            <em>CONEXÕES.</em>
-          </h1>
-          <div className="partner-rule" />
-          <p>
-            Conhecimento, materiais e colaboração aproximam o desenvolvimento
-            universitário dos desafios da engenharia.
-          </p>
-          <a className="block-link" href="/apoie">
-            Faça parte dessa construção ↗
-          </a>
-        </section>
-        <section className="pad confirmed">
-          <h2>{sponsors.length ? "Quem constrói conosco" : "Referências automotivas"}</h2>
+        <section className="pad partner-stage">
+          <header>
+            <span className="eyebrow">Parcerias / CEFAST Baja</span>
+            <h1>
+              {sponsors.length ? "Quem constrói conosco." : "Referências automotivas."}
+            </h1>
+          </header>
           {sponsors.length ? (
             sponsors.map((s) => (
               <a key={s.name} href={s.url}>
@@ -38,13 +25,19 @@ export default function Community({ path }: { path: string }) {
               </a>
             ))
           ) : (
-            <AutomotiveReferences />
+            <AutomotiveReferences featured />
           )}
           {officialContact.commercialEmail && (
             <a href={`mailto:${officialContact.commercialEmail}`}>
               Contato de parcerias ↗
             </a>
           )}
+        </section>
+        <section className="pad partner-invitation">
+          <h2>Construa com a CEFAST.</h2>
+          <a className="text-link" href="/apoie">
+            Conheça as formas de apoio ↗
+          </a>
         </section>
       </article>
     );

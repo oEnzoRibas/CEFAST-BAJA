@@ -66,6 +66,35 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
             "https://www.nissan.com.br/",
           ]);
           await page.getByText(/Marcas ilustrativas, sem vínculo/).waitFor();
+          if (route === "/patrocinadores") {
+            await references.locator("img").last().waitFor();
+            assert.equal(
+              await references
+                .locator("img")
+                .evaluateAll(
+                  (images) =>
+                    images.filter((image) => image.complete && image.naturalWidth > 0)
+                      .length,
+                ),
+              3,
+            );
+            if (width === 1440) {
+              const ford = references.getByRole("link", { name: /Ford/ });
+              await ford.hover();
+              await page.waitForFunction(
+                () =>
+                  getComputedStyle(document.querySelector(".automotive-mark img"))
+                    .transform !== "none",
+              );
+              await ford.focus();
+              await page.mouse.move(0, 0);
+              await page.keyboard.press("Tab");
+              assert.match(
+                await page.evaluate(() => document.activeElement.href),
+                /mitsubishimotors/,
+              );
+            }
+          }
         }
         if (output && route === "/")
           await page.waitForFunction(() =>
