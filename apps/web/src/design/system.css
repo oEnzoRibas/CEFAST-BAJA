@@ -629,11 +629,23 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.18;
-  filter: grayscale(1);
+  object-position: 65% center;
+}
+.recruit-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #151819ed, #15181965 58%, #15181914),
+    linear-gradient(0deg, #151819c9, transparent 55%);
+  pointer-events: none;
 }
 .recruit-cover > div {
   position: relative;
+  z-index: 1;
+}
+.recruit-cover .eyebrow {
+  color: #f0ede4;
 }
 .recruit-cover h1 em {
   -webkit-text-fill-color: #ed1c24;

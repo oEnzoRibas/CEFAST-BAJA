@@ -4,7 +4,6 @@ const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Cars = lazy(() => import("./pages/Cars"));
 const Community = lazy(() => import("./pages/Community"));
-const Journal = lazy(() => import("./pages/Journal"));
 export default function App() {
   const path = location.pathname.replace(/\/+$/, "") || "/";
   useEffect(() => {
@@ -27,8 +26,6 @@ export default function App() {
           <About />
         ) : path === "/carros" ? (
           <Cars />
-        ) : path === "/blog" || path.startsWith("/blog/") ? (
-          <Journal />
         ) : ["/apoie", "/patrocinadores", "/processo-seletivo"].includes(path) ? (
           <Community path={path} />
         ) : (

@@ -3,7 +3,7 @@ import { AutomotiveReferences } from "../design/AutomotiveReferences";
 import { WheelStudy } from "./WheelStudy";
 import { useSmoothScroll } from "../motion/useSmoothScroll";
 import { useRef } from "react";
-import { sponsors, selection, articles } from "../content/institution";
+import { sponsors, selection } from "../content/institution";
 import { institutionalContent } from "../content/engineering";
 import { useNarrative } from "../motion/useNarrative";
 import { VehicleExperience } from "../scene/VehicleExperience";
@@ -15,9 +15,9 @@ export default function Home() {
     <article ref={root} className="home">
       <section className="revelation">
         <EditorialImage
-          variant="hero-ufv"
+          variant="rally"
           className="reveal-image"
-          alt="Protótipo elétrico da UFVbaja Pererecas em uma pista de terra"
+          alt="Audi de rali levantando poeira em uma pista pedregosa"
           sizes="100vw"
           fetchPriority="high"
         />
@@ -34,8 +34,8 @@ export default function Home() {
             ↓
           </a>
           <small>
-            <a href="https://www2.dti.ufv.br/noticias/scripts/exibeNoticiaMulti.php?codNot=41377">
-              UFVbaja Pererecas · Foto publicada pela UFV
+            <a href="https://www.audifarialima.com.br/pub/galeria/noticia-au_1_240308_4256.jpg">
+              Foto ilustrativa · Audi Faria Lima
             </a>
           </small>
         </div>
@@ -43,17 +43,17 @@ export default function Home() {
       <section id="terreno" className="terrain-story" aria-labelledby="terrain-title">
         <figure className="terrain-frame">
           <EditorialImage
-            variant="terrain-sae"
+            variant="baja-bug"
             className="terrain-image"
-            alt="Baja atravessando uma vala de terra na competição Baja SAE BRASIL Etapa Sul"
+            alt="Baja Bug amarelo levantando poeira no deserto"
             sizes="100vw"
             loading="lazy"
-            width={1024}
-            height={924}
+            width={1920}
+            height={1280}
           />
           <figcaption>
-            <a href="https://saebrasil.org.br/eventos/baja-sul/">
-              Baja SAE BRASIL · Etapa Sul
+            <a href="https://www.skoda-motorsport.com/en/baja-1000-madness-in-desert/">
+              Baja Bug · Škoda Motorsport
             </a>
           </figcaption>
         </figure>
@@ -83,8 +83,8 @@ export default function Home() {
       </section>
       <section className="field-section" id="pista">
         <EditorialImage
-          variant="field-univates"
-          alt="Baja Univates Team visto de trás, com pneus cobertos de lama"
+          variant="concept"
+          alt="Conceito GAC Hyptec SSR Baja amarelo em uma pista de areia"
           loading="lazy"
           sizes="100vw"
         />
@@ -97,13 +97,10 @@ export default function Home() {
             <br />
             <em>COLOCAR À PROVA.</em>
           </h2>
-          <p>
-            O desafio off-road conecta as decisões de engenharia. Conheça as vistas
-            oficiais do projeto.
-          </p>
+          <p>O desafio off-road conecta as decisões de engenharia.</p>
           <small>
-            <a href="https://www.univates.br/noticia/34491-baja-univates-team-participa-da-20a-competicao-baja-sae-brasil-etapa-sul-2023">
-              Baja Univates Team · Foto publicada pela Univates
+            <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJ2VSUZoYPx8uFxWf11YCPFa1fFhXQcCYpC_EQAOc5Uvl0DkWEVDdokNgPbFHR7Nb3BZrrzJvb5394FG-LQVS_zIrEdq14sdGW7oOevJ31yDXhZk4cqROIqGTuTcLf27uF9fKNllePBbr-5euDcU_e13O8UvwYIo8Yqk4I_Y6u15yHVJ-vF3hyphenhyphenuAcWfAJm/s1024/gac_hyptec_ssr_baja_concept_.jpg">
+              Imagem ilustrativa · GAC Hyptec SSR Baja Concept
             </a>
           </small>
         </div>
@@ -192,9 +189,6 @@ export default function Home() {
             ? "Consulte o edital da seleção aberta."
             : "Próximas seleções serão divulgadas nos canais oficiais."}
         </p>
-        <a className="text-link" href="/blog">
-          Diário da equipe{articles.length ? ` / ${articles.length} publicações` : ""} ↗
-        </a>
       </section>
     </article>
   );

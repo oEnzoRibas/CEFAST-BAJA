@@ -6,7 +6,6 @@ const routes = [
   ["/sobre", "A equipe"],
   ["/carros", "A máquina"],
   ["/patrocinadores", "Parceiros"],
-  ["/blog", "Diário"],
   ["/processo-seletivo", "Faça parte"],
   ["/apoie", "Apoie"],
 ] as const;

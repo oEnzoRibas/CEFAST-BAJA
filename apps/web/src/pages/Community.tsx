@@ -1,12 +1,6 @@
 import { EditorialImage } from "../design/EditorialImage";
 import { AutomotiveReferences } from "../design/AutomotiveReferences";
-import {
-  officialContact,
-  selection,
-  sponsors,
-  support,
-  vehicleImages,
-} from "../content/institution";
+import { officialContact, selection, sponsors, support } from "../content/institution";
 export default function Community({ path }: { path: string }) {
   if (path === "/patrocinadores")
     return (
@@ -46,9 +40,8 @@ export default function Community({ path }: { path: string }) {
       <article className="recruit-page">
         <section className="recruit-cover">
           <EditorialImage
-            variant="side"
-            alt={vehicleImages[2].alt}
-            fallback={vehicleImages[2].src}
+            variant="trail"
+            alt="Veículo vermelho em uma trilha rochosa, levantando poeira"
             sizes="100vw"
             loading="lazy"
           />
@@ -61,6 +54,7 @@ export default function Community({ path }: { path: string }) {
               <br />
               <em>CABE NA SALA.</em>
             </h1>
+            <p>Imagem ilustrativa de trilha off-road.</p>
           </div>
         </section>
         <section className="pad recruit-status">
@@ -138,7 +132,6 @@ export default function Community({ path }: { path: string }) {
         <div className="support-row">
           <b>02 / Pessoas</b>
           <p>Conheça as frentes do projeto e acompanhe sua evolução.</p>
-          <a href="/blog">Diário ↗</a>
         </div>
         <div className="support-row">
           <b>03 / Apoio financeiro</b>

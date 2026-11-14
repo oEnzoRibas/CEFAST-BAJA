@@ -175,6 +175,5 @@ export const portalNavigation = [
   ["/sobre", "Sobre nós"],
   ["/carros", "Carros"],
   ["/patrocinadores", "Patrocinadores"],
-  ["/blog", "Blog"],
   ["/processo-seletivo", "Processo seletivo"],
 ] as const;

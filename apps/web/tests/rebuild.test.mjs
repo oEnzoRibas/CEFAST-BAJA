@@ -32,7 +32,6 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
         "/sobre",
         "/carros",
         "/patrocinadores",
-        "/blog",
         "/processo-seletivo",
         "/apoie",
       ]) {
@@ -55,6 +54,11 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
           route + " " + width,
         );
         if (route === "/") assert.equal(await page.locator("canvas").count(), 0);
+        if (route === "/processo-seletivo") {
+          const photo = page.locator(".recruit-cover img");
+          await photo.evaluate((image) => image.decode());
+          assert.match(await photo.evaluate((image) => image.currentSrc), /trail-596/);
+        }
         if (route === "/" || route === "/patrocinadores") {
           const references = page.getByRole("list", { name: "Referências automotivas" });
           const links = await references
@@ -285,7 +289,7 @@ test("CAD loads near the viewport and responds only to direct rotation", async (
   }
 });
 
-test("reduced motion, download failure, gallery and journal filters", async () => {
+test("reduced motion, download failure, gallery and hidden journal", async () => {
   const page = await browser.newPage({
     reducedMotion: "reduce",
     viewport: { width: 320, height: 800 },
@@ -308,15 +312,13 @@ test("reduced motion, download failure, gallery and journal filters", async () =
     await page.goto(base + "carros");
     await page.getByRole("button", { name: "Próxima vista" }).click();
     await page.getByText("Frontal / Render oficial").waitFor();
-    await page.goto(base + "blog");
-    await page.getByRole("button", { name: "Competições", exact: true }).click();
-    await page.getByRole("status").waitFor();
-    assert.equal(
-      await page
-        .getByRole("button", { name: "Competições", exact: true })
-        .getAttribute("aria-pressed"),
-      "true",
-    );
+    for (const path of ["", "apoie", "blog", "blog/exemplo"]) {
+      await page.goto(base + path);
+      await page.locator("h1").waitFor();
+      assert.equal(await page.locator('a[href^="/blog"]').count(), 0);
+      if (path.startsWith("blog"))
+        await page.getByRole("heading", { name: "FORA DA ROTA." }).waitFor();
+    }
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     );
@@ -405,13 +407,13 @@ test("field image is responsive and wheel topics update by keyboard", async () =
     await page.waitForFunction(
       () => document.querySelector(".reveal-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /hero-ufv-640/);
+    assert.match(await photo.evaluate((node) => node.currentSrc), /rally-640/);
     const field = page.locator("#pista > img");
     await field.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       () => document.querySelector("#pista > img")?.naturalWidth > 0,
     );
-    assert.match(await field.evaluate((node) => node.currentSrc), /field-univates-640/);
+    assert.match(await field.evaluate((node) => node.currentSrc), /concept-640/);
     const section = page.locator("#roda");
     await section.getByRole("button", { name: "Freio", exact: true }).press("Enter");
     await section.getByRole("heading", { name: "Freio", exact: true }).waitFor();
@@ -435,7 +437,7 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
       name: "O terreno muda. A roda responde.",
     });
     const photo = chapter.getByRole("img", {
-      name: "Baja atravessando uma vala de terra na competição Baja SAE BRASIL Etapa Sul",
+      name: "Baja Bug amarelo levantando poeira no deserto",
     });
     await page.getByRole("link", { name: "Explorar a máquina" }).click();
     await page.waitForURL("**/#terreno");
@@ -443,12 +445,12 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
     await page.waitForFunction(
       () => document.querySelector(".terrain-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /terrain-sae-640/);
+    assert.match(await photo.evaluate((node) => node.currentSrc), /baja-bug-640/);
     assert.equal(Math.round((await photo.boundingBox()).width), 390);
-    const credit = chapter.getByRole("link", { name: "Baja SAE BRASIL · Etapa Sul" });
+    const credit = chapter.getByRole("link", { name: "Baja Bug · Škoda Motorsport" });
     assert.equal(
       await credit.getAttribute("href"),
-      "https://saebrasil.org.br/eventos/baja-sul/",
+      "https://www.skoda-motorsport.com/en/baja-1000-madness-in-desert/",
     );
     assert.equal(await page.locator(".cad-renderer").count(), 0);
     if (output) await chapter.screenshot({ path: join(output, "terrain-390.png") });
