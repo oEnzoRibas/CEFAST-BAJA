@@ -26,9 +26,9 @@ export default function About() {
           <p>
             A árvore operacional segue O3. Gestão e Marketing são mostrados separadamente
             nessa fonte; O2 apresenta uma frente comum. As gerências aparecem como funções
-            de apoio, conforme O1 e O4. O2 também descreve assessorias de Oficina,
-            Produto, Projeto e Produção com atribuições parcialmente sobrepostas às das
-            gerências. A relação entre essas funções ainda precisa de confirmação.
+            de apoio, conforme O1 e O4. As atribuições de Gestão e Marketing foram
+            detalhadas dentro de suas respectivas frentes. Em Design e Ergonomia, as
+            atribuições por nível resumem o escopo geral descrito em O1.
           </p>
           <p>
             Conselho Estratégico é consultivo. Professores oferecem orientação. Nomes e

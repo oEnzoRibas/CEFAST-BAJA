@@ -266,6 +266,15 @@ h3 {
   color: #a5acae;
   font-size: 0.8rem;
 }
+.footer .footer-credit {
+  margin-top: 0.85rem;
+}
+.footer .footer-credit a {
+  color: var(--cream);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .footer button {
   margin-top: 1rem;
   font-size: 0.7rem;

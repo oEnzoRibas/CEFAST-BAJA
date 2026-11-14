@@ -1,4 +1,10 @@
-import { leadership, participation, sharedSupport, units } from "./structure";
+import {
+  advisoryResponsibilities,
+  leadership,
+  participation,
+  sharedSupport,
+  units,
+} from "./structure";
 import type { Responsibility } from "./structure";
 
 function Responsibilities({ items }: { items: Responsibility[] }) {
@@ -42,11 +48,21 @@ export default function OrganizationMap() {
             <section key={label} className="org-group" aria-label={label}>
               <h4>{label}</h4>
               <ul>
-                {fronts.map(({ name, description, support }) => (
+                {fronts.map(({ name, description, roles, support }) => (
                   <li key={name}>
                     <details name="org-front">
                       <summary>{name}</summary>
                       <p>{description}</p>
+                      <div className="org-front-support">
+                        <h5>Atribuições na frente</h5>
+                        <Responsibilities
+                          items={[
+                            { name: "Liderança", description: roles.lead },
+                            { name: "Membros efetivos", description: roles.members },
+                            { name: "Trainees", description: roles.trainees },
+                          ]}
+                        />
+                      </div>
                       {support && (
                         <div className="org-front-support">
                           <h5>Gerências de apoio</h5>
@@ -68,10 +84,21 @@ export default function OrganizationMap() {
         </section>
         <section aria-labelledby="org-support-title">
           <h3 id="org-support-title">Apoio à operação</h3>
-          <p>Gerências transversais que atendem às frentes da equipe.</p>
+          <p>
+            A liderança ou um membro efetivo pode acumular uma gerência compatível com sua
+            atuação. Cada gerência tem responsabilidades próprias de apoio.
+          </p>
           <Responsibilities items={sharedSupport} />
         </section>
       </div>
+      <details className="org-advisory-note source-note">
+        <summary>Assessorias descritas na documentação</summary>
+        <p>
+          A legenda geral descreve quatro assessorias com atribuições que se cruzam com as
+          gerências. A relação entre essas funções ainda precisa de confirmação.
+        </p>
+        <Responsibilities items={advisoryResponsibilities} />
+      </details>
     </div>
   );
 }

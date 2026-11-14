@@ -172,7 +172,10 @@ test("the organogram follows the page flow and its branches open by keyboard", a
     const management = org.getByText("Gestão", { exact: true });
     await management.press("Space");
     await description.waitFor({ state: "hidden" });
-    const managementSupport = org.locator(".org-group details[open] .org-roles dt");
+    const managementSupport = org
+      .locator(".org-group details[open] .org-front-support")
+      .filter({ hasText: "Gerências de apoio" })
+      .locator("dt");
     assert.deepEqual(await managementSupport.allTextContents(), [
       "Gestão de Pessoas",
       "Financeiro",
@@ -196,6 +199,31 @@ test("the organogram follows the page flow and its branches open by keyboard", a
       ["Liderança", "Membros efetivos", "Trainees"],
     );
     assert.equal(await org.locator(".org-group details[open]").count(), 1);
+    const frontRoles = org
+      .locator(".org-group details[open] .org-front-support")
+      .filter({ hasText: "Atribuições na frente" });
+    assert.deepEqual(await frontRoles.locator("dt").allTextContents(), [
+      "Liderança",
+      "Membros efetivos",
+      "Trainees",
+    ]);
+    const advisory = org.locator(".org-advisory-note");
+    await advisory.locator("summary").press("Enter");
+    assert.deepEqual(await advisory.locator("dt").allTextContents(), [
+      "Oficina",
+      "Produto",
+      "Projeto",
+      "Produção",
+    ]);
+    const footer = page.getByRole("contentinfo");
+    assert.equal(
+      await footer.getByRole("link", { name: "Enzo Ribas" }).getAttribute("href"),
+      "https://oenzoribas.com/pt",
+    );
+    assert.equal(
+      await footer.getByRole("link", { name: "GitHub" }).getAttribute("href"),
+      "https://github.com/oEnzoRibas",
+    );
     assert.equal(
       await org
         .getByRole("region", { name: "Gestão e Marketing" })

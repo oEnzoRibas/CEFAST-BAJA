@@ -1,3 +1,4 @@
+// Portal CEFAST Baja desenvolvido por Enzo Ribas.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./design/system.css";

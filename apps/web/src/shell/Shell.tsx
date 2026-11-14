@@ -91,6 +91,11 @@ export function Shell({ children }: { children: ReactNode }) {
         <div>
           <p>CEFAST Baja · CEFET-MG</p>
           <p>Equipe universitária de engenharia off-road.</p>
+          <p className="footer-credit">
+            Desenvolvido por <a href="https://oenzoribas.com/pt">Enzo Ribas</a>
+            {" · "}
+            <a href="https://github.com/oEnzoRibas">GitHub</a>
+          </p>
           <button
             aria-pressed={reduced}
             onClick={() => {

@@ -2,6 +2,10 @@
 
 A plataforma evolui de um site institucional independente para uma plataforma interna de gestão. O roteiro oficial está na [ADR-0003](docs/adr/ADR-0003-master-development-roadmap.md). A entrega atual implementa somente a base institucional (1.1), com conteúdo estático provisório.
 
+## Autoria do portal
+
+Desenvolvido por Enzo Ribas. [Site pessoal](https://oenzoribas.com/pt) · [GitHub](https://github.com/oEnzoRibas)
+
 ## Executar com Docker
 
 Pré-requisito: Docker Engine/Desktop com Compose e containers Linux.
