@@ -286,75 +286,139 @@
     grid-column: 1;
   }
 }
-.org-experience {
-  background: #101824;
-  border-color: #65768655;
-  border-radius: 1.25rem;
-  overflow: hidden;
+.org-section {
+  --org-line: #ede8df34;
+  --org-accent: #ff766e;
+  scroll-margin-top: 76px;
 }
-.org-stage {
-  background: radial-gradient(ellipse at 48% 30%, #29394a, #101824 70%);
+.org-section > h2 {
+  margin-bottom: clamp(2.25rem, 6vw, 6rem);
 }
-.org-node {
-  border: 0;
-  background: none;
-  box-shadow: none;
-  text-align: center;
-  height: 90px;
+.org-structure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: "advisors command council" "branches branches branches";
+  align-items: start;
+}
+.org-command,
+.org-group ul {
+  margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  list-style: none;
 }
-.org-node::before {
+.org-command {
+  grid-area: command;
+  text-align: center;
+}
+.org-command li {
+  padding-inline: 1rem;
+}
+.org-command li + li::before,
+.org-branches::before {
   content: "";
-  width: 60px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 29% 22%,
-    #f7ddcf,
-    #ad524e 26%,
-    #6d2437 55%,
-    #21192e 83%
-  );
-  box-shadow:
-    0 0 0 1px #e4b2a374,
-    0 7px 28px #1c142a;
+  display: block;
+  width: 1px;
+  height: 2.2rem;
+  margin: 1rem auto;
+  background: var(--org-accent);
 }
-.org-node[aria-pressed="true"] {
-  background: transparent;
+.org-structure h3 {
+  font-size: clamp(1.45rem, 3vw, 3.25rem);
+  line-height: 1;
+  text-transform: uppercase;
 }
-.org-node[aria-pressed="true"]::before,
-.org-node:hover::before {
-  box-shadow:
-    0 0 0 4px #e8897c,
-    0 0 22px #e8897c88;
+.org-command p,
+.org-advice p,
+.org-group details p {
+  margin-top: 0.55rem;
+  color: #c5c4be;
 }
-.org-node small {
-  display: none;
+.org-advice {
+  margin-top: 0.65rem;
+  padding: 1rem 0 0;
+  border-top: 1px dashed var(--org-line);
 }
-.org-node strong {
-  font-size: 15px;
-  letter-spacing: 0.01em;
-  color: #fff4e9;
+.org-advice--advisors {
+  grid-area: advisors;
 }
-.org-connection {
-  animation: constellation-edge 0.35s ease both;
+.org-advice--council {
+  grid-area: council;
+  text-align: right;
 }
-@keyframes constellation-edge {
-  from {
-    opacity: 0;
+.org-advice .eyebrow {
+  margin: 0 0 0.6rem;
+}
+.org-advice h3 {
+  font-size: clamp(1.2rem, 2.6vw, 2.35rem);
+}
+.org-branches {
+  grid-area: branches;
+}
+.org-branches > h3 {
+  text-align: center;
+}
+.org-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--org-line);
+}
+.org-group h4 {
+  margin: 0 0 0.8rem;
+  color: var(--org-accent);
+  font-size: 0.77rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.org-group details {
+  border-bottom: 1px solid var(--org-line);
+}
+.org-group summary {
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font: 900 clamp(1.25rem, 2vw, 1.8rem)/1.1 var(--display-font);
+  padding-block: 0.5rem;
+}
+.org-group summary::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--org-accent);
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+}
+.org-group details[open] summary::after {
+  rotate: 225deg;
+}
+.org-group details p {
+  max-width: 52ch;
+  margin: 0 0 0.9rem;
+}
+@media (max-width: 650px) {
+  .org-section {
+    scroll-margin-top: 64px;
   }
-  to {
-    opacity: 0.75;
+  .org-structure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "command command" "advisors council" "branches branches";
+    column-gap: 1rem;
   }
-}
-.org-tools,
-.org-detail {
-  background: #131c28;
+  .org-advice {
+    margin-top: 1.5rem;
+  }
+  .org-advice--council {
+    text-align: left;
+  }
+  .org-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .about-intro,
 .partner-manifest,
@@ -391,9 +455,6 @@
     flex-basis: 100%;
     text-align: left;
     font-size: 0.55rem;
-  }
-  .org-node strong {
-    font-size: 17px;
   }
 }
 @media (max-width: 650px) {

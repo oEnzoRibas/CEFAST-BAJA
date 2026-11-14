@@ -78,45 +78,34 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
     await page.close();
   }
 });
-test("organization spatial search, keyboard, pan, zoom and collapse", async () => {
+test("the organogram follows the page flow and its branches open by keyboard", async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
     await page.goto(base + "sobre#organograma");
-    const map = page.getByRole("group", { name: "Diagrama organizacional interativo" });
-    await map.waitFor();
-    await page.getByLabel("Buscar área ou função").fill("suspensao");
-    await page.getByRole("button", { name: "Localizar" }).click();
-    await page
-      .getByRole("heading", { name: "Suspensão e Direção", exact: true })
-      .waitFor();
-    assert.equal(await page.evaluate(() => document.activeElement.id), "org-unit-5");
-    await page.keyboard.press("ArrowRight");
-    assert.ok(await page.evaluate(() => document.activeElement.id.startsWith("org-")));
-    await page.getByRole("button", { name: "Ver tudo", exact: true }).click();
-    const before = await map.getAttribute("viewBox");
-    await page.getByRole("button", { name: "Aproximar organograma" }).click();
-    assert.notEqual(await map.getAttribute("viewBox"), before);
-    const box = await map.boundingBox();
-    const zoomed = await map.getAttribute("viewBox");
-    await page.mouse.move(box.x + 20, box.y + 20);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 90, box.y + 50);
-    await page.mouse.up();
-    assert.notEqual(await map.getAttribute("viewBox"), zoomed);
-    await page.getByRole("button", { name: "Restaurar vista" }).click();
-    assert.equal(await map.getAttribute("viewBox"), "360 -50 1150 552");
-    await page.getByLabel("Buscar área ou função").fill("vice");
-    await page.getByRole("button", { name: "Localizar" }).click();
-    const initial = await page.locator(".org-node").count();
-    await page.getByRole("button", { name: "Recolher ramificações" }).click();
-    assert.ok((await page.locator(".org-node").count()) < initial);
-    await page.getByRole("button", { name: "Expandir ramificações" }).click();
-    assert.equal(await page.locator(".org-node").count(), initial);
-    await page.getByRole("button", { name: "Ver tudo", exact: true }).click();
-    if (output)
-      await page
-        .locator(".org-experience")
-        .screenshot({ path: join(output, "organization.png") });
+    const org = page.getByRole("region", { name: "Organograma da equipe." });
+    const leader = org.getByRole("heading", { name: "Capitão", exact: true });
+    const vice = org.getByRole("heading", { name: "Vice-Capitão", exact: true });
+    const branches = org.getByRole("heading", {
+      name: "Frentes ligadas à Vice-Capitania",
+    });
+    assert.ok((await leader.boundingBox()).y < (await vice.boundingBox()).y);
+    assert.ok((await vice.boundingBox()).y < (await branches.boundingBox()).y);
+    assert.equal(await org.locator("svg, canvas").count(), 0);
+    assert.equal(await org.locator(".org-group details").count(), 8);
+    const suspension = org.getByText("Suspensão e Direção", { exact: true });
+    const description = org.getByText(/^Desenvolve a geometria da suspensão/);
+    await suspension.press("Enter");
+    await description.waitFor({ state: "visible" });
+    await suspension.press("Space");
+    await description.waitFor({ state: "hidden" });
+    if (output) await org.screenshot({ path: join(output, "organization.png") });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await suspension.click();
+    await description.waitFor({ state: "visible" });
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    );
+    if (output) await org.screenshot({ path: join(output, "organization-mobile.png") });
   } finally {
     await page.close();
   }

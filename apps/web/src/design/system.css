@@ -503,105 +503,6 @@ h3 {
 .about-statement p {
   max-width: 36ch;
 }
-.org-section {
-  padding-right: 3vw;
-}
-.org-section h2 {
-  margin-bottom: 3rem;
-}
-.org-experience {
-  border: 1px solid #435258;
-  background: #162126;
-}
-.org-tools {
-  padding: 1rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #435258;
-}
-.org-tools label {
-  display: block;
-  font: 0.65rem monospace;
-  margin-bottom: 0.6rem;
-}
-.org-tools input {
-  background: #10181b;
-  color: #fff;
-  border: 1px solid #51656e;
-  padding: 0.7rem;
-  max-width: 50vw;
-  min-height: 44px;
-}
-.org-tools form > div,
-.zoom-tools {
-  display: flex;
-  gap: 0.5rem;
-  align-items: end;
-}
-.org-tools button {
-  font-size: 0.75rem;
-}
-.org-stage {
-  position: relative;
-}
-.org-stage svg {
-  display: block;
-  width: 100%;
-  height: 540px;
-  touch-action: none;
-  cursor: grab;
-}
-.org-node {
-  background: #24343b;
-  color: #f5f5f1;
-  border: 1px solid #81959e;
-  width: 100%;
-  height: 80px;
-  text-align: left;
-  padding: 12px;
-  font-size: 14px;
-  animation: branch-in 0.25s ease-out;
-}
-.org-node small {
-  font: 9px monospace;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 7px;
-  color: #bbced6;
-}
-.org-node strong {
-  font-size: 16px;
-}
-.org-node[aria-pressed="true"] {
-  background: #791f26;
-  border-color: #f35a5e;
-}
-.org-hint {
-  padding: 0.6rem 1rem;
-  font: 0.65rem monospace;
-  color: #a8bac3;
-}
-.org-detail {
-  padding: 2rem;
-  border-top: 1px solid #435258;
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 1rem 3rem;
-}
-.org-detail .eyebrow {
-  grid-column: 1/-1;
-  margin: 0;
-}
-.org-detail small {
-  grid-column: 1/-1;
-  font-size: 0.65rem;
-  color: #a8bac3;
-}
-.org-detail button {
-  justify-self: start;
-}
 .source-note {
   margin-top: 2rem;
   color: #9eacb1;
@@ -910,21 +811,12 @@ h3 {
   max-width: 65ch;
   margin: 1rem auto;
 }
-@keyframes branch-in {
-  from {
-    opacity: 0.5;
-    transform: translateY(-8px);
-  }
-}
 @media (max-width: 1000px) {
   .masthead-note {
     display: none;
   }
   .revelation h1 {
     font-size: 12vw;
-  }
-  .org-stage svg {
-    height: 460px;
   }
   .people-bottom {
     gap: 2rem;
@@ -1082,40 +974,6 @@ h3 {
   .about-statement p {
     font-size: 0.75rem;
   }
-  .org-section {
-    padding-inline: 0.6rem;
-  }
-  .org-section > h2,
-  .org-section > .eyebrow {
-    margin-inline: 0.7rem;
-  }
-  .org-stage svg {
-    height: 420px;
-  }
-  .org-detail {
-    grid-template-columns: 1fr;
-    padding: 1.2rem;
-  }
-  .org-tools {
-    padding: 0.7rem;
-  }
-  .org-tools form > div {
-    flex-wrap: wrap;
-  }
-  .org-tools input {
-    max-width: 100%;
-    width: 160px;
-  }
-  .zoom-tools {
-    flex-wrap: wrap;
-  }
-  .zoom-tools button {
-    font-size: 0.65rem;
-    padding: 0.6rem;
-  }
-  .org-hint {
-    font-size: 0.55rem;
-  }
   .lab-view {
     margin-left: 0;
     min-height: 500px;
@@ -1219,10 +1077,6 @@ html[data-motion="reduce"] * {
 .org-section h2,
 .history-panel h2 {
   overflow-wrap: anywhere;
-}
-.org-tools > *,
-.org-detail > * {
-  min-width: 0;
 }
 @media (max-width: 600px) {
   .about-intro h1,

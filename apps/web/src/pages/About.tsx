@@ -1,5 +1,4 @@
-import { lazy, Suspense } from "react";
-const Map = lazy(() => import("../organization/OrganizationMap"));
+import OrganizationMap from "../organization/OrganizationMap";
 export default function About() {
   return (
     <article className="about-page">
@@ -19,16 +18,9 @@ export default function About() {
           </p>
         </div>
       </section>
-      <section className="pad org-section" id="organograma">
-        <span className="eyebrow">MAPA DE FUNÇÕES / ESTRUTURA 0.3</span>
-        <h2>
-          CONEXÕES QUE
-          <br />
-          <em>FAZEM ACONTECER.</em>
-        </h2>
-        <Suspense fallback={<p>Preparando o mapa…</p>}>
-          <Map />
-        </Suspense>
+      <section className="pad org-section" id="organograma" aria-labelledby="org-title">
+        <h2 id="org-title">Organograma da equipe.</h2>
+        <OrganizationMap />
         <details className="source-note">
           <summary>Fontes e relações transversais</summary>
           <p>
