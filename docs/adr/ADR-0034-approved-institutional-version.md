@@ -25,6 +25,8 @@ Executar npm run check e npm test na versão publicada. Os testes abrangem as ro
 
 O CI Web quality valida cada camada da stack. A validação automatizada usa Chromium e viewports de celular.
 
+Na revisão publicada, o runner concluiu dez testes e excedeu a espera de dez segundos na inicialização do CAD. A espera por esse canvas passa a trinta segundos para acomodar o WebGL por software do CI.
+
 ## Material de design
 
 Incluir no PR o [wireframe em PSD criado por Enzo Ribas](../Design/Wireframing/README.md), por solicitação do autor. O arquivo original foi registrado com seu hash e dimensões na pasta de design.

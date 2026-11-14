@@ -263,7 +263,8 @@ test("CAD loads near the viewport and responds only to direct rotation", async (
     assert.deepEqual(downloads, []);
     await page.locator(".vehicle-experience").scrollIntoViewIfNeeded();
     const canvas = page.locator(".cad-renderer[data-ready=true] canvas");
-    await canvas.waitFor();
+    // Software WebGL on the CI runner needs more time to initialize the environment.
+    await canvas.waitFor({ timeout: 30000 });
     assert.equal(
       await canvas.evaluate(
         (node) => getComputedStyle(node.closest(".vehicle-experience")).backgroundColor,
