@@ -96,8 +96,24 @@ test("the organogram follows the page flow and its branches open by keyboard", a
     const description = org.getByText(/^Desenvolve a geometria da suspensão/);
     await suspension.press("Enter");
     await description.waitFor({ state: "visible" });
-    await suspension.press("Space");
+    const activeColor = "rgb(255, 118, 110)";
+    await page.waitForFunction(
+      (color) =>
+        getComputedStyle(document.querySelector(".org-command li:last-child h3"))
+          .color === color,
+      activeColor,
+    );
+    const management = org.getByText("Gestão", { exact: true });
+    await management.press("Space");
     await description.waitFor({ state: "hidden" });
+    assert.equal(await org.locator(".org-group details[open]").count(), 1);
+    assert.equal(
+      await org
+        .getByRole("region", { name: "Gestão e Marketing" })
+        .locator("h4")
+        .evaluate((node) => getComputedStyle(node).color),
+      activeColor,
+    );
     if (output) await org.screenshot({ path: join(output, "organization.png") });
     await page.setViewportSize({ width: 390, height: 844 });
     await suspension.click();

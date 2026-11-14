@@ -27,7 +27,7 @@ export default function OrganizationMap() {
               <ul>
                 {fronts.map(({ name, description }) => (
                   <li key={name}>
-                    <details>
+                    <details name="org-front">
                       <summary>{name}</summary>
                       <p>
                         {description} Cada frente reúne liderança, membros e trainees.

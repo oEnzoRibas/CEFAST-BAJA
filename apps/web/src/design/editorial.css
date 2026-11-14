@@ -320,7 +320,17 @@
   width: 1px;
   height: 2.2rem;
   margin: 1rem auto;
+  background: var(--org-line);
+}
+.org-structure:has(.org-group details[open]) .org-command li + li::before,
+.org-structure:has(.org-group details[open]) .org-branches::before {
   background: var(--org-accent);
+}
+.org-structure:has(.org-group details[open]) .org-command h3 {
+  color: var(--org-accent);
+}
+.org-command h3 {
+  transition: color 180ms ease;
 }
 .org-structure h3 {
   font-size: clamp(1.45rem, 3vw, 3.25rem);
@@ -367,13 +377,19 @@
 }
 .org-group h4 {
   margin: 0 0 0.8rem;
-  color: var(--org-accent);
+  color: #c5c4be;
   font-size: 0.77rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
+.org-group:has(details[open]) h4 {
+  color: var(--org-accent);
+}
 .org-group details {
   border-bottom: 1px solid var(--org-line);
+}
+.org-group details[open] {
+  border-color: var(--org-accent);
 }
 .org-group summary {
   min-height: 48px;
@@ -384,6 +400,14 @@
   cursor: pointer;
   font: 900 clamp(1.25rem, 2vw, 1.8rem)/1.1 var(--display-font);
   padding-block: 0.5rem;
+  transition:
+    color 180ms ease,
+    padding-inline-start 180ms ease;
+}
+.org-group summary:is(:hover, :focus-visible),
+.org-group details[open] summary {
+  color: var(--org-accent);
+  padding-inline-start: 0.5rem;
 }
 .org-group summary::after {
   content: "";
@@ -400,6 +424,16 @@
 .org-group details p {
   max-width: 52ch;
   margin: 0 0 0.9rem;
+  padding-inline-start: 0.5rem;
+}
+.org-group details[open] p {
+  animation: org-detail-enter 220ms ease-out;
+}
+@keyframes org-detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
 }
 @media (max-width: 650px) {
   .org-section {
