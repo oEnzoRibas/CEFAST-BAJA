@@ -43,18 +43,19 @@ export default function Home() {
       <section id="terreno" className="terrain-story" aria-labelledby="terrain-title">
         <figure className="terrain-frame">
           <EditorialImage
-            variant="baja-bug"
+            variant="desert"
             className="terrain-image"
-            alt="Baja Bug amarelo levantando poeira no deserto"
+            alt="Terreno desértico com formações de arenito no Valley of the Gods"
             sizes="100vw"
             loading="lazy"
             width={1920}
-            height={1280}
+            height={1131}
           />
           <figcaption>
-            <a href="https://www.skoda-motorsport.com/en/baja-1000-madness-in-desert/">
-              Baja Bug · Škoda Motorsport
-            </a>
+            <a href="https://commons.wikimedia.org/wiki/File:Valley_of_the_Gods,_UT.JPG">
+              Matthew Dillon · recorte
+            </a>{" "}
+            · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
           </figcaption>
         </figure>
         <div className="terrain-copy" data-reveal>

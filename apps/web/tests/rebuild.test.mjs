@@ -472,7 +472,7 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
       name: "O terreno muda. A roda responde.",
     });
     const photo = chapter.getByRole("img", {
-      name: "Baja Bug amarelo levantando poeira no deserto",
+      name: "Terreno desértico com formações de arenito no Valley of the Gods",
     });
     await page.getByRole("link", { name: "Explorar a máquina" }).click();
     await page.waitForURL("**/#terreno");
@@ -480,12 +480,12 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
     await page.waitForFunction(
       () => document.querySelector(".terrain-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /baja-bug-640/);
+    assert.match(await photo.evaluate((node) => node.currentSrc), /desert-640/);
     assert.equal(Math.round((await photo.boundingBox()).width), 390);
-    const credit = chapter.getByRole("link", { name: "Baja Bug · Škoda Motorsport" });
+    const credit = chapter.getByRole("link", { name: "CC BY 2.0" });
     assert.equal(
       await credit.getAttribute("href"),
-      "https://www.skoda-motorsport.com/en/baja-1000-madness-in-desert/",
+      "https://creativecommons.org/licenses/by/2.0/",
     );
     assert.equal(await page.locator(".cad-renderer").count(), 0);
     if (output) await chapter.screenshot({ path: join(output, "terrain-390.png") });
@@ -581,6 +581,7 @@ test("drag, keyboard and topic selection move the wheel without scrolling", asyn
     );
     const initialScroll = await page.evaluate(() => scrollY);
     const bounds = await grip.boundingBox();
+    const pose = await page.locator("#roda .wheel-visual").boundingBox();
     const x = bounds.x + bounds.width / 2;
     const y = 835;
     const distance = bounds.width * 0.32;
@@ -592,10 +593,27 @@ test("drag, keyboard and topic selection move the wheel without scrolling", asyn
     await page.mouse.move(x, y, { steps: 7 });
     assert.equal(await grip.getAttribute("aria-valuetext"), "Suspensão e Direção");
     await page.mouse.up();
+    for (let cycle = 0; cycle < 6; cycle++) {
+      await page.mouse.move(x - distance, y);
+      await page.mouse.down();
+      await page.mouse.move(x + distance, y, { steps: 6 });
+      await page.mouse.up();
+    }
+    assert.ok(Number(await grip.getAttribute("data-turns")) > 3);
+    for (let cycle = 0; cycle < 12; cycle++) {
+      await page.mouse.move(x + distance, y);
+      await page.mouse.down();
+      await page.mouse.move(x - distance, y, { steps: 6 });
+      await page.mouse.up();
+    }
+    assert.ok(Number(await grip.getAttribute("data-turns")) < -3);
+    assert.equal(await page.evaluate(() => scrollY), initialScroll);
+    assert.deepEqual(await page.locator("#roda .wheel-visual").boundingBox(), pose);
+    await grip.press("Home");
     await grip.press("ArrowRight");
     assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
     await grip.press("End");
-    assert.equal(await grip.getAttribute("aria-valuetext"), "Roda inteira");
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Cálculo Estrutural");
     assert.equal(await page.evaluate(() => scrollY), initialScroll);
     await grip.press("Home");
     assert.equal(await grip.getAttribute("aria-valuenow"), "1");

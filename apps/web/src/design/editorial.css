@@ -68,7 +68,7 @@
   z-index: -1;
   background:
     linear-gradient(0deg, #161716 3%, #161716aa 55%, #16171672),
-    url("../assets/editorial/soil-1280.webp") center / cover;
+    url("../assets/editorial/desert-1280.webp") center / cover;
 }
 .wheel-visual {
   position: relative;
@@ -1016,7 +1016,7 @@
   .wheel-ground {
     background-image:
       linear-gradient(0deg, #161716 25%, #16171622),
-      url("../assets/editorial/soil-640.webp");
+      url("../assets/editorial/desert-640.webp");
   }
 }
 .wheel-visual::before {

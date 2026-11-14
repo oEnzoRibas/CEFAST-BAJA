@@ -8,17 +8,16 @@ import { EditorialImage } from "../design/EditorialImage";
 gsap.registerPlugin(ScrollTrigger);
 const WheelModel = lazy(() => import("../scene/WheelModel"));
 const topics = [1, 3, 0] as const;
-const chapterLength = 0.25;
 const revealStart = 0.82;
 export function WheelStudy() {
   const [step, setStep] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [scrollDriven, setScrollDriven] = useState(false);
   const [started, setStarted] = useState(false);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   const root = useRef<HTMLElement>(null);
   const fallback = useRef<HTMLDivElement>(null);
+  const grip = useRef<HTMLDivElement>(null);
   const turns = useRef(0);
   const drawRef = useRef<(() => void) | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -27,23 +26,19 @@ export function WheelStudy() {
     id: number;
     x: number;
     y: number;
-    progress: number;
+    turns: number;
     moved: boolean;
   } | null>(null);
-  const active = Math.min(step, topics.length - 1);
+  const active = step;
   const topic = institutionalContent.subsystems[topics[active]];
 
-  const applyProgress = useCallback((progress: number, canReveal: boolean) => {
-    progressRef.current = progress;
-    timelineRef.current?.progress(progress);
-    turns.current = Math.min(progress, 0.95) * 1.35;
+  const rotate = useCallback((value: number) => {
+    turns.current = value;
     if (fallback.current) fallback.current.style.rotate = `${-turns.current}turn`;
+    if (grip.current) grip.current.dataset.turns = String(value);
     drawRef.current?.();
-    setStep(
-      canReveal && progress >= revealStart
-        ? topics.length
-        : Math.min(topics.length - 1, Math.floor(progress / chapterLength)),
-    );
+    const phase = ((value % 1) + 1) % 1;
+    setStep(Math.min(topics.length - 1, Math.floor(phase * topics.length)));
   }, []);
 
   useEffect(() => {
@@ -75,11 +70,8 @@ export function WheelStudy() {
         reduced.matches ||
         document.documentElement.dataset.motion === "reduce"
       ) {
-        setScrollDriven(false);
-        applyProgress(Math.min(progressRef.current, 0.72), false);
         return;
       }
-      setScrollDriven(true);
       element.dataset.scroll = "active";
       context = gsap.context(() => {
         const timeline = gsap.timeline({ paused: true });
@@ -100,9 +92,16 @@ export function WheelStudy() {
           trigger: element,
           start: "top top",
           end: "bottom bottom",
-          onUpdate: ({ progress }) => applyProgress(progress, true),
+          onUpdate: ({ progress }) => {
+            timeline.progress(progress);
+            const delta = progress - progressRef.current;
+            progressRef.current = progress;
+            rotate(turns.current + delta * 1.35);
+            setStep(Math.min(topics.length - 1, Math.floor(progress / 0.25)));
+          },
         });
-        applyProgress(trigger.progress, true);
+        progressRef.current = trigger.progress;
+        timeline.progress(trigger.progress);
       }, element);
     }
     sync();
@@ -118,13 +117,11 @@ export function WheelStudy() {
       observer.disconnect();
       reduced.removeEventListener("change", sync);
     };
-  }, [applyProgress]);
+  }, [rotate]);
 
   function choose(index: number) {
-    applyProgress(
-      index === topics.length ? 1 : (index + 0.4) * chapterLength,
-      scrollDriven,
-    );
+    const phase = ((turns.current % 1) + 1) % 1;
+    rotate(turns.current + (index + 0.4) / topics.length - phase);
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
@@ -134,7 +131,7 @@ export function WheelStudy() {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      progress: progressRef.current,
+      turns: turns.current,
       moved: false,
     };
     setDragging(true);
@@ -151,11 +148,7 @@ export function WheelStudy() {
       return;
     gesture.moved = true;
     const width = event.currentTarget.clientWidth;
-    const end = scrollDriven ? 1 : 0.72;
-    applyProgress(
-      Math.max(0, Math.min(end, gesture.progress + distance / Math.max(240, width))),
-      scrollDriven,
-    );
+    rotate(gesture.turns + distance / Math.max(240, width));
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
@@ -165,7 +158,7 @@ export function WheelStudy() {
   }
 
   function turnWithKeys(event: KeyboardEvent<HTMLDivElement>) {
-    const last = scrollDriven ? topics.length : topics.length - 1;
+    const last = topics.length - 1;
     const keys: Record<string, number> = {
       ArrowRight: step + 1,
       ArrowUp: step + 1,
@@ -176,7 +169,13 @@ export function WheelStudy() {
     };
     if (!(event.key in keys)) return;
     event.preventDefault();
-    choose(Math.max(0, Math.min(last, keys[event.key])));
+    if (event.key === "Home" || event.key === "End") choose(keys[event.key]);
+    else
+      rotate(
+        turns.current +
+          (event.key === "ArrowRight" || event.key === "ArrowUp" ? 1 : -1) /
+            topics.length,
+      );
   }
 
   return (
@@ -201,13 +200,14 @@ export function WheelStudy() {
           )}
           <div
             className="wheel-grip"
+            ref={grip}
             role="slider"
             tabIndex={0}
             aria-label="Girar a roda"
             aria-valuemin={1}
-            aria-valuemax={topics.length + Number(scrollDriven)}
+            aria-valuemax={topics.length}
             aria-valuenow={step + 1}
-            aria-valuetext={step === topics.length ? "Roda inteira" : topic.name}
+            aria-valuetext={topic.name}
             data-dragging={dragging}
             onPointerDown={startDrag}
             onPointerMove={moveDrag}

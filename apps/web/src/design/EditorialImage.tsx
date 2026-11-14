@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ImgHTMLAttributes } from "react";
 const files = import.meta.glob<string>(
-  "../assets/editorial/{rally,baja-bug,concept,trail,wheel,field}-*.webp",
+  "../assets/editorial/{rally,desert,concept,trail,wheel,field}-*.webp",
   {
     eager: true,
     query: "?url",
@@ -10,7 +10,7 @@ const files = import.meta.glob<string>(
 );
 const widths = {
   rally: [640, 1280, 1920],
-  "baja-bug": [640, 1280, 1920],
+  desert: [640, 1280, 1920],
   wheel: [340],
   trail: [596],
   concept: [640, 1024],
