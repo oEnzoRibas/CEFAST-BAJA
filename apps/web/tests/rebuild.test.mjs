@@ -1,0 +1,256 @@
+import { after, before, test } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+let server, browser, base;
+const output = process.env.CEFAST_QA_OUTPUT;
+before(async () => {
+  server = await createServer({ server: { host: "127.0.0.1", port: 0 } });
+  await server.listen();
+  base = server.resolvedUrls.local[0];
+  browser = await chromium.launch({
+    args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  });
+  if (output) await mkdir(output, { recursive: true });
+});
+after(async () => {
+  await browser?.close();
+  await server?.close();
+});
+test("seven routes, mobile overflow, menu and official empty states", async () => {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  try {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const route of [
+        "/",
+        "/sobre",
+        "/carros",
+        "/patrocinadores",
+        "/blog",
+        "/processo-seletivo",
+        "/apoie",
+      ]) {
+        await page.goto(base + route.slice(1));
+        await page.locator("h1").waitFor();
+        assert.ok(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          route + " " + width,
+        );
+        assert.equal(await page.locator("canvas").count(), 0);
+        if (output)
+          await page.screenshot({
+            path: join(output, `${route.replaceAll("/", "") || "home"}-${width}.png`),
+          });
+      }
+    }
+    await page.getByRole("button", { name: "Explorar +" }).click();
+    await page
+      .getByRole("navigation", { name: "Principal" })
+      .getByRole("link", { name: /A equipe/ })
+      .click();
+    await page.waitForURL("**/sobre");
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+test("organization spatial search, keyboard, pan, zoom and collapse", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  try {
+    await page.goto(base + "sobre#organograma");
+    const map = page.getByRole("group", { name: "Diagrama organizacional interativo" });
+    await map.waitFor();
+    await page.getByLabel("Buscar área ou função").fill("suspensao");
+    await page.getByRole("button", { name: "Localizar" }).click();
+    await page
+      .getByRole("heading", { name: "Suspensão e Direção", exact: true })
+      .waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "org-unit-5");
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await page.evaluate(() => document.activeElement.id.startsWith("org-")));
+    await page.getByRole("button", { name: "Ver tudo", exact: true }).click();
+    const before = await map.getAttribute("viewBox");
+    await page.getByRole("button", { name: "Aproximar organograma" }).click();
+    assert.notEqual(await map.getAttribute("viewBox"), before);
+    const box = await map.boundingBox();
+    const zoomed = await map.getAttribute("viewBox");
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 90, box.y + 50);
+    await page.mouse.up();
+    assert.notEqual(await map.getAttribute("viewBox"), zoomed);
+    await page.getByLabel("Buscar área ou função").fill("vice");
+    await page.getByRole("button", { name: "Localizar" }).click();
+    const initial = await page.locator(".org-node").count();
+    await page.getByRole("button", { name: "Recolher ramificações" }).click();
+    assert.ok((await page.locator(".org-node").count()) < initial);
+    await page.getByRole("button", { name: "Expandir ramificações" }).click();
+    assert.equal(await page.locator(".org-node").count(), initial);
+    await page.getByRole("button", { name: "Ver tudo", exact: true }).click();
+    if (output)
+      await page
+        .locator(".org-experience")
+        .screenshot({ path: join(output, "organization.png") });
+  } finally {
+    await page.close();
+  }
+});
+test("CAD opt-in, scroll camera, selection, idle frames and WebGL fallback", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    const downloads = [];
+    page.on("request", (r) => {
+      if (/\.glb$/.test(r.url())) downloads.push(r.url());
+    });
+    await page.goto(base);
+    await page.locator("h1").waitFor();
+    assert.equal(downloads.length, 0);
+    await page.locator("#maquina").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Explorar CAD 3D" }).click();
+    await page.locator(".cad-renderer[data-ready=true]").waitFor();
+    const canvas = page.locator(".cad-canvas canvas");
+    await page.waitForTimeout(300);
+    const first = await canvas.screenshot();
+    const frames = await page.locator(".cad-canvas").getAttribute("data-frames");
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator(".cad-canvas").getAttribute("data-frames"), frames);
+    await page.waitForFunction(
+      () => document.documentElement.dataset.smoothScroll === "active",
+    );
+    await page.mouse.wheel(0, 800);
+    await page.waitForTimeout(400);
+    assert.notDeepEqual(await canvas.screenshot(), first);
+    await page.getByRole("button", { name: "Cubos e mangas", exact: true }).click();
+    await page.getByRole("status").filter({ hasText: "Seleção parcial" }).waitFor();
+    await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
+    assert.equal(
+      await page
+        .getByRole("button", { name: "Isolar seleção", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.getByRole("button", { name: "Isolar seleção", exact: true }).click();
+    await page.getByRole("button", { name: "Malha técnica", exact: true }).click();
+    assert.equal(
+      await page
+        .getByRole("button", { name: "Malha técnica" })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    if (output) {
+      await page.screenshot({ path: join(output, "cad-active.png") });
+      await writeFile(
+        join(output, "render-metrics.json"),
+        JSON.stringify(
+          await page.locator(".cad-canvas").evaluate((el) => ({ ...el.dataset })),
+          null,
+          2,
+        ),
+      );
+    }
+    await canvas.dispatchEvent("webglcontextlost", { cancelable: true });
+    await page.getByRole("status").filter({ hasText: "indisponível" }).waitFor();
+    await page.locator(".vehicle-poster").waitFor();
+    await page.getByRole("button", { name: "Fechar 3D" }).click();
+    assert.equal(await page.locator("canvas").count(), 0);
+  } finally {
+    await page.close();
+  }
+});
+test("reduced motion, download failure, gallery and journal filters", async () => {
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    viewport: { width: 320, height: 800 },
+  });
+  try {
+    await page.goto(base);
+    await page.locator("#maquina").waitFor();
+    assert.equal(
+      await page
+        .locator(".machine-sticky")
+        .evaluate((el) => getComputedStyle(el).position),
+      "relative",
+    );
+    await page.route("**/*.glb", (r) => r.fulfill({ status: 404 }));
+    await page.getByRole("button", { name: "Explorar CAD 3D" }).click();
+    await page.getByRole("status").filter({ hasText: "indisponível" }).waitFor();
+    await page.goto(base + "carros");
+    await page.getByRole("button", { name: "Próxima vista" }).click();
+    await page.getByText("Frontal / Render oficial").waitFor();
+    await page.goto(base + "blog");
+    await page.getByRole("button", { name: "Competições", exact: true }).click();
+    await page.getByRole("status").waitFor();
+    assert.equal(
+      await page
+        .getByRole("button", { name: "Competições", exact: true })
+        .getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    );
+  } finally {
+    await page.close();
+  }
+});
+test("preserved derivative provenance matches actual CAD nodes", async () => {
+  const manifest = JSON.parse(
+    await readFile(
+      new URL("../src/vehicle-assets/assembly-v3/manifest.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const [name, hash] of [
+    [manifest.model, manifest.derivativeSha256],
+    [manifest.detailModel, manifest.detailSha256],
+  ]) {
+    const bytes = await readFile(
+      new URL("../src/vehicle-assets/" + name, import.meta.url),
+    );
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash);
+    const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString());
+    for (const component of manifest.components)
+      assert.equal(gltf.nodes[component.nodeIndex].name, component.node);
+  }
+});
+
+test("Carros offers orbit, presets and transparency with the official derivative", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  try {
+    await page.goto(base + "carros");
+    await page.getByRole("button", { name: /Explorar CAD 3D/ }).click();
+    await page.locator(".cad-renderer[data-ready=true]").waitFor();
+    const canvas = page.locator(".cad-canvas canvas");
+    const original = await canvas.screenshot();
+    const box = await canvas.boundingBox();
+    await page.mouse.move(
+      box.x + box.width * 0.6,
+      Math.max(40, box.y + box.height * 0.4),
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      box.x + box.width * 0.45,
+      Math.max(40, box.y + box.height * 0.42),
+      { steps: 8 },
+    );
+    await page.mouse.up();
+    await page.waitForTimeout(250);
+    assert.notDeepEqual(await canvas.screenshot(), original);
+    await page.getByRole("button", { name: "Traseira", exact: true }).press("Enter");
+    assert.equal(
+      await page.getByRole("slider", { name: "Enquadramento" }).inputValue(),
+      "100",
+    );
+    const transparency = page.getByRole("button", { name: "Transparência", exact: true });
+    await transparency.click();
+    assert.equal(await transparency.getAttribute("aria-pressed"), "true");
+  } finally {
+    await page.close();
+  }
+});
