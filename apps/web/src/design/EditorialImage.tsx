@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ImgHTMLAttributes } from "react";
 const files = import.meta.glob<string>(
-  ["../assets/editorial/*.webp", "!../assets/editorial/road-*.webp"],
+  "../assets/editorial/{hero-ufv,terrain-sae,field-univates,field,wheel,side}-*.webp",
   {
     eager: true,
     query: "?url",
@@ -9,11 +9,12 @@ const files = import.meta.glob<string>(
   },
 );
 const widths = {
-  baja: [640, 1280],
-  soil: [640, 1280],
+  "hero-ufv": [640, 993],
+  "terrain-sae": [640, 1024],
   wheel: [340],
   side: [640, 1440],
   field: [640, 1018],
+  "field-univates": [640, 1440],
 } as const;
 type Variant = keyof typeof widths;
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet"> & {

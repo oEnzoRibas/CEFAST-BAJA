@@ -12,7 +12,7 @@ Na raiz do repositório:
 docker compose up --build
 ```
 
-Abra http://localhost:5173. Somente o serviço `web` é iniciado, com acesso pela interface local. Alterações em `src/`, `public/` e `index.html` são refletidas pelo Vite; mudanças em dependências, Dockerfile ou configuração exigem rebuild. As dependências ficam na imagem, sem compartilhar `node_modules` do Windows. Para encerrar: `docker compose down`.
+Abra http://localhost:5180. A execução direta do Vite também usa a porta 5180. Somente o serviço `web` é iniciado, com acesso pela interface local. Alterações em `src/`, `public/` e `index.html` são refletidas pelo Vite. Mudanças em dependências, Dockerfile ou configuração exigem rebuild. As dependências ficam na imagem, sem compartilhar `node_modules` do Windows. Para encerrar, execute `docker compose down`.
 
 A configuração é de desenvolvimento. O frontend de produção será um build estático no Cloudflare Pages (marco 1.4); não use o servidor Vite como hospedagem de produção. API e PostgreSQL não são necessários nesta fase.
 

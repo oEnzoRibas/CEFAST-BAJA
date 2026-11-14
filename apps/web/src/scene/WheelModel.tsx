@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import {
   ACESFilmicToneMapping,
-  BoxGeometry,
+  CanvasTexture,
   CylinderGeometry,
   DirectionalLight,
   Group,
@@ -12,10 +12,14 @@ import {
   MeshStandardMaterial,
   Object3D,
   PerspectiveCamera,
+  PMREMGenerator,
+  RepeatWrapping,
   Scene,
   TorusGeometry,
   WebGLRenderer,
 } from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 export default function WheelModel({
   turns,
@@ -38,20 +42,46 @@ export default function WheelModel({
     }
     const scene = new Scene();
     const camera = new PerspectiveCamera(34, 1, 0.1, 50);
-    camera.position.set(2, 1.15, 6);
+    camera.position.set(2.25, 0.92, 5.93);
     camera.lookAt(0, 0, 0);
-    const key = new DirectionalLight(0xffecd3, 3);
-    key.position.set(-3, 4, 4);
-    const rim = new DirectionalLight(0xaabce5, 3.8);
-    rim.position.set(3, -1, -1);
-    scene.add(key, rim, new HemisphereLight(0xe8e5e0, 0x92949e, 2.5));
+    const key = new DirectionalLight(0xffdfb9, 3.8);
+    key.position.set(-3, 5, 3);
+    const rim = new DirectionalLight(0xc8d9ff, 2);
+    rim.position.set(3, 2, -2);
+    scene.add(key, rim, new HemisphereLight(0xfffaf2, 0x685848, 0.9));
+    const room = new RoomEnvironment();
+    const pmrem = new PMREMGenerator(renderer);
+    const environment = pmrem.fromScene(room, 0.1, 0.1, 100, { size: 128 });
+    pmrem.dispose();
+    room.dispose();
+    scene.environment = environment.texture;
+    scene.environmentIntensity = 0.52;
     const wheel = new Group();
     scene.add(wheel);
-    const rubber = new MeshStandardMaterial({ color: 0x343637, roughness: 0.92 });
+    const grain = document.createElement("canvas");
+    grain.width = grain.height = 64;
+    const grainContext = grain.getContext("2d");
+    if (grainContext) {
+      const pixels = grainContext.createImageData(grain.width, grain.height);
+      for (let index = 0; index < pixels.data.length; index += 4) {
+        const shade = 116 + ((index * 31 + (index >>> 4) * 17) % 51);
+        pixels.data.set([shade, shade, shade, 255], index);
+      }
+      grainContext.putImageData(pixels, 0, 0);
+    }
+    const rubberGrain = new CanvasTexture(grain);
+    rubberGrain.wrapS = rubberGrain.wrapT = RepeatWrapping;
+    rubberGrain.repeat.set(5, 3);
+    const rubber = new MeshStandardMaterial({
+      color: 0x353433,
+      roughness: 0.9,
+      bumpMap: grainContext ? rubberGrain : null,
+      bumpScale: 0.035,
+    });
     const steel = new MeshStandardMaterial({
       color: 0xaeb6be,
-      metalness: 0.38,
-      roughness: 0.32,
+      metalness: 0.74,
+      roughness: 0.27,
     });
     const dark = new MeshStandardMaterial({
       color: 0x363b42,
@@ -79,15 +109,24 @@ export default function WheelModel({
     const lip = new Mesh(new TorusGeometry(0.68, 0.045, 10, 56), steel);
     lip.position.z = 0.255;
     wheel.add(lip);
-    const spokeGeometry = new BoxGeometry(0.43, 0.098, 0.05);
+    const spokeGeometry = new RoundedBoxGeometry(0.46, 0.108, 0.06, 1, 0.021);
+    const lugGeometry = new CylinderGeometry(0.032, 0.036, 0.04, 6);
     for (let index = 0; index < 6; index++) {
       const angle = (index * Math.PI) / 3;
       const spoke = new Mesh(spokeGeometry, steel);
       spoke.position.set(Math.cos(angle) * 0.43, Math.sin(angle) * 0.43, 0.27);
       spoke.rotation.z = angle;
       wheel.add(spoke);
+      const lug = new Mesh(lugGeometry, steel);
+      lug.rotation.x = Math.PI / 2;
+      lug.position.set(Math.cos(angle) * 0.17, Math.sin(angle) * 0.17, 0.35);
+      wheel.add(lug);
     }
-    const tread = new InstancedMesh(new BoxGeometry(0.16, 0.095, 0.18), rubber, 72);
+    const tread = new InstancedMesh(
+      new RoundedBoxGeometry(0.19, 0.12, 0.2, 1, 0.024),
+      rubber,
+      72,
+    );
     const stamp = new Object3D();
     for (let index = 0; index < 72; index++) {
       const row = index % 3;
@@ -147,6 +186,8 @@ export default function WheelModel({
       );
       for (const geometry of geometries) geometry.dispose();
       for (const material of [rubber, steel, dark, accent]) material.dispose();
+      rubberGrain.dispose();
+      environment.dispose();
       tread.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

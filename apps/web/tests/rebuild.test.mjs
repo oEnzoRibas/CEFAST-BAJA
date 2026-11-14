@@ -306,7 +306,13 @@ test("field image is responsive and wheel topics update by keyboard", async () =
     await page.waitForFunction(
       () => document.querySelector(".reveal-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /baja-640/);
+    assert.match(await photo.evaluate((node) => node.currentSrc), /hero-ufv-640/);
+    const field = page.locator("#pista > img");
+    await field.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => document.querySelector("#pista > img")?.naturalWidth > 0,
+    );
+    assert.match(await field.evaluate((node) => node.currentSrc), /field-univates-640/);
     const section = page.locator("#roda");
     await section.getByRole("button", { name: "Freio", exact: true }).press("Enter");
     await section.getByRole("heading", { name: "Freio", exact: true }).waitFor();
@@ -330,7 +336,7 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
       name: "O terreno muda. A roda responde.",
     });
     const photo = chapter.getByRole("img", {
-      name: "Terra escura com pedrinhas, vista de cima",
+      name: "Baja atravessando uma vala de terra na competição Baja SAE BRASIL Etapa Sul",
     });
     await page.getByRole("link", { name: "Explorar a máquina" }).click();
     await page.waitForURL("**/#terreno");
@@ -338,11 +344,12 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
     await page.waitForFunction(
       () => document.querySelector(".terrain-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /soil-640/);
-    const credit = chapter.getByRole("link", { name: "CC0" });
+    assert.match(await photo.evaluate((node) => node.currentSrc), /terrain-sae-640/);
+    assert.equal(Math.round((await photo.boundingBox()).width), 390);
+    const credit = chapter.getByRole("link", { name: "Baja SAE BRASIL · Etapa Sul" });
     assert.equal(
       await credit.getAttribute("href"),
-      "https://creativecommons.org/publicdomain/zero/1.0/",
+      "https://saebrasil.org.br/eventos/baja-sul/",
     );
     assert.equal(await page.locator(".cad-renderer").count(), 0);
     if (output) await chapter.screenshot({ path: join(output, "terrain-390.png") });

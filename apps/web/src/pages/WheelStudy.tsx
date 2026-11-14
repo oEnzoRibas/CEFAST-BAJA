@@ -160,7 +160,10 @@ export function WheelStudy() {
               data-reached={chapter <= active}
               onClick={() => choose(chapter)}
             >
-              <span>{institutionalContent.subsystems[index].name}</span>
+              <span>
+                <small aria-hidden="true">0{chapter + 1}</small>
+                {institutionalContent.subsystems[index].name}
+              </span>
             </button>
           ))}
         </div>

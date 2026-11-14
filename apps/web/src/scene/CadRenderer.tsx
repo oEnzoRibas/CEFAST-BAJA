@@ -1,10 +1,11 @@
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { useEffect, useRef, useState } from "react";
 import {
   ACESFilmicToneMapping,
   Box3,
   Fog,
-  PlaneGeometry,
+  PMREMGenerator,
   SRGBColorSpace,
   MeshStandardMaterial,
   PCFShadowMap,
@@ -20,6 +21,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { disposeModel } from "./dispose";
+import { createDirtGround } from "./DirtGround";
 import type { Object3D } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
@@ -54,17 +56,22 @@ export default function CadRenderer({
     }
 
     const scene = new Scene();
-    scene.background = new Color("#121518");
-    scene.fog = new Fog(0x121518, 8, 18);
+    scene.background = new Color("#6c6961");
+    scene.fog = new Fog(0x6c6961, 4, 15);
     const camera = new PerspectiveCamera(42, 1, 0.01, 300);
-    scene.add(new HemisphereLight(0xf0f7ff, 0x313640, 1.35));
-    const key = new DirectionalLight(0xffeee0, 3.5);
-    key.position.set(4, 6, 3);
-    const rim = new DirectionalLight(0xb8d2ff, 3);
-    rim.position.set(-3, 2, -4);
-    const fill = new DirectionalLight(0xe2ecff, 2);
-    fill.position.set(-4, 3, 4);
-    scene.add(key, fill, rim);
+    scene.add(new HemisphereLight(0xe4ebff, 0x8c6243, 0.85));
+    const key = new DirectionalLight(0xffe1bb, 2.75);
+    key.position.set(-3, 6, 4);
+    const rim = new DirectionalLight(0xcbd9ff, 0.75);
+    rim.position.set(2, 4, -4);
+    scene.add(key, rim);
+    const room = new RoomEnvironment();
+    const pmrem = new PMREMGenerator(renderer);
+    const environment = pmrem.fromScene(room, 0.08, 0.1, 100, { size: 128 });
+    pmrem.dispose();
+    room.dispose();
+    scene.environment = environment.texture;
+    scene.environmentIntensity = 0.5;
     renderer.toneMapping = ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1;
     renderer.outputColorSpace = SRGBColorSpace;
@@ -81,20 +88,8 @@ export default function CadRenderer({
       near: 0.1,
       far: 15,
     });
-    key.shadow.bias = -0.0005;
-    key.shadow.normalBias = 0.015;
-    const floor = new Mesh(
-      new PlaneGeometry(200, 200),
-      new MeshStandardMaterial({
-        color: 0x030303,
-        roughness: 0.9,
-        metalness: 0.05,
-        envMapIntensity: 0.08,
-      }),
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.receiveShadow = true;
-    scene.add(floor);
+    key.shadow.bias = -0.00025;
+    key.shadow.normalBias = 0.008;
     renderer.domElement.tabIndex = 0;
     renderer.domElement.setAttribute(
       "aria-label",
@@ -157,6 +152,8 @@ export default function CadRenderer({
         frame = requestAnimationFrame(render);
       }, delay);
     };
+    const ground = createDirtGround(draw);
+    scene.add(ground.floor);
     const visibility = () => {
       if (document.hidden) {
         clearTimeout(timer);
@@ -247,7 +244,7 @@ export default function CadRenderer({
         scene.add(group);
         group.updateMatrixWorld(true);
         const bounds = new Box3().setFromObject(group);
-        floor.position.y = bounds.min.y - 0.006;
+        bounds.getCenter(ground.floor.position).y = bounds.min.y - 0.006;
         bounds.getCenter(controls.target);
         radius = bounds.getSize(offset).length() / 2;
         camera.position.copy(controls.target).add(initialDirection);
@@ -263,8 +260,10 @@ export default function CadRenderer({
             : [node.material]) {
             if (!(material instanceof MeshStandardMaterial) || tuned.has(material))
               continue;
-            material.metalness = 0.18;
-            material.roughness = 0.56;
+            // Preserve the source palette and keep dark tire surfaces matte.
+            const dark = material.color.r + material.color.g + material.color.b < 0.28;
+            material.metalness = dark ? 0 : 0.24;
+            material.roughness = dark ? 0.86 : 0.46;
             tuned.add(material);
           }
         });
@@ -292,7 +291,8 @@ export default function CadRenderer({
       intersection.disconnect();
       renderer.domElement.removeEventListener("webglcontextlost", loseContext);
       if (assembly) disposeModel(assembly);
-      disposeModel(floor);
+      ground.dispose();
+      environment.dispose();
       key.shadow.dispose();
       controls.dispose();
       renderer.dispose();

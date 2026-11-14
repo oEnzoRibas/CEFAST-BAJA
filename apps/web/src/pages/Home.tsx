@@ -2,7 +2,7 @@ import { EditorialImage } from "../design/EditorialImage";
 import { WheelStudy } from "./WheelStudy";
 import { useSmoothScroll } from "../motion/useSmoothScroll";
 import { useRef } from "react";
-import { vehicleImages, sponsors, selection, articles } from "../content/institution";
+import { sponsors, selection, articles } from "../content/institution";
 import { institutionalContent } from "../content/engineering";
 import { useNarrative } from "../motion/useNarrative";
 import { VehicleExperience } from "../scene/VehicleExperience";
@@ -14,10 +14,9 @@ export default function Home() {
     <article ref={root} className="home">
       <section className="revelation">
         <EditorialImage
-          variant="baja"
+          variant="hero-ufv"
           className="reveal-image"
-          alt={vehicleImages[4].alt}
-          fallback={vehicleImages[4].src}
+          alt="Protótipo elétrico da UFVbaja Pererecas em uma pista de terra"
           sizes="100vw"
           fetchPriority="high"
         />
@@ -33,25 +32,28 @@ export default function Home() {
           <a href="#terreno" className="round-link" aria-label="Explorar a máquina">
             ↓
           </a>
-          <small>Render oficial do protótipo CEFAST</small>
+          <small>
+            <a href="https://www2.dti.ufv.br/noticias/scripts/exibeNoticiaMulti.php?codNot=41377">
+              UFVbaja Pererecas · Foto publicada pela UFV
+            </a>
+          </small>
         </div>
       </section>
       <section id="terreno" className="terrain-story" aria-labelledby="terrain-title">
         <figure className="terrain-frame">
           <EditorialImage
-            variant="soil"
+            variant="terrain-sae"
             className="terrain-image"
-            alt="Terra escura com pedrinhas, vista de cima"
-            sizes="(max-width: 650px) 100vw, 65vw"
+            alt="Baja atravessando uma vala de terra na competição Baja SAE BRASIL Etapa Sul"
+            sizes="100vw"
             loading="lazy"
-            width={1280}
-            height={853}
+            width={1024}
+            height={924}
           />
           <figcaption>
-            <a href="https://commons.wikimedia.org/wiki/File:Wet_Soil_with_Small_Stones.jpg">
-              Foto de Paul The Writer
-            </a>{" "}
-            · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+            <a href="https://saebrasil.org.br/eventos/baja-sul/">
+              Baja SAE BRASIL · Etapa Sul
+            </a>
           </figcaption>
         </figure>
         <div className="terrain-copy" data-reveal>
@@ -82,9 +84,8 @@ export default function Home() {
       </section>
       <section className="field-section" id="pista">
         <EditorialImage
-          variant="field"
-          alt={vehicleImages[3].alt}
-          fallback={vehicleImages[3].src}
+          variant="field-univates"
+          alt="Baja Univates Team visto de trás, com pneus cobertos de lama"
           loading="lazy"
           sizes="100vw"
         />
@@ -102,8 +103,9 @@ export default function Home() {
             oficiais do projeto.
           </p>
           <small>
-            Render oficial. Registros fotográficos de oficina e competição ainda não
-            disponibilizados.
+            <a href="https://www.univates.br/noticia/34491-baja-univates-team-participa-da-20a-competicao-baja-sae-brasil-etapa-sul-2023">
+              Baja Univates Team · Foto publicada pela Univates
+            </a>
           </small>
         </div>
       </section>
