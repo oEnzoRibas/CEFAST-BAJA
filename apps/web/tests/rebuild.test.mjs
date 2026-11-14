@@ -567,7 +567,7 @@ test("the wheel stays half visible while topics appear and rises at the end", as
   }
 });
 
-test("dragging the wheel advances and reverses the chapter, and keys reveal it", async () => {
+test("drag, keyboard and topic selection move the wheel without scrolling", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   try {
     await page.goto(base);
@@ -579,6 +579,7 @@ test("dragging the wheel advances and reverses the chapter, and keys reveal it",
     await page.waitForFunction(
       () => document.querySelector("#roda").dataset.scroll === "active",
     );
+    const initialScroll = await page.evaluate(() => scrollY);
     const bounds = await grip.boundingBox();
     const x = bounds.x + bounds.width / 2;
     const y = 835;
@@ -587,6 +588,7 @@ test("dragging the wheel advances and reverses the chapter, and keys reveal it",
     await page.mouse.down();
     await page.mouse.move(x + distance, y, { steps: 7 });
     assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+    assert.equal(await page.evaluate(() => scrollY), initialScroll);
     await page.mouse.move(x, y, { steps: 7 });
     assert.equal(await grip.getAttribute("aria-valuetext"), "Suspensão e Direção");
     await page.mouse.up();
@@ -594,8 +596,17 @@ test("dragging the wheel advances and reverses the chapter, and keys reveal it",
     assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
     await grip.press("End");
     assert.equal(await grip.getAttribute("aria-valuetext"), "Roda inteira");
+    assert.equal(await page.evaluate(() => scrollY), initialScroll);
     await grip.press("Home");
     assert.equal(await grip.getAttribute("aria-valuenow"), "1");
+    await page.getByRole("button", { name: "Freio", exact: true }).click();
+    assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+    assert.equal(await page.evaluate(() => scrollY), initialScroll);
+    await page.mouse.wheel(0, 120);
+    await page.waitForFunction((start) => scrollY > start + 25, initialScroll);
+    await page.waitForFunction(
+      () => document.querySelector(".wheel-grip")?.getAttribute("aria-valuenow") === "1",
+    );
   } finally {
     await page.close();
   }
@@ -623,11 +634,13 @@ test("a horizontal touch turns the wheel and a vertical touch scrolls the page",
         type,
         touchPoints: type === "touchEnd" ? [] : [{ x, y }],
       });
+    const initialScroll = await page.evaluate(() => scrollY);
     await finger("touchStart", 173, 789);
     await finger("touchMove", 236, 788);
     await finger("touchMove", 285, 786);
     await finger("touchEnd");
     assert.equal(await grip.getAttribute("aria-valuetext"), "Freio");
+    assert.equal(await page.evaluate(() => scrollY), initialScroll);
 
     const before = await page.evaluate(() => scrollY);
     await finger("touchStart", 195, 789);

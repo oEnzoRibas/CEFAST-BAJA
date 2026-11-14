@@ -21,7 +21,7 @@ export function WheelStudy() {
   const fallback = useRef<HTMLDivElement>(null);
   const turns = useRef(0);
   const drawRef = useRef<(() => void) | null>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const progressRef = useRef(0);
   const drag = useRef<{
     id: number;
@@ -35,6 +35,7 @@ export function WheelStudy() {
 
   const applyProgress = useCallback((progress: number, canReveal: boolean) => {
     progressRef.current = progress;
+    timelineRef.current?.progress(progress);
     turns.current = Math.min(progress, 0.95) * 1.35;
     if (fallback.current) fallback.current.style.rotate = `${-turns.current}turn`;
     drawRef.current?.();
@@ -67,7 +68,7 @@ export function WheelStudy() {
     let context: gsap.Context | undefined;
     function sync() {
       context?.revert();
-      triggerRef.current = null;
+      timelineRef.current = null;
       element?.removeAttribute("data-scroll");
       if (
         !element ||
@@ -81,18 +82,7 @@ export function WheelStudy() {
       setScrollDriven(true);
       element.dataset.scroll = "active";
       context = gsap.context(() => {
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: element,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-            invalidateOnRefresh: true,
-            onRefresh: ({ progress }) => applyProgress(progress, true),
-            onUpdate: ({ progress }) => applyProgress(progress, true),
-          },
-        });
-        triggerRef.current = timeline.scrollTrigger ?? null;
+        const timeline = gsap.timeline({ paused: true });
         timeline.to(".wheel-ground", { opacity: 0, duration: 0.28, ease: "none" }, 0);
         timeline.to(
           ".wheel-copy, .wheel-topics",
@@ -105,6 +95,14 @@ export function WheelStudy() {
           revealStart,
         );
         timeline.set(".wheel-visual", { "--wheel-lift": "-50svh" }, 1);
+        timelineRef.current = timeline;
+        const trigger = ScrollTrigger.create({
+          trigger: element,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: ({ progress }) => applyProgress(progress, true),
+        });
+        applyProgress(trigger.progress, true);
       }, element);
     }
     sync();
@@ -116,27 +114,17 @@ export function WheelStudy() {
     reduced.addEventListener("change", sync);
     return () => {
       context?.revert();
-      triggerRef.current = null;
+      timelineRef.current = null;
       observer.disconnect();
       reduced.removeEventListener("change", sync);
     };
   }, [applyProgress]);
 
-  function seek(progress: number) {
-    const trigger = triggerRef.current;
-    if (trigger) {
-      window.scrollTo({
-        top: trigger.start + (trigger.end - trigger.start) * progress,
-        behavior: "instant",
-      });
-      ScrollTrigger.update();
-    } else {
-      applyProgress(progress, false);
-    }
-  }
-
   function choose(index: number) {
-    seek(index === topics.length ? 1 : (index + 0.4) * chapterLength);
+    applyProgress(
+      index === topics.length ? 1 : (index + 0.4) * chapterLength,
+      scrollDriven,
+    );
   }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
@@ -163,8 +151,11 @@ export function WheelStudy() {
       return;
     gesture.moved = true;
     const width = event.currentTarget.clientWidth;
-    const end = triggerRef.current ? 1 : 0.72;
-    seek(Math.max(0, Math.min(end, gesture.progress + distance / Math.max(240, width))));
+    const end = scrollDriven ? 1 : 0.72;
+    applyProgress(
+      Math.max(0, Math.min(end, gesture.progress + distance / Math.max(240, width))),
+      scrollDriven,
+    );
   }
 
   function finishDrag(event: PointerEvent<HTMLDivElement>) {
@@ -174,7 +165,7 @@ export function WheelStudy() {
   }
 
   function turnWithKeys(event: KeyboardEvent<HTMLDivElement>) {
-    const last = triggerRef.current ? topics.length : topics.length - 1;
+    const last = scrollDriven ? topics.length : topics.length - 1;
     const keys: Record<string, number> = {
       ArrowRight: step + 1,
       ArrowUp: step + 1,
