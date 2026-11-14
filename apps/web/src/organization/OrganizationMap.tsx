@@ -1,4 +1,18 @@
-import { leadership, units } from "./structure";
+import { leadership, participation, sharedSupport, units } from "./structure";
+import type { Responsibility } from "./structure";
+
+function Responsibilities({ items }: { items: Responsibility[] }) {
+  return (
+    <dl className="org-roles">
+      {items.map(({ name, description }) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{description}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function OrganizationMap() {
   return (
@@ -20,18 +34,25 @@ export default function OrganizationMap() {
       ))}
       <div className="org-branches" aria-labelledby="org-branches-title">
         <h3 id="org-branches-title">Frentes ligadas à Vice-Capitania</h3>
+        <p className="org-composition">
+          Cada frente reúne liderança, membros efetivos e trainees.
+        </p>
         <div className="org-groups">
           {units.map(({ label, fronts }) => (
             <section key={label} className="org-group" aria-label={label}>
               <h4>{label}</h4>
               <ul>
-                {fronts.map(({ name, description }) => (
+                {fronts.map(({ name, description, support }) => (
                   <li key={name}>
                     <details name="org-front">
                       <summary>{name}</summary>
-                      <p>
-                        {description} Cada frente reúne liderança, membros e trainees.
-                      </p>
+                      <p>{description}</p>
+                      {support && (
+                        <div className="org-front-support">
+                          <h5>Gerências de apoio</h5>
+                          <Responsibilities items={support} />
+                        </div>
+                      )}
                     </details>
                   </li>
                 ))}
@@ -39,6 +60,17 @@ export default function OrganizationMap() {
             </section>
           ))}
         </div>
+      </div>
+      <div className="org-extra">
+        <section aria-labelledby="org-participation-title">
+          <h3 id="org-participation-title">Como cada frente funciona</h3>
+          <Responsibilities items={participation} />
+        </section>
+        <section aria-labelledby="org-support-title">
+          <h3 id="org-support-title">Apoio à operação</h3>
+          <p>Gerências transversais que atendem às frentes da equipe.</p>
+          <Responsibilities items={sharedSupport} />
+        </section>
       </div>
     </div>
   );

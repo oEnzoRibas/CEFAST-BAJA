@@ -25,10 +25,10 @@ export default function About() {
           <summary>Fontes e relações transversais</summary>
           <p>
             A árvore operacional segue O3. Gestão e Marketing são mostrados separadamente
-            nessa fonte; O2 apresenta uma frente comum. Gerências de Produção, Oficina,
-            Escritório, Projeto, Produto e demais funções transversais são documentadas,
-            mas não foram ligadas como chefias nesta árvore: as fontes divergem sobre
-            autoridade e nomenclatura.
+            nessa fonte; O2 apresenta uma frente comum. As gerências aparecem como funções
+            de apoio, conforme O1 e O4. O2 também descreve assessorias de Oficina,
+            Produto, Projeto e Produção com atribuições parcialmente sobrepostas às das
+            gerências. A relação entre essas funções ainda precisa de confirmação.
           </p>
           <p>
             Conselho Estratégico é consultivo. Professores oferecem orientação. Nomes e

@@ -297,7 +297,7 @@
 .org-structure {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
-  grid-template-areas: "advisors command council" "branches branches branches";
+  grid-template-areas: "advisors command council" "branches branches branches" "extra extra extra";
   align-items: start;
 }
 .org-command,
@@ -367,6 +367,11 @@
 .org-branches > h3 {
   text-align: center;
 }
+.org-composition {
+  text-align: center;
+  margin: 0.65rem 0 0;
+  color: #c5c4be;
+}
 .org-groups {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -429,6 +434,49 @@
 .org-group details[open] p {
   animation: org-detail-enter 220ms ease-out;
 }
+.org-front-support {
+  margin: 0 0 1rem 0.5rem;
+}
+.org-front-support h5 {
+  margin: 0;
+  color: var(--org-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.org-extra {
+  grid-area: extra;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--org-line);
+}
+.org-extra h3 {
+  font-size: clamp(1.45rem, 2.7vw, 2.5rem);
+}
+.org-extra p {
+  color: #c5c4be;
+  margin-top: 0.55rem;
+}
+.org-roles {
+  display: grid;
+  margin: 0.75rem 0 0;
+}
+.org-roles > div {
+  border-top: 1px solid var(--org-line);
+  padding-block: 0.55rem;
+}
+.org-roles dt {
+  font-weight: 700;
+}
+.org-roles dd {
+  color: #c5c4be;
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
 @keyframes org-detail-enter {
   from {
     opacity: 0;
@@ -441,7 +489,7 @@
   }
   .org-structure {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "command command" "advisors council" "branches branches";
+    grid-template-areas: "command command" "advisors council" "branches branches" "extra extra";
     column-gap: 1rem;
   }
   .org-advice {
@@ -450,7 +498,8 @@
   .org-advice--council {
     text-align: left;
   }
-  .org-groups {
+  .org-groups,
+  .org-extra {
     grid-template-columns: minmax(0, 1fr);
   }
 }

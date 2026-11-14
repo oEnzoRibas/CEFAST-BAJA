@@ -106,6 +106,29 @@ test("the organogram follows the page flow and its branches open by keyboard", a
     const management = org.getByText("Gestão", { exact: true });
     await management.press("Space");
     await description.waitFor({ state: "hidden" });
+    const managementSupport = org.locator(".org-group details[open] .org-roles dt");
+    assert.deepEqual(await managementSupport.allTextContents(), [
+      "Gestão de Pessoas",
+      "Financeiro",
+      "Logística",
+      "Conhecimento",
+      "Identidade",
+      "Planejamento",
+    ]);
+    assert.deepEqual(
+      await org
+        .getByRole("region", { name: "Apoio à operação" })
+        .locator("dt")
+        .allTextContents(),
+      ["Produção", "Oficina", "Escritório"],
+    );
+    assert.deepEqual(
+      await org
+        .getByRole("region", { name: "Como cada frente funciona" })
+        .locator("dt")
+        .allTextContents(),
+      ["Liderança", "Membros efetivos", "Trainees"],
+    );
     assert.equal(await org.locator(".org-group details[open]").count(), 1);
     assert.equal(
       await org
