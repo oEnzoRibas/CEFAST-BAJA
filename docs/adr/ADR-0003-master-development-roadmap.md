@@ -247,3 +247,7 @@ O visualizador compartilhado usa rotação direta e carregamento ao se aproximar
 ### Narrativa de terreno — ADR-0015
 
 A Home liga o render de abertura, o contexto fotográfico do terreno, o estudo da roda e a montagem em rotação direta. Veja a [ADR-0015](ADR-0015-terrain-story.md).
+
+### Roda off-road interativa — ADR-0016
+
+O capítulo atualiza a foto de terreno e usa a rolagem para girar uma roda genérica, apresentar os subsistemas em sequência e revelar a roda inteira. [ADR-0016](ADR-0016-wheel-scroll-chapter.md)

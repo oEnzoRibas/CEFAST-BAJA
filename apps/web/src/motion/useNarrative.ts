@@ -46,18 +46,6 @@ export function useNarrative(root: RefObject<HTMLElement | null>) {
               },
             },
           );
-        const wheel = el.querySelector(".wheel-visual");
-        if (wheel)
-          gsap.to(".wheel-aperture", {
-            rotation: 115,
-            ease: "none",
-            scrollTrigger: {
-              trigger: wheel,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
         const image = el.querySelector(".reveal-image");
         if (image) {
           gsap.from(".revelation h1 > *", {

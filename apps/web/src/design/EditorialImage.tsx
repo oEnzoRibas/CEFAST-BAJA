@@ -1,13 +1,17 @@
 import { useState } from "react";
 import type { ImgHTMLAttributes } from "react";
-const files = import.meta.glob<string>("../assets/editorial/*.webp", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+const files = import.meta.glob<string>(
+  ["../assets/editorial/*.webp", "!../assets/editorial/road-*.webp"],
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
 const widths = {
   baja: [640, 1280],
-  road: [640, 1280, 1920],
+  soil: [640, 1280],
+  wheel: [340],
   side: [640, 1440],
   field: [640, 1018],
 } as const;

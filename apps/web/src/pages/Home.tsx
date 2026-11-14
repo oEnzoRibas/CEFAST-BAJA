@@ -39,21 +39,19 @@ export default function Home() {
       <section id="terreno" className="terrain-story" aria-labelledby="terrain-title">
         <figure className="terrain-frame">
           <EditorialImage
-            variant="road"
+            variant="soil"
             className="terrain-image"
-            alt="Estrada de terra entre campos"
+            alt="Terra escura com pedrinhas, vista de cima"
             sizes="(max-width: 650px) 100vw, 65vw"
             loading="lazy"
             width={1280}
-            height={850}
+            height={853}
           />
           <figcaption>
-            Foto de contexto:{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Dirt_road_in_countryside.jpg">
-              ian munroe
+            <a href="https://commons.wikimedia.org/wiki/File:Wet_Soil_with_Small_Stones.jpg">
+              Foto de Paul The Writer
             </a>{" "}
-            · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> ·
-            recorte editorial
+            · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
           </figcaption>
         </figure>
         <div className="terrain-copy" data-reveal>

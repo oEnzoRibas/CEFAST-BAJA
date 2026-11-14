@@ -322,23 +322,95 @@ test("terrain chapter loads its licensed image before the CAD", async () => {
     const chapter = page.getByRole("region", {
       name: "O terreno muda. A roda responde.",
     });
-    const photo = chapter.getByRole("img", { name: "Estrada de terra entre campos" });
+    const photo = chapter.getByRole("img", {
+      name: "Terra escura com pedrinhas, vista de cima",
+    });
     await page.getByRole("link", { name: "Explorar a máquina" }).click();
     await page.waitForURL("**/#terreno");
     await chapter.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       () => document.querySelector(".terrain-image")?.naturalWidth > 0,
     );
-    assert.match(await photo.evaluate((node) => node.currentSrc), /road-640/);
-    const credit = chapter.getByRole("link", { name: "CC BY 2.0" });
+    assert.match(await photo.evaluate((node) => node.currentSrc), /soil-640/);
+    const credit = chapter.getByRole("link", { name: "CC0" });
     assert.equal(
       await credit.getAttribute("href"),
-      "https://creativecommons.org/licenses/by/2.0/",
+      "https://creativecommons.org/publicdomain/zero/1.0/",
     );
     assert.equal(await page.locator(".cad-renderer").count(), 0);
     if (output) await chapter.screenshot({ path: join(output, "terrain-390.png") });
     await page.setViewportSize({ width: 1440, height: 900 });
     if (output) await chapter.screenshot({ path: join(output, "terrain-1440.png") });
+  } finally {
+    await page.close();
+  }
+});
+
+test("the wheel stays half visible while topics appear and rises at the end", async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    await page.goto(base);
+    const section = page.locator("#roda");
+    await section.waitFor();
+    const canvas = section.locator("canvas");
+    const wheel = section.locator(".wheel-visual");
+    const topics = section.locator(".wheel-topic");
+    const scrollTo = (progress) =>
+      section.evaluate((chapter, progress) => {
+        window.scrollTo({
+          top: chapter.offsetTop + (chapter.offsetHeight - innerHeight) * progress,
+          behavior: "instant",
+        });
+      }, progress);
+
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await scrollTo(0.1);
+      await canvas.waitFor({ state: "attached" });
+      await page.waitForFunction(
+        () => document.querySelector("#roda canvas")?.width > 300,
+      );
+      assert.equal(await topics.nth(1).getAttribute("data-reached"), "false");
+      const initial = await page.screenshot();
+
+      await scrollTo(0.38);
+      await topics.nth(1).and(section.locator('[aria-pressed="true"]')).waitFor();
+      assert.equal(await topics.nth(2).getAttribute("data-reached"), "false");
+      assert.ok(!(await page.screenshot()).equals(initial));
+
+      await scrollTo(0.65);
+      await topics.nth(2).and(section.locator('[aria-pressed="true"]')).waitFor();
+      assert.equal(await section.locator('[data-reached="true"]').count(), 3);
+      const cropped = await wheel.boundingBox();
+      assert.ok(Math.abs(cropped.y + cropped.height / 2 - viewport.height) < 3);
+      const labels = await Promise.all(
+        (await topics.all()).map((topic) => topic.boundingBox()),
+      );
+      assert.ok(labels[0].x < labels[1].x && labels[1].x < labels[2].x);
+      assert.ok(labels[1].y < labels[0].y && labels[1].y < labels[2].y);
+      if (output) {
+        await page.waitForFunction(
+          () =>
+            getComputedStyle(document.querySelector("#roda .wheel-topic:last-child span"))
+              .opacity === "1",
+        );
+        await page.screenshot({
+          path: join(output, `wheel-orbit-${viewport.width}.png`),
+        });
+      }
+
+      await scrollTo(0.98);
+      await section.locator(".wheel-topics").waitFor({ state: "hidden" });
+      const revealed = await wheel.boundingBox();
+      assert.ok(Math.abs(revealed.y + revealed.height / 2 - viewport.height / 2) < 3);
+      if (output)
+        await page.screenshot({
+          path: join(output, `wheel-transition-${viewport.width}.png`),
+        });
+    }
   } finally {
     await page.close();
   }
