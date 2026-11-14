@@ -4,11 +4,6 @@
   --line: #e3e2db33;
   --muted: #b7bbbf;
 }
-h1,
-h2 {
-  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
-  letter-spacing: -0.065em;
-}
 .masthead {
   background: linear-gradient(#0d1118eb, #0d111811);
 }
@@ -112,9 +107,7 @@ h2 {
   max-width: 35rem;
 }
 .wheel-copy h2 {
-  font:
-    400 clamp(2rem, 4.4vw, 4.4rem)/1 Georgia,
-    serif;
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
   margin-bottom: 0.7rem;
 }
 .wheel-detail p {
@@ -133,6 +126,9 @@ h2 {
   border-bottom: 1px solid #8d8a82;
   background: transparent;
   color: #ddd7ce;
+  font-family: var(--display-font);
+  font-weight: 900;
+  letter-spacing: 0.02em;
 }
 .wheel-topic[aria-pressed="true"] {
   border-color: #ff7666;
@@ -394,10 +390,9 @@ h2 {
   bottom: 18%;
   left: 5vw;
   max-width: 16ch;
-  font:
-    400 clamp(3rem, 7.8vw, 8rem)/0.93 Georgia,
-    serif;
-  letter-spacing: -0.065em;
+  font-size: clamp(3rem, 9vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 .revelation h1 span {
   display: inline;
@@ -406,7 +401,7 @@ h2 {
   display: block;
   -webkit-text-fill-color: #f1ede5;
   color: #f1ede5;
-  font-style: italic;
+  font-style: normal;
 }
 .revelation .issue-line {
   top: 2rem;
@@ -525,9 +520,7 @@ h2 {
   text-decoration: underline;
 }
 .terrain-copy h2 {
-  font:
-    400 clamp(2.5rem, 5vw, 5.4rem)/0.95 Georgia,
-    serif;
+  font-size: clamp(2.5rem, 5vw, 5.4rem);
   margin-bottom: 1.3rem;
 }
 .product-hint {

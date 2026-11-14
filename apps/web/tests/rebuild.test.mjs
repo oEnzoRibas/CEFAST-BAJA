@@ -38,11 +38,18 @@ test("seven routes, mobile overflow, menu and official empty states", async () =
       ]) {
         await page.goto(base + route.slice(1));
         await page.locator("h1").waitFor();
-        // Linux and machines without condensed system fonts need a reliable fallback.
-        if (width < 600)
-          await page.addStyleTag({
-            content: "h1, h2 {font-family: Arial, sans-serif !important}",
-          });
+        assert.ok(
+          await page.evaluate(async () => {
+            const faces = await document.fonts.load('900 1rem "Barlow Condensed"');
+            const title = getComputedStyle(document.querySelector("h1"));
+            return (
+              faces.some((face) => face.status === "loaded") &&
+              title.fontFamily.startsWith('"Barlow Condensed"') &&
+              title.fontWeight === "900"
+            );
+          }),
+          route + " display font",
+        );
         assert.ok(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           route + " " + width,

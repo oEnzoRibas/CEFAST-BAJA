@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #e8e7e2;
@@ -8,6 +16,7 @@
   --cream: #e8e7e2;
   --ink: #121414;
   --muted: #a5acae;
+  --display-font: "Barlow Condensed", Impact, "Arial Narrow", Arial, sans-serif;
   --line: #ffffff29;
 }
 * {
@@ -73,11 +82,11 @@ img {
 }
 h1,
 h2 {
-  font-family: Impact, "Arial Narrow", Arial, sans-serif;
+  font-family: var(--display-font);
   font-weight: 900;
-  font-stretch: condensed;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 0.95;
+  text-transform: uppercase;
 }
 h1 {
   font-size: clamp(4rem, 8vw, 9rem);
@@ -94,6 +103,8 @@ h2 em {
   -webkit-text-fill-color: transparent;
 }
 h3 {
+  font-family: var(--display-font);
+  font-weight: 900;
   font-size: 1.5rem;
 }
 .pad {
@@ -246,7 +257,8 @@ h3 {
   line-height: 1.2;
 }
 .footer strong {
-  font-family: Impact, Arial, sans-serif;
+  font-family: var(--display-font);
+  font-weight: 900;
   font-size: 4rem;
   text-transform: uppercase;
 }
@@ -307,13 +319,6 @@ h3 {
 .revelation h1 span,
 .revelation h1 em {
   display: block;
-}
-.revelation h1 span:nth-child(2) {
-  font-size: 0.55em;
-  font-family: Arial, sans-serif;
-  letter-spacing: -0.04em;
-  font-weight: 400;
-  margin: 0.2em 0;
 }
 .revelation h1 em {
   -webkit-text-fill-color: var(--red);
@@ -492,10 +497,7 @@ h3 {
   margin-top: 3rem;
 }
 .huge-index {
-  font:
-    8rem Impact,
-    Arial,
-    sans-serif;
+  font: 900 8rem var(--display-font);
   color: #a5232a;
 }
 .about-statement p {
@@ -789,7 +791,7 @@ h3 {
   margin-top: 4rem;
 }
 .recruit-path b {
-  font: 3rem Impact;
+  font: 900 3rem var(--display-font);
   color: #a1242b;
 }
 .recruit-path h3 {
@@ -877,7 +879,7 @@ h3 {
   gap: 2rem;
 }
 .journal-empty > span {
-  font: 6rem Impact;
+  font: 900 6rem var(--display-font);
   color: #b22128;
 }
 .journal-empty h2 {
