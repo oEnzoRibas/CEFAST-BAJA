@@ -11,3 +11,5 @@ Aplicar Barlow Condensed Black (peso 900) aos títulos do portal para dar à tip
 Servir o WOFF2 localmente, em um único peso com suporte aos caracteres usados em português e com troca de fonte durante o carregamento. Distribuir a licença SIL Open Font License junto ao portal.
 
 Validar o carregamento da fonte e a ausência de rolagem horizontal nas sete rotas, de 320 a 1440 pixels. Conferir a abertura e a seção da roda no desktop e no celular.
+
+A orientação para aplicar as famílias tipográficas está no [guia de tipografia do portal](../Design/typography.md).
