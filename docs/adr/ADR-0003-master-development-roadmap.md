@@ -251,3 +251,7 @@ A Home liga o render de abertura, o contexto fotográfico do terreno, o estudo d
 ### Roda off-road interativa — ADR-0016
 
 O capítulo atualiza a foto de terreno e usa a rolagem para girar uma roda genérica, apresentar os subsistemas em sequência e revelar a roda inteira. [ADR-0016](ADR-0016-wheel-scroll-chapter.md)
+
+### Versão institucional aprovada para revisão — ADR-0034
+
+A versão aprovada reúne as revisões de tipografia, mídia, 3D, organograma, parceiros e interação livre da roda. A publicação usa uma stack nativa de PRs com base em staging. O estado atual e a sequência de revisão estão na [ADR-0034](ADR-0034-approved-institutional-version.md).
